@@ -1,0 +1,38 @@
+"use client";
+
+import { useActionState } from "react";
+import { FormMessage } from "@/components/ui/form-message.component";
+import { PasswordField } from "@/components/ui/password-field.component";
+import { SubmitButton } from "@/components/ui/submit-button.component";
+import { TextField } from "@/components/ui/text-field.component";
+import { TextLink } from "@/components/ui/text-link.component";
+import { signIn } from "@/features/auth/actions/auth.action";
+import { INITIAL_FORM_STATE } from "@/lib/form-state";
+
+export function SignInForm() {
+  const [state, action] = useActionState(signIn, INITIAL_FORM_STATE);
+
+  return (
+    <form action={action} noValidate className="flex flex-col gap-5">
+      {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
+      <TextField
+        label="Email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        defaultValue={state.values?.email}
+        errors={state.fieldErrors?.email}
+      />
+      <PasswordField
+        label="Password"
+        name="password"
+        autoComplete="current-password"
+        errors={state.fieldErrors?.password}
+      />
+      <SubmitButton pendingLabel="Signing in…">Sign in</SubmitButton>
+      <TextLink href="/forgot-password" className="self-start">
+        Forgot your password?
+      </TextLink>
+    </form>
+  );
+}

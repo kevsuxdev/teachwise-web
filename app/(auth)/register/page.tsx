@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import { TextLink } from "@/components/ui/text-link.component";
+import { AuthPage } from "@/features/auth/components/auth-page.component";
+import { RegisterForm } from "@/features/auth/components/register-form.component";
+
+export const metadata: Metadata = { title: "Create an account" };
+
+export default function RegisterPage() {
+  return (
+    <AuthPage
+      title="Create your account"
+      footer={
+        <p>
+          Already have an account? <TextLink href="/login">Sign in</TextLink>
+        </p>
+      }
+    >
+      <RegisterForm />
+    </AuthPage>
+  );
+}
