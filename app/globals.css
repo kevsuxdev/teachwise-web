@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light dark;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #14201b;
+  --surface: #f1f6f3;
+  --muted: #4f6158;
+  --border: #cdd8d2;
+  --field-border: #76887f;
+  --primary: #1d5a43;
+  --primary-hover: #154633;
+  --primary-foreground: #ffffff;
+  --link: #1d5a43;
+  --panel: #1d5a43;
+  --panel-foreground: #f2f8f5;
+  --danger: #a8231b;
+  --danger-surface: #fdf0ef;
+  --success: #17603a;
+  --success-surface: #e9f6ee;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-field-border: var(--field-border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-link: var(--link);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-danger: var(--danger);
+  --color-danger-surface: var(--danger-surface);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0f1613;
+    --foreground: #e8efeb;
+    --surface: #18221d;
+    --muted: #a3b3ab;
+    --border: #2c3a33;
+    --field-border: #6d7f76;
+    --primary: #7cc7a4;
+    --primary-hover: #97d6b8;
+    --primary-foreground: #0d1f17;
+    --link: #8fd2b1;
+    --panel: #173d2f;
+    --panel-foreground: #f2f8f5;
+    --danger: #ffb4ab;
+    --danger-surface: #3a1614;
+    --success: #8fd6ae;
+    --success-surface: #13301f;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  accent-color: var(--primary);
+  caret-color: var(--primary);
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
 }
