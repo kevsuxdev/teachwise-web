@@ -23,23 +23,24 @@ Default rules for Next.js projects. A project's own conventions win where they d
 Split code into small, focused files grouped by feature.
 
 ```
-src/
-  app/                    # routes only: compose feature components
-  components/
-    ui/                   # own primitives: button.component.tsx
-    icons/                # own SVG icons: search.icon.tsx
-    shared/               # reused across features
-  features/
-    booking/
-      components/         # booking-card.component.tsx
-      hooks/              # booking.hook.ts
-      actions/            # booking.action.ts
-      services/           # booking.service.ts
-      stores/             # booking.store.ts
-      validations/        # booking.validation.ts
-      types/              # booking.type.ts
-  lib/                    # shared instances and utils: db.ts, auth.ts
+app/                    # routes only: compose feature components
+components/
+  ui/                   # own primitives: button.component.tsx
+  icons/                # own SVG icons: search.icon.tsx
+  shared/               # reused across features
+features/
+  booking/
+    components/         # booking-card.component.tsx
+    hooks/              # booking.hook.ts
+    actions/            # booking.action.ts
+    services/           # booking.service.ts
+    stores/             # booking.store.ts
+    validations/        # booking.validation.ts
+    types/              # booking.type.ts
+lib/                    # shared instances and utils: db.ts, auth.ts
 ```
+
+Keep `app/` in the project root. Do not create a `src/` folder or move files into one. `components/`, `features/` and `lib/` sit beside `app/`.
 
 Create a folder only when there is a file to put in it.
 
@@ -141,4 +142,3 @@ Examples:
 feat(booking): add date picker to booking form
 fix(auth): redirect to login when session expires
 ```
- 
