@@ -1,0 +1,39 @@
+"use client";
+
+import { useActionState } from "react";
+import { FormMessage } from "@/components/ui/form-message.component";
+import { PasswordField } from "@/components/ui/password-field.component";
+import { SubmitButton } from "@/components/ui/submit-button.component";
+import { changePassword } from "@/features/account/actions/account.action";
+import { PASSWORD_HINT } from "@/features/auth/validations/auth.validation";
+import { INITIAL_FORM_STATE } from "@/lib/form-state";
+
+export function PasswordForm() {
+  const [state, action] = useActionState(changePassword, INITIAL_FORM_STATE);
+
+  return (
+    <form action={action} noValidate className="flex flex-col gap-5">
+      {state.message && (
+        <FormMessage tone={state.status === "success" ? "success" : "error"}>
+          {state.message}
+        </FormMessage>
+      )}
+      <PasswordField
+        label="Current password"
+        name="currentPassword"
+        autoComplete="current-password"
+        errors={state.fieldErrors?.currentPassword}
+      />
+      <PasswordField
+        label="New password"
+        name="newPassword"
+        autoComplete="new-password"
+        hint={PASSWORD_HINT}
+        errors={state.fieldErrors?.newPassword}
+      />
+      <SubmitButton pendingLabel="Changing…" className="self-start">
+        Change password
+      </SubmitButton>
+    </form>
+  );
+}

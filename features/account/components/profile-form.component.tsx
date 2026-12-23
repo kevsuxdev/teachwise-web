@@ -1,0 +1,64 @@
+"use client";
+
+import { useActionState } from "react";
+import { FormMessage } from "@/components/ui/form-message.component";
+import { SubmitButton } from "@/components/ui/submit-button.component";
+import { TextField } from "@/components/ui/text-field.component";
+import { updateProfile } from "@/features/account/actions/account.action";
+import type { User } from "@/features/account/types/user.type";
+import { INITIAL_FORM_STATE } from "@/lib/form-state";
+
+export function ProfileForm({ user }: { user: User }) {
+  const [state, action] = useActionState(updateProfile, INITIAL_FORM_STATE);
+
+  return (
+    <form action={action} noValidate className="flex flex-col gap-5">
+      {state.message && (
+        <FormMessage tone={state.status === "success" ? "success" : "error"}>
+          {state.message}
+        </FormMessage>
+      )}
+      <div className="grid gap-5 sm:grid-cols-2">
+        <TextField
+          label="First name"
+          name="firstName"
+          autoComplete="given-name"
+          defaultValue={state.values?.firstName ?? user.firstName}
+          errors={state.fieldErrors?.firstName}
+        />
+        <TextField
+          label="Last name"
+          name="lastName"
+          autoComplete="family-name"
+          defaultValue={state.values?.lastName ?? user.lastName}
+          errors={state.fieldErrors?.lastName}
+        />
+      </div>
+      <TextField
+        label="Email"
+        name="email"
+        type="email"
+        readOnly
+        value={user.email}
+        hint="Your sign-in email can’t be changed yet."
+      />
+      <TextField
+        label="Job title (optional)"
+        name="jobTitle"
+        autoComplete="organization-title"
+        defaultValue={state.values?.jobTitle ?? user.jobTitle ?? ""}
+        errors={state.fieldErrors?.jobTitle}
+      />
+      <TextField
+        label="School or institution (optional)"
+        name="institution"
+        autoComplete="organization"
+        defaultValue={state.values?.institution ?? user.institution ?? ""}
+        errors={state.fieldErrors?.institution}
+      />
+      <SubmitButton pendingLabel="Saving…" className="self-start">
+        Save profile
+      </SubmitButton>
+    </form>
+  );
+}
