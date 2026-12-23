@@ -17,6 +17,7 @@ Default rules for Next.js projects. A project's own conventions win where they d
 - Zustand for client state
 - Custom SVG icons. Do not add lucide-react or other icon libraries
 - Zod for validation
+- axios for backend requests, through the shared client in `lib/api.ts`
 
 ## Structure
 
