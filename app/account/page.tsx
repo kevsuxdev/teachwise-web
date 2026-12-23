@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Logo } from "@/components/shared/logo.component";
 import { AccountSettingsSkeleton } from "@/features/account/components/account-settings-skeleton.component";
 import { AccountSettings } from "@/features/account/components/account-settings.component";
 import { signOut } from "@/features/auth/actions/auth.action";
@@ -12,7 +13,7 @@ export default function AccountPage() {
     <>
       <header className="bg-panel text-panel-foreground">
         <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-4 px-6 py-3">
-          <p className="text-xl font-semibold">Teachwise</p>
+          <Logo />
           <SignOutForm label="Sign out" signOut={signOut} />
         </div>
       </header>
