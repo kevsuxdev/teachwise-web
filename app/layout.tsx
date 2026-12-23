@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   title: { default: "Teachwise", template: "%s | Teachwise" },
   description:
     "An educator productivity workspace for teachers and college professors.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#13427c",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

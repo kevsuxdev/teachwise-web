@@ -1,23 +1,44 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  color-scheme: light dark;
-  --background: #ffffff;
-  --foreground: #14201b;
-  --surface: #f1f6f3;
-  --muted: #4f6158;
-  --border: #cdd8d2;
-  --field-border: #76887f;
-  --primary: #1d5a43;
-  --primary-hover: #154633;
+  color-scheme: light;
+  --background: #f9fafc;
+  --foreground: #191f30;
+  --surface: #edf0fc;
+  --muted: #5c646f;
+  --border: #e2e5e8;
+  --field-border: #76818f;
+  --primary: #13427c;
+  --primary-hover: #0e3363;
   --primary-foreground: #ffffff;
-  --link: #1d5a43;
-  --panel: #1d5a43;
-  --panel-foreground: #f2f8f5;
+  --link: #13427c;
+  --panel: #13427c;
+  --panel-foreground: #ffffff;
   --danger: #a8231b;
   --danger-surface: #fdf0ef;
-  --success: #17603a;
-  --success-surface: #e9f6ee;
+  --success: #0f7a2a;
+  --success-surface: #e8f6ec;
+}
+
+/* Light is the default. Add the "dark" class to <html> to use these. */
+.dark {
+  color-scheme: dark;
+  --background: #0f131f;
+  --foreground: #e9ecf5;
+  --surface: #191f30;
+  --muted: #a5adc2;
+  --border: #2b3348;
+  --field-border: #6f7a96;
+  --primary: #9dbdf0;
+  --primary-hover: #b9d0f5;
+  --primary-foreground: #0c1a33;
+  --link: #a9c6f5;
+  --danger: #ffb4ab;
+  --danger-surface: #3a1614;
+  --success: #8fd6ae;
+  --success-surface: #13301f;
 }
 
 @theme inline {
@@ -37,29 +58,9 @@
   --color-danger-surface: var(--danger-surface);
   --color-success: var(--success);
   --color-success-surface: var(--success-surface);
+  --radius-lg: 0.75rem;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f1613;
-    --foreground: #e8efeb;
-    --surface: #18221d;
-    --muted: #a3b3ab;
-    --border: #2c3a33;
-    --field-border: #6d7f76;
-    --primary: #7cc7a4;
-    --primary-hover: #97d6b8;
-    --primary-foreground: #0d1f17;
-    --link: #8fd2b1;
-    --panel: #173d2f;
-    --panel-foreground: #f2f8f5;
-    --danger: #ffb4ab;
-    --danger-surface: #3a1614;
-    --success: #8fd6ae;
-    --success-surface: #13301f;
-  }
 }
 
 body {
