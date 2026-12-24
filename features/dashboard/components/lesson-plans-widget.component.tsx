@@ -21,7 +21,7 @@ export async function LessonPlansWidget() {
       shownCount={items.length}
       total={total}
     >
-      {items.map(({ id, title, updatedAt, class: plannedClass }) => {
+      {items.map(({ id, title, status, updatedAt, class: plannedClass }) => {
         const editedOn = toCalendarDate(new Date(updatedAt), timeZone);
 
         return (
@@ -29,6 +29,7 @@ export async function LessonPlansWidget() {
             key={id}
             id={id}
             title={title}
+            status={status}
             details={`Edited ${formatNearbyDate(editedOn, today)}, ${getClassLabel(plannedClass)}`}
           />
         );

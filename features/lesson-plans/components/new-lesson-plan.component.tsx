@@ -1,14 +1,15 @@
 import { Card } from "@/components/ui/card.component";
+import { TextLink } from "@/components/ui/text-link.component";
 import { ClassRequired } from "@/features/classes/components/class-required.component";
 import { getClasses } from "@/features/classes/services/class.service";
 import { LessonPlanForm } from "@/features/lesson-plans/components/lesson-plan-form.component";
-import { findRecordId } from "@/lib/record-id";
+import { findLessonStart } from "@/features/lesson-plans/services/lesson-start.service";
 
 type NewLessonPlanProps = Pick<PageProps<"/lesson-plans/new">, "searchParams">;
 
 export async function NewLessonPlan({ searchParams }: NewLessonPlanProps) {
-  const [{ classId }, { items }] = await Promise.all([
-    searchParams,
+  const [{ start, classId, notice }, { items }] = await Promise.all([
+    searchParams.then(findLessonStart),
     getClasses(),
   ]);
 
@@ -19,8 +20,22 @@ export async function NewLessonPlan({ searchParams }: NewLessonPlanProps) {
   }
 
   return (
-    <Card className="max-w-3xl p-5 sm:p-6">
-      <LessonPlanForm classes={items} defaultClassId={findRecordId(classId)} />
-    </Card>
+    <>
+      <p className="mb-5 max-w-3xl break-words text-muted">
+        {notice ?? (
+          <>
+            Start from scratch, or{" "}
+            <TextLink href="/lesson-plans/templates">use a template</TextLink>.
+          </>
+        )}
+      </p>
+      <Card className="max-w-3xl p-5 sm:p-6">
+        <LessonPlanForm
+          classes={items}
+          start={start}
+          defaultClassId={classId}
+        />
+      </Card>
+    </>
   );
 }

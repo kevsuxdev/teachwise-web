@@ -26,11 +26,12 @@ export async function ClassLessonPlans({ classId }: { classId: string }) {
         </p>
       ) : (
         <ul className="divide-y divide-border">
-          {items.map(({ id, title, topic, taughtOn }) => (
+          {items.map(({ id, title, status, topic, taughtOn }) => (
             <LessonPlanRow
               key={id}
               id={id}
               title={title}
+              status={status}
               details={
                 [topic, taughtOn && formatDate(taughtOn)]
                   .filter(Boolean)

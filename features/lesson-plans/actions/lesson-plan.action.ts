@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import {
+  deleteLessonPlan,
   saveLessonPlan,
   saveNewLessonPlan,
 } from "@/features/lesson-plans/services/lesson-plan.service";
@@ -59,5 +60,22 @@ export async function updateLessonPlan(
   }
 
   refresh();
-  return { status: "success", message: "Lesson plan saved." };
+  return {
+    status: "success",
+    message:
+      result.data.status === "ready" ? "Lesson plan saved." : "Draft saved.",
+  };
+}
+
+export async function removeLessonPlan(
+  lessonPlanId: string,
+): Promise<FormState> {
+  try {
+    await deleteLessonPlan(requireRecordId(lessonPlanId));
+  } catch (error) {
+    return createAuthorizedFailedState(error, FAILED_MESSAGES);
+  }
+
+  refresh();
+  redirect("/lesson-plans");
 }

@@ -14,13 +14,17 @@ import {
   createLessonPlan,
   updateLessonPlan,
 } from "@/features/lesson-plans/actions/lesson-plan.action";
-import type { LessonPlan } from "@/features/lesson-plans/types/lesson-plan.type";
+import type {
+  LessonPlan,
+  LessonPlanStart,
+} from "@/features/lesson-plans/types/lesson-plan.type";
 import { INITIAL_FORM_STATE } from "@/lib/form-state";
 import { submitWithoutReset } from "@/lib/submit-without-reset";
 
 type LessonPlanFormProps = {
   classes: ClassSummary[];
   lessonPlan?: LessonPlan;
+  start?: LessonPlanStart;
   defaultClassId?: string;
 };
 
@@ -35,8 +39,11 @@ export function LessonPlanForm(props: LessonPlanFormProps) {
 function LessonPlanFields({
   classes,
   lessonPlan,
+  start,
   defaultClassId,
 }: LessonPlanFormProps) {
+  const shown = lessonPlan ?? start;
+  const isReady = lessonPlan?.status === "ready";
   const classId = lessonPlan?.class.id ?? defaultClassId;
   const [state, action] = useActionState(
     lessonPlan ? updateLessonPlan.bind(null, lessonPlan.id) : createLessonPlan,
@@ -55,7 +62,7 @@ function LessonPlanFields({
         label="Lesson title"
         name="title"
         autoComplete="off"
-        defaultValue={lessonPlan?.title}
+        defaultValue={shown?.title}
         errors={fieldErrors?.title}
       />
       <div className="grid gap-5 sm:grid-cols-2">
@@ -76,14 +83,14 @@ function LessonPlanFields({
         label="Topic (optional)"
         name="topic"
         autoComplete="off"
-        defaultValue={lessonPlan?.topic ?? ""}
+        defaultValue={shown?.topic ?? ""}
         errors={fieldErrors?.topic}
       />
       <TextAreaField
         label="Learning objectives (optional)"
         name="objectives"
         rows={3}
-        defaultValue={lessonPlan?.objectives ?? ""}
+        defaultValue={shown?.objectives ?? ""}
         hint="What students should be able to do after this lesson."
         errors={fieldErrors?.objectives}
       />
@@ -91,21 +98,35 @@ function LessonPlanFields({
         label="Lesson content (optional)"
         name="content"
         rows={8}
-        defaultValue={lessonPlan?.content ?? ""}
+        defaultValue={shown?.content ?? ""}
         errors={fieldErrors?.content}
       />
       <TextAreaField
         label="Activities and materials (optional)"
         name="activities"
         rows={4}
-        defaultValue={lessonPlan?.activities ?? ""}
+        defaultValue={shown?.activities ?? ""}
         errors={fieldErrors?.activities}
       />
       <FormActions>
-        <SubmitButton pendingLabel="Saving…">Save lesson plan</SubmitButton>
-        <ButtonLink
-          href={classId ? `/classes/${classId}` : "/dashboard"}
+        <SubmitButton
+          name="status"
+          value={isReady ? "ready" : "draft"}
+          pendingLabel="Saving…"
+        >
+          {isReady ? "Save changes" : "Save draft"}
+        </SubmitButton>
+        <SubmitButton
+          name="status"
+          value={isReady ? "draft" : "ready"}
           variant="secondary"
+          pendingLabel="Saving…"
+        >
+          {isReady ? "Back to draft" : "Mark as ready"}
+        </SubmitButton>
+        <ButtonLink
+          href={classId ? `/classes/${classId}` : "/lesson-plans"}
+          variant="quiet"
         >
           {lessonPlan ? "Back to class" : "Cancel"}
         </ButtonLink>

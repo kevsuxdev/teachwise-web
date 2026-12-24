@@ -1,4 +1,5 @@
 import { AccountIcon } from "@/components/icons/account.icon";
+import { BookIcon } from "@/components/icons/book.icon";
 import { ClassesIcon } from "@/components/icons/classes.icon";
 import { DashboardIcon } from "@/components/icons/dashboard.icon";
 import { NavLink } from "@/components/ui/nav-link.component";
@@ -17,6 +18,12 @@ export function WorkspaceNav() {
         icon={<ClassesIcon className="size-5 shrink-0" />}
       >
         Classes
+      </NavLink>
+      <NavLink
+        href="/lesson-plans"
+        icon={<BookIcon className="size-5 shrink-0" />}
+      >
+        Lesson plans
       </NavLink>
       <NavLink
         href="/account"

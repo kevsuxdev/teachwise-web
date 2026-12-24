@@ -1,7 +1,12 @@
 import { PageHeader } from "@/components/shared/page-header.component";
+import { ButtonLink } from "@/components/ui/button-link.component";
 import { Card } from "@/components/ui/card.component";
+import { ConfirmButton } from "@/components/ui/confirm-button.component";
 import { getClasses } from "@/features/classes/services/class.service";
+import { removeLessonPlan } from "@/features/lesson-plans/actions/lesson-plan.action";
 import { LessonPlanForm } from "@/features/lesson-plans/components/lesson-plan-form.component";
+import { LessonStatus } from "@/features/lesson-plans/components/lesson-status.component";
+import { TemplateButton } from "@/features/lesson-plans/components/template-button.component";
 import { getLessonPlan } from "@/features/lesson-plans/services/lesson-plan.service";
 import { requireRecordId } from "@/lib/record-id";
 
@@ -23,7 +28,33 @@ export async function LessonPlanEditor({ params }: LessonPlanEditorProps) {
 
   return (
     <>
-      <PageHeader title="Edit lesson plan" />
+      <PageHeader
+        title={lessonPlan.title}
+        description={<LessonStatus status={lessonPlan.status} />}
+        action={
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href={`/lesson-plans/${id}/print`} variant="secondary">
+              Print or PDF
+            </ButtonLink>
+            <ButtonLink
+              href={`/lesson-plans/new?from=${id}`}
+              variant="secondary"
+            >
+              Duplicate
+            </ButtonLink>
+            <TemplateButton lessonPlan={lessonPlan} />
+            <ConfirmButton
+              title={`Delete ${lessonPlan.title}?`}
+              description="This lesson plan will be deleted for good. This can’t be undone."
+              confirmLabel="Delete lesson plan"
+              pendingLabel="Deleting…"
+              action={removeLessonPlan.bind(null, id)}
+            >
+              Delete
+            </ConfirmButton>
+          </div>
+        }
+      />
       <Card className="max-w-3xl p-5 sm:p-6">
         <LessonPlanForm
           classes={
