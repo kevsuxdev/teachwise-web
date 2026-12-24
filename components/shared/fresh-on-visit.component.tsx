@@ -25,7 +25,11 @@ export function FreshOnVisit({
   }
 
   return (
-    <div className="contents" onInput={() => setIsEdited(true)}>
+    <div
+      className="contents"
+      onInput={() => setIsEdited(true)}
+      onSubmit={() => setIsEdited(true)}
+    >
       <Fragment key={`${visit} ${shownVersion}`}>{children}</Fragment>
     </div>
   );
