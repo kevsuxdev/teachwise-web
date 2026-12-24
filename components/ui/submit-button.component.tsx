@@ -2,6 +2,7 @@
 
 import type { ComponentProps } from "react";
 import { useFormStatus } from "react-dom";
+import { SpinnerIcon } from "@/components/icons/spinner.icon";
 import { Button } from "@/components/ui/button.component";
 
 type SubmitButtonProps = Omit<ComponentProps<typeof Button>, "type"> & {
@@ -17,7 +18,14 @@ export function SubmitButton({
 
   return (
     <Button type="submit" disabled={isPending} {...props}>
-      {isPending ? pendingLabel : children}
+      {isPending ? (
+        <>
+          <SpinnerIcon className="size-4 motion-safe:animate-spin" />
+          {pendingLabel}
+        </>
+      ) : (
+        children
+      )}
     </Button>
   );
 }

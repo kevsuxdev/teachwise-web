@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
+import { AlertIcon } from "@/components/icons/alert.icon";
+import { CheckIcon } from "@/components/icons/check.icon";
 
 const TONES = {
-  error: "bg-danger-surface text-danger",
-  success: "bg-success-surface text-success",
+  error: { Icon: AlertIcon, className: "bg-danger-surface text-danger" },
+  success: { Icon: CheckIcon, className: "bg-success-surface text-success" },
 };
 
 type FormMessageProps = {
@@ -11,12 +13,15 @@ type FormMessageProps = {
 };
 
 export function FormMessage({ tone, children }: FormMessageProps) {
+  const { Icon, className } = TONES[tone];
+
   return (
     <div
       role={tone === "error" ? "alert" : "status"}
-      className={`rounded-lg px-4 py-3 ${TONES[tone]}`}
+      className={`flex gap-2.5 rounded-lg px-3.5 py-3 text-sm ${className}`}
     >
-      {children}
+      <Icon className="size-5 shrink-0" />
+      <div className="min-w-0">{children}</div>
     </div>
   );
 }

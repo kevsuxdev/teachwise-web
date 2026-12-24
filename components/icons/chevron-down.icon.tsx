@@ -1,18 +1,9 @@
-import type { SVGProps } from "react";
+import { BaseIcon, type IconProps } from "@/components/icons/base.icon";
 
-export function ChevronDownIcon(props: SVGProps<SVGSVGElement>) {
+export function ChevronDownIcon(props: IconProps) {
   return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      {...props}
-    >
+    <BaseIcon {...props}>
       <path d="m5 7.5 5 5 5-5" />
-    </svg>
+    </BaseIcon>
   );
 }

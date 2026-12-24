@@ -7,7 +7,7 @@ export function TextLink({
 }: ComponentProps<typeof Link>) {
   return (
     <Link
-      className={`rounded-sm font-medium text-link underline underline-offset-4 hover:text-foreground ${className}`}
+      className={`rounded-sm font-medium text-link underline decoration-link/35 underline-offset-4 transition-colors hover:decoration-current ${className}`}
       {...props}
     />
   );

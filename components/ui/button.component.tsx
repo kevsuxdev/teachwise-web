@@ -2,9 +2,10 @@ import type { ComponentProps } from "react";
 
 const VARIANTS = {
   primary:
-    "border-transparent bg-primary text-primary-foreground hover:bg-primary-hover",
+    "justify-center gap-2 border border-transparent bg-primary px-4 text-primary-foreground hover:bg-primary-hover",
   secondary:
-    "border-field-border bg-background text-foreground hover:bg-surface",
+    "justify-center gap-2 border border-field-border bg-card px-4 text-foreground hover:bg-surface",
+  menu: "w-full justify-start gap-3 px-3 text-muted hover:bg-surface hover:text-foreground",
 };
 
 export type ButtonVariant = keyof typeof VARIANTS;
@@ -12,7 +13,7 @@ export type ButtonVariant = keyof typeof VARIANTS;
 type ButtonProps = ComponentProps<"button"> & { variant?: ButtonVariant };
 
 export function getButtonClassName(variant: ButtonVariant): string {
-  return `inline-flex min-h-11 items-center justify-center rounded-lg border px-4 text-base font-medium whitespace-nowrap transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 ${VARIANTS[variant]}`;
+  return `inline-flex min-h-11 items-center rounded-lg text-sm font-medium whitespace-nowrap transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 pointer-fine:min-h-10 ${VARIANTS[variant]}`;
 }
 
 export function Button({
