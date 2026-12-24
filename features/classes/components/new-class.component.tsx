@@ -18,8 +18,8 @@ export async function NewClass({ searchParams }: NewClassProps) {
     <>
       {source && (
         <p className="mb-5 text-muted">
-          This copies the details of {source.name}. Students, scores and lesson
-          plans stay in the original class.
+          This copies the details and grading setup of {source.name}. Students,
+          scores and lesson plans stay in the original class.
         </p>
       )}
       <ClassForm

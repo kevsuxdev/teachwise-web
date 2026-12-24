@@ -1,7 +1,10 @@
+import { Suspense } from "react";
+import { CardSkeleton } from "@/components/shared/card-skeleton.component";
 import { ActionButton } from "@/components/ui/action-button.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { TextLink } from "@/components/ui/text-link.component";
+import { StudentGrade } from "@/features/gradebook/components/student-grade.component";
 import { restoreStudent } from "@/features/students/actions/student.action";
 import { StudentDetailsForm } from "@/features/students/components/student-details-form.component";
 import { getListedName } from "@/features/students/services/student-name.service";
@@ -22,23 +25,32 @@ export async function StudentProfile({ params }: StudentProfileProps) {
 
   return (
     <>
-      <p className="mb-4 text-sm">
+      <p className="mb-4 text-sm print:hidden">
         <TextLink href={`/classes/${classId}/students`}>All students</TextLink>
       </p>
-      <Card className="max-w-3xl">
-        <CardHeader title={getListedName(student)}>
-          {student.archivedAt && (
-            <ActionButton
-              variant="secondary"
-              pendingLabel="Restoring…"
-              action={restoreStudent.bind(null, classId, studentId)}
-            >
-              Put back in class
-            </ActionButton>
-          )}
-        </CardHeader>
-        <StudentDetailsForm classId={classId} student={student} />
-      </Card>
+      <div className="mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-4">
+        <h2 className="min-w-0 text-xl font-semibold tracking-tight break-words">
+          {getListedName(student)}
+        </h2>
+        {student.archivedAt && (
+          <ActionButton
+            variant="secondary"
+            pendingLabel="Restoring…"
+            action={restoreStudent.bind(null, classId, studentId)}
+          >
+            Put back in class
+          </ActionButton>
+        )}
+      </div>
+      <div className="flex max-w-3xl flex-col gap-6">
+        <Suspense fallback={<CardSkeleton label="Loading the grade" />}>
+          <StudentGrade classId={classId} studentId={studentId} />
+        </Suspense>
+        <Card className="print:hidden">
+          <CardHeader title="Details" />
+          <StudentDetailsForm classId={classId} student={student} />
+        </Card>
+      </div>
     </>
   );
 }

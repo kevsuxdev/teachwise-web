@@ -1,0 +1,28 @@
+import { ButtonLink } from "@/components/ui/button-link.component";
+import { createRecordPath } from "@/lib/create-record-path";
+
+type GradebookEmptyProps = { classId: string; hasStudents: boolean };
+
+export function GradebookEmpty({ classId, hasStudents }: GradebookEmptyProps) {
+  return (
+    <div className="flex flex-col items-start gap-4 px-5 py-6 sm:px-6">
+      <p className="text-muted">
+        {hasStudents
+          ? "No assessments yet. Add a quiz, exam or project, then record its scores to see grades here."
+          : "No students yet. Add the students of this class to see their grades here."}
+      </p>
+      {hasStudents ? (
+        <ButtonLink
+          href={createRecordPath("/assessments/new", classId)}
+          variant="secondary"
+        >
+          Add an assessment
+        </ButtonLink>
+      ) : (
+        <ButtonLink href={`/classes/${classId}/students`} variant="secondary">
+          Add students
+        </ButtonLink>
+      )}
+    </div>
+  );
+}

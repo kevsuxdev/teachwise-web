@@ -6,6 +6,7 @@ export type Assessment = {
   title: string;
   heldOn: string;
   maxScore: number;
+  categoryId: string | null;
   class: ClassSummary;
   studentCount: number;
   recordedCount: number;

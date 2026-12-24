@@ -57,7 +57,7 @@ function ClassFields({
       const next =
         isEditing && source
           ? await updateClass(source.id, formData)
-          : await createClass(formData);
+          : await createClass(source?.id, formData);
 
       if (next.values) {
         setSubjectId(next.values.subjectId);

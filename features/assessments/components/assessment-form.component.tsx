@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { FormActions } from "@/components/ui/form-actions.component";
@@ -8,14 +8,19 @@ import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { TextField } from "@/components/ui/text-field.component";
 import { createAssessment } from "@/features/assessments/actions/assessment.action";
+import { AssessmentScheduleFields } from "@/features/assessments/components/assessment-schedule-fields.component";
+import { CategorySelect } from "@/features/assessments/components/category-select.component";
 import { ClassSelect } from "@/features/classes/components/class-select.component";
 import type { ClassSummary } from "@/features/classes/types/class.type";
+import { findAssessmentCategories } from "@/features/gradebook/actions/grading-setup.action";
+import type { AssessmentCategory } from "@/features/gradebook/types/gradebook.type";
 import { INITIAL_FORM_STATE } from "@/lib/form-state";
 import { submitWithoutReset } from "@/lib/submit-without-reset";
 
 type AssessmentFormProps = {
   classes: ClassSummary[];
   defaultClassId?: string;
+  defaultCategories: AssessmentCategory[];
 };
 
 export function AssessmentForm(props: AssessmentFormProps) {
@@ -26,8 +31,21 @@ export function AssessmentForm(props: AssessmentFormProps) {
   );
 }
 
-function AssessmentFields({ classes, defaultClassId }: AssessmentFormProps) {
+function AssessmentFields({
+  classes,
+  defaultClassId,
+  defaultCategories,
+}: AssessmentFormProps) {
+  const [categories, setCategories] = useState(defaultCategories);
   const [state, action] = useActionState(createAssessment, INITIAL_FORM_STATE);
+
+  function showCategories(classId: string) {
+    setCategories([]);
+    startTransition(async () => {
+      const found = await findAssessmentCategories(classId).catch(() => []);
+      startTransition(() => setCategories(found));
+    });
+  }
 
   return (
     <form
@@ -47,23 +65,14 @@ function AssessmentFields({ classes, defaultClassId }: AssessmentFormProps) {
       <ClassSelect
         classes={classes}
         defaultClassId={defaultClassId}
+        onChange={showCategories}
         errors={state.fieldErrors?.classId}
       />
-      <div className="grid gap-5 sm:grid-cols-2">
-        <TextField
-          label="Date"
-          name="heldOn"
-          type="date"
-          errors={state.fieldErrors?.heldOn}
-        />
-        <TextField
-          label="Maximum score"
-          name="maxScore"
-          inputMode="decimal"
-          autoComplete="off"
-          errors={state.fieldErrors?.maxScore}
-        />
-      </div>
+      <CategorySelect
+        categories={categories}
+        errors={state.fieldErrors?.categoryId}
+      />
+      <AssessmentScheduleFields fieldErrors={state.fieldErrors} />
       <FormActions>
         <SubmitButton pendingLabel="Adding…">Add assessment</SubmitButton>
         <ButtonLink

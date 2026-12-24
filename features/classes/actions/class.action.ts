@@ -42,8 +42,15 @@ const CLASS_FIELDS = [
   "periodEndsOn",
 ];
 
-export async function createClass(formData: FormData): Promise<FormState> {
-  return submitClass(formData, saveNewClass);
+export async function createClass(
+  sourceId: string | undefined,
+  formData: FormData,
+): Promise<FormState> {
+  const gradingSourceId = sourceId && requireRecordId(sourceId);
+
+  return submitClass(formData, (newClass) =>
+    saveNewClass(newClass, gradingSourceId),
+  );
 }
 
 export async function updateClass(

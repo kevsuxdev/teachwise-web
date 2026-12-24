@@ -50,10 +50,13 @@ export const getClass = cache((id: string): Promise<Class> =>
   getAuthorized(`/classes/${id}`, classSchema),
 );
 
-export async function saveNewClass(newClass: ClassInput): Promise<string> {
+export async function saveNewClass(
+  newClass: ClassInput,
+  gradingSourceId?: string,
+): Promise<string> {
   const { id } = await postAuthorized(
     "/classes",
-    newClass,
+    { ...newClass, gradingSourceId },
     z.object({ id: z.string() }),
   );
   return id;

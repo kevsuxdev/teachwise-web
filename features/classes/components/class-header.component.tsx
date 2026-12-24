@@ -25,7 +25,7 @@ export async function ClassHeader({ params }: ClassHeaderProps) {
           .filter(Boolean)
           .join(", ")}
         action={
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 print:hidden">
             <ButtonLink href={`/classes/${id}/edit`} variant="secondary">
               Edit
             </ButtonLink>
@@ -48,7 +48,7 @@ export async function ClassHeader({ params }: ClassHeaderProps) {
         }
       />
       {archivedAt && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-surface px-5 py-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-surface px-5 py-4 print:hidden">
           <p>This class is archived. Its records are kept.</p>
           <ActionButton
             variant="secondary"
@@ -61,9 +61,12 @@ export async function ClassHeader({ params }: ClassHeaderProps) {
       )}
       <nav
         aria-label="Class"
-        className="mb-6 flex gap-6 overflow-x-auto border-b border-border"
+        className="mb-6 flex gap-6 overflow-x-auto border-b border-border print:hidden"
       >
         <TabLink href={`/classes/${id}`}>Overview</TabLink>
+        <TabLink href={`/classes/${id}/gradebook`} includesSubpages>
+          Gradebook
+        </TabLink>
         <TabLink href={`/classes/${id}/students`} includesSubpages>
           Students
         </TabLink>

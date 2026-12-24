@@ -5,8 +5,12 @@ import { redirect } from "next/navigation";
 import {
   deleteAssessment,
   saveAssessment,
+  saveAssessmentChanges,
 } from "@/features/assessments/services/assessment.service";
-import { newAssessmentSchema } from "@/features/assessments/validations/assessment.validation";
+import {
+  assessmentDetailsSchema,
+  newAssessmentSchema,
+} from "@/features/assessments/validations/assessment.validation";
 import {
   createAuthorizedFailedState,
   createInvalidState,
@@ -34,6 +38,31 @@ export async function createAssessment(
 
   refresh();
   redirect(`/classes/${result.data.classId}`);
+}
+
+export async function updateAssessment(
+  assessmentId: string,
+  formData: FormData,
+): Promise<FormState> {
+  const result = assessmentDetailsSchema.safeParse(
+    Object.fromEntries(formData),
+  );
+
+  if (!result.success) {
+    return createInvalidState(result.error);
+  }
+
+  try {
+    await saveAssessmentChanges(requireRecordId(assessmentId), result.data);
+  } catch (error) {
+    return createAuthorizedFailedState(error, {
+      400: "The categories of this class changed. Reload this page and try again.",
+      409: "A recorded score is higher than this maximum. Change that score first.",
+    });
+  }
+
+  refresh();
+  return { status: "success" };
 }
 
 export async function removeAssessment(

@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
 import { removeAssessment } from "@/features/assessments/actions/assessment.action";
+import { AssessmentEditor } from "@/features/assessments/components/assessment-editor.component";
 import { AssessmentProgress } from "@/features/assessments/components/assessment-progress.component";
 import { ScoreForm } from "@/features/assessments/components/score-form.component";
 import {
@@ -14,6 +15,7 @@ import {
   getScores,
 } from "@/features/assessments/services/assessment.service";
 import { getClassLabel } from "@/features/classes/services/class-label.service";
+import { getGradingSetup } from "@/features/gradebook/services/gradebook.service";
 import { formatDate } from "@/lib/format-date";
 import { parsePageNumber } from "@/lib/page";
 import { requireRecordId } from "@/lib/record-id";
@@ -36,6 +38,8 @@ export async function AssessmentDetails({
   }
 
   const { title, heldOn, maxScore, class: assessedClass } = assessment;
+  const { categories } = await getGradingSetup(assessedClass.id);
+  const category = categories.find(({ id }) => id === assessment.categoryId);
   const classPath = `/classes/${assessedClass.id}`;
 
   return (
@@ -50,21 +54,25 @@ export async function AssessmentDetails({
             >
               {getClassLabel(assessedClass)}
             </Link>
-            , {formatDate(heldOn)}, out of {maxScore}
+            {category && `, ${category.name}`}, {formatDate(heldOn)}, out of{" "}
+            {maxScore}
           </>
         }
         action={
-          assessment.recordedCount === 0 && (
-            <ConfirmButton
-              title={`Delete ${title}?`}
-              description="This assessment has no scores yet. Deleting it can’t be undone."
-              confirmLabel="Delete assessment"
-              pendingLabel="Deleting…"
-              action={removeAssessment.bind(null, id, assessedClass.id)}
-            >
-              Delete
-            </ConfirmButton>
-          )
+          <div className="flex flex-wrap gap-3">
+            <AssessmentEditor assessment={assessment} categories={categories} />
+            {assessment.recordedCount === 0 && (
+              <ConfirmButton
+                title={`Delete ${title}?`}
+                description="This assessment has no scores yet. Deleting it can’t be undone."
+                confirmLabel="Delete assessment"
+                pendingLabel="Deleting…"
+                action={removeAssessment.bind(null, id, assessedClass.id)}
+              >
+                Delete
+              </ConfirmButton>
+            )}
+          </div>
         }
       />
       <Card className="max-w-3xl">

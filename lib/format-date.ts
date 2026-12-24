@@ -35,6 +35,14 @@ export function formatNearbyDate(date: string, today: string): string {
   );
 }
 
+export function formatMoment(moment: string, timeZone: string): string {
+  return new Intl.DateTimeFormat("en", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone,
+  }).format(new Date(moment));
+}
+
 export function toCalendarDate(moment: Date, timeZone: string): string {
   return new Intl.DateTimeFormat("sv-SE", { timeZone }).format(moment);
 }
