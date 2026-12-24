@@ -6,6 +6,7 @@ import {
   type Question,
 } from "@/features/questions/types/question.type";
 import { formatCount } from "@/lib/format-count";
+import { getPlainText } from "@/lib/markdown";
 
 export const QUESTION_COLUMNS =
   "@3xl:grid-cols-[minmax(0,6fr)_minmax(0,2fr)_minmax(0,2fr)_5rem]";
@@ -23,7 +24,9 @@ export function QuestionRow({
     <ListRow className={QUESTION_COLUMNS}>
       <div className="min-w-0">
         <h3 className="line-clamp-2 text-base font-medium break-words">
-          <RowLink href={`/quizzes/questions/${id}`}>{prompt}</RowLink>
+          <RowLink href={`/quizzes/questions/${id}`}>
+            {getPlainText(prompt)}
+          </RowLink>
         </h3>
         {topic && (
           <p className="break-words text-muted">

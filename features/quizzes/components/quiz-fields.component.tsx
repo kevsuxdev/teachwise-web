@@ -1,7 +1,7 @@
 import { FieldGroup } from "@/components/ui/field-group.component";
 import { FormColumns } from "@/components/ui/form-columns.component";
+import { MarkdownField } from "@/components/ui/markdown-field.component";
 import { SelectField } from "@/components/ui/select-field.component";
-import { TextAreaField } from "@/components/ui/text-area-field.component";
 import { TextField } from "@/components/ui/text-field.component";
 import type { QuizSummary } from "@/features/quizzes/types/quiz.type";
 import type { Subject } from "@/features/subjects/types/subject.type";
@@ -49,7 +49,8 @@ export function QuizFields({ quiz, subjects, fieldErrors }: QuizFieldsProps) {
         defaultValue={quiz?.title}
         errors={fieldErrors?.title}
       />
-      <TextAreaField
+      <MarkdownField
+        hasHeadings={false}
         label="Instructions (optional)"
         name="instructions"
         rows={3}

@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/shared/page-header.component";
 import { PrintButton } from "@/components/shared/print-button.component";
 import { PrintSheet } from "@/components/shared/print-sheet.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
+import { MarkdownText } from "@/components/ui/markdown-text.component";
 import { getMaterial } from "@/features/materials/services/material.service";
 import { requireRecordId } from "@/lib/record-id";
 
@@ -28,9 +29,11 @@ export async function MaterialSheet({ params }: MaterialSheetProps) {
         }
       />
       <PrintSheet>
-        <p className="leading-relaxed break-words whitespace-pre-wrap">
-          {content}
-        </p>
+        <MarkdownText
+          text={content}
+          headingLevel={2}
+          className="leading-relaxed"
+        />
       </PrintSheet>
     </>
   );

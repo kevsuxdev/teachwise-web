@@ -5,8 +5,8 @@ import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { FieldGroup } from "@/components/ui/field-group.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
+import { MarkdownField } from "@/components/ui/markdown-field.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
-import { TextAreaField } from "@/components/ui/text-area-field.component";
 import { TextField } from "@/components/ui/text-field.component";
 import { updateMaterial } from "@/features/materials/actions/material.action";
 import type { Material } from "@/features/materials/types/material.type";
@@ -52,7 +52,7 @@ function MaterialFields({ material }: MaterialFormProps) {
             </p>
           )}
         </div>
-        <TextAreaField
+        <MarkdownField
           label="Content"
           name="content"
           rows={16}

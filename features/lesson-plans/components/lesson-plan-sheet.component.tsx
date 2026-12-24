@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/shared/page-header.component";
 import { PrintButton } from "@/components/shared/print-button.component";
 import { PrintSheet } from "@/components/shared/print-sheet.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
+import { MarkdownText } from "@/components/ui/markdown-text.component";
 import { getClassLabel } from "@/features/classes/services/class-label.service";
 import { getLessonPlan } from "@/features/lesson-plans/services/lesson-plan.service";
 import { formatDate } from "@/lib/format-date";
@@ -53,9 +54,11 @@ export async function LessonPlanSheet({ params }: LessonPlanSheetProps) {
               <h2 className="mb-2 font-semibold print:break-after-avoid">
                 {heading}
               </h2>
-              <p className="leading-relaxed break-words whitespace-pre-line">
-                {text}
-              </p>
+              <MarkdownText
+                text={text ?? ""}
+                headingLevel={3}
+                className="leading-relaxed"
+              />
             </section>
           ))}
         </div>

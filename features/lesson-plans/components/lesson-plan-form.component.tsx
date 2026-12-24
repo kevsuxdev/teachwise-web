@@ -6,8 +6,8 @@ import { ButtonLink } from "@/components/ui/button-link.component";
 import { FieldGroup } from "@/components/ui/field-group.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
+import { MarkdownField } from "@/components/ui/markdown-field.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
-import { TextAreaField } from "@/components/ui/text-area-field.component";
 import { TextField } from "@/components/ui/text-field.component";
 import { ClassSelect } from "@/features/classes/components/class-select.component";
 import type { ClassSummary } from "@/features/classes/types/class.type";
@@ -92,7 +92,7 @@ function LessonPlanFields({
       </FieldGroup>
       <FieldGroup columns="@3xl:grid-cols-2 @5xl:grid-cols-3">
         <div className="flex flex-col @3xl:col-span-2 @5xl:col-span-1 *:grow">
-          <TextAreaField
+          <MarkdownField
             label="Learning objectives (optional)"
             name="objectives"
             rows={3}
@@ -101,14 +101,14 @@ function LessonPlanFields({
             errors={fieldErrors?.objectives}
           />
         </div>
-        <TextAreaField
+        <MarkdownField
           label="Lesson content (optional)"
           name="content"
           rows={8}
           defaultValue={shown?.content ?? ""}
           errors={fieldErrors?.content}
         />
-        <TextAreaField
+        <MarkdownField
           label="Activities and materials (optional)"
           name="activities"
           rows={4}

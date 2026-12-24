@@ -1,3 +1,4 @@
+import { MarkdownText } from "@/components/ui/markdown-text.component";
 import { AnswerSpace } from "@/features/quizzes/components/answer-space.component";
 import type { Question } from "@/features/questions/types/question.type";
 import type { Quiz } from "@/features/quizzes/types/quiz.type";
@@ -25,11 +26,7 @@ export function StudentCopy({ quiz, questions }: StudentCopyProps) {
       </div>
       {(quiz.instructions || quiz.timeLimitMinutes) && (
         <div className="mb-6 border-y border-border py-4">
-          {quiz.instructions && (
-            <p className="break-words whitespace-pre-line">
-              {quiz.instructions}
-            </p>
-          )}
+          {quiz.instructions && <MarkdownText text={quiz.instructions} />}
           {quiz.timeLimitMinutes && (
             <p className="font-medium">
               Time: {formatCount(quiz.timeLimitMinutes, "minute")}
@@ -47,12 +44,14 @@ export function StudentCopy({ quiz, questions }: StudentCopyProps) {
               {index + 1}.
             </span>
             <div className="min-w-0">
-              <p className="break-words whitespace-pre-line">
-                {question.prompt}{" "}
-                <span className="text-sm text-muted">
-                  ({formatCount(question.points, "point")})
-                </span>
-              </p>
+              <MarkdownText
+                text={question.prompt}
+                suffix={
+                  <span className="text-sm text-muted">
+                    ({formatCount(question.points, "point")})
+                  </span>
+                }
+              />
               <AnswerSpace question={question} />
             </div>
           </li>

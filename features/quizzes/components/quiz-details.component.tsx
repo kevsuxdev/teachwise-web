@@ -6,6 +6,7 @@ import { ActionButton } from "@/components/ui/action-button.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
+import { MarkdownText } from "@/components/ui/markdown-text.component";
 import {
   duplicateQuiz,
   removeQuiz,
@@ -65,9 +66,7 @@ export async function QuizDetails({ params }: QuizDetailsProps) {
         }
       />
       {quiz.instructions && (
-        <p className="mb-6 max-w-prose break-words whitespace-pre-line">
-          {quiz.instructions}
-        </p>
+        <MarkdownText text={quiz.instructions} className="mb-6 max-w-prose" />
       )}
       <ListCard
         toolbar={

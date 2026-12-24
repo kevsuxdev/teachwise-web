@@ -1,3 +1,4 @@
+import { MarkdownField } from "@/components/ui/markdown-field.component";
 import { SelectField } from "@/components/ui/select-field.component";
 import { TextAreaField } from "@/components/ui/text-area-field.component";
 import { ChoiceFields } from "@/features/questions/components/choice-fields.component";
@@ -47,16 +48,21 @@ export function AnswerFields({
     );
   }
 
-  const isEssay = type === "essay";
+  const answerField = {
+    name: "answer",
+    defaultValue: saved?.answer ?? "",
+    hint: "Shown only in the answer key.",
+    errors: fieldErrors?.answer,
+  };
 
-  return (
-    <TextAreaField
-      label={isEssay ? "Scoring guide (optional)" : "Answer (optional)"}
-      name="answer"
-      rows={isEssay ? 4 : 2}
-      defaultValue={saved?.answer ?? ""}
-      hint="Shown only in the answer key."
-      errors={fieldErrors?.answer}
+  return type === "essay" ? (
+    <MarkdownField
+      {...answerField}
+      hasHeadings={false}
+      label="Scoring guide (optional)"
+      rows={4}
     />
+  ) : (
+    <TextAreaField {...answerField} label="Answer (optional)" rows={2} />
   );
 }

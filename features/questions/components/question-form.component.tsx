@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/button-link.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormColumns } from "@/components/ui/form-columns.component";
 import { FormMessage } from "@/components/ui/form-message.component";
+import { MarkdownField } from "@/components/ui/markdown-field.component";
 import { SelectField } from "@/components/ui/select-field.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { TextAreaField } from "@/components/ui/text-area-field.component";
@@ -117,7 +118,8 @@ function QuestionFields({
             </option>
           ))}
         </SelectField>
-        <TextAreaField
+        <MarkdownField
+          hasHeadings={false}
           label="Question"
           name="prompt"
           rows={3}

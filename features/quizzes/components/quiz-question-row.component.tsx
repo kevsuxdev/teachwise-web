@@ -9,6 +9,7 @@ import {
   getChoiceLetter,
 } from "@/features/questions/services/question-text.service";
 import type { Question } from "@/features/questions/types/question.type";
+import { getPlainText } from "@/lib/markdown";
 
 type QuizQuestionRowProps = {
   quizId: string;
@@ -41,7 +42,7 @@ export function QuizQuestionRow({
       <div className="min-w-0">
         <h3 className="text-base font-medium break-words whitespace-pre-line">
           <RowLink href={`/quizzes/questions/${id}?quizId=${quizId}`}>
-            {prompt}
+            {getPlainText(prompt)}
           </RowLink>
         </h3>
         {choices.length > 0 && (
@@ -68,7 +69,9 @@ export function QuizQuestionRow({
         {shownAnswer && (
           <p className="my-1 line-clamp-3 break-words whitespace-pre-line">
             <span className="text-muted">Answer: </span>
-            {shownAnswer}
+            {question.type === "essay"
+              ? getPlainText(shownAnswer)
+              : shownAnswer}
           </p>
         )}
         <p className="text-muted">{describeQuestion(question)}</p>

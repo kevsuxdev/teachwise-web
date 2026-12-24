@@ -20,6 +20,7 @@ import { describeQuiz } from "@/features/quizzes/services/quiz-text.service";
 import { getQuiz } from "@/features/quizzes/services/quiz.service";
 import { getSubjects } from "@/features/subjects/services/subject.service";
 import { describeResults } from "@/lib/format-count";
+import { getPlainText } from "@/lib/markdown";
 import { parsePageNumber } from "@/lib/page";
 import { requireRecordId } from "@/lib/record-id";
 
@@ -94,7 +95,7 @@ export async function QuestionPicker({
           submitLabel="Add to the quiz"
           records={items.map((question) => ({
             id: question.id,
-            title: question.prompt,
+            title: getPlainText(question.prompt),
             details: [
               describeQuestion(question),
               question.subject?.name,
