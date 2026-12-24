@@ -1,8 +1,10 @@
-import Link from "next/link";
+import { ClipboardIcon } from "@/components/icons/clipboard.icon";
+import { EmptyMessage } from "@/components/shared/empty-message.component";
+import { ListCard } from "@/components/shared/list-card.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
-import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { AssessmentProgress } from "@/features/assessments/components/assessment-progress.component";
+import { AssessmentRow } from "@/features/assessments/components/assessment-row.component";
 import { getAssessments } from "@/features/assessments/services/assessment.service";
 import { createRecordPath } from "@/lib/create-record-path";
 import { formatDate } from "@/lib/format-date";
@@ -11,36 +13,35 @@ export async function ClassAssessments({ classId }: { classId: string }) {
   const { items, total } = await getAssessments({ classId, sort: "-heldOn" });
 
   return (
-    <Card>
-      <CardHeader title="Assessments">
-        <ButtonLink
-          href={createRecordPath("/assessments/new", classId)}
-          variant="secondary"
-        >
-          Add an assessment
-        </ButtonLink>
-      </CardHeader>
+    <ListCard
+      toolbar={
+        <CardHeader title="Assessments">
+          <ButtonLink
+            href={createRecordPath("/assessments/new", classId)}
+            variant="secondary"
+          >
+            Add an assessment
+          </ButtonLink>
+        </CardHeader>
+      }
+    >
       {total === 0 ? (
-        <p className="px-5 py-6 text-sm text-muted sm:px-6">
-          No assessments yet. Add a quiz, exam or project to record its scores.
-        </p>
+        <EmptyMessage
+          icon={<ClipboardIcon />}
+          title="No assessments yet"
+          text="Add a quiz, exam or project to record its scores."
+        />
       ) : (
         <ul className="divide-y divide-border">
           {items.map(({ id, title, heldOn, ...progress }) => (
-            <li
+            <AssessmentRow
               key={id}
-              className="relative px-5 py-3.5 transition-colors hover:bg-surface/60 sm:px-6"
+              id={id}
+              title={title}
+              details={formatDate(heldOn)}
             >
-              <Link
-                href={`/assessments/${id}`}
-                className="font-medium break-words after:absolute after:inset-0"
-              >
-                {title}
-              </Link>
-              <p className="text-sm text-muted">
-                {formatDate(heldOn)}, <AssessmentProgress {...progress} />
-              </p>
-            </li>
+              <AssessmentProgress {...progress} />
+            </AssessmentRow>
           ))}
         </ul>
       )}
@@ -49,6 +50,6 @@ export async function ClassAssessments({ classId }: { classId: string }) {
           Showing the latest {items.length} of {total} assessments.
         </p>
       )}
-    </Card>
+    </ListCard>
   );
 }

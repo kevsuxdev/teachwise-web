@@ -1,5 +1,11 @@
-import { ManagedRow } from "@/components/shared/managed-row.component";
-import { Card } from "@/components/ui/card.component";
+import { BookIcon } from "@/components/icons/book.icon";
+import { EmptyMessage } from "@/components/shared/empty-message.component";
+import { ListCard } from "@/components/shared/list-card.component";
+import { ListColumns } from "@/components/shared/list-columns.component";
+import {
+  MANAGED_COLUMNS,
+  ManagedRow,
+} from "@/components/shared/managed-row.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { removeSubject } from "@/features/subjects/actions/subject.action";
 import { SubjectForm } from "@/features/subjects/components/subject-form.component";
@@ -9,32 +15,45 @@ export async function SubjectList() {
   const { items } = await getSubjects();
 
   return (
-    <Card>
-      <CardHeader title="Subjects">
-        <SubjectForm>Add a subject</SubjectForm>
-      </CardHeader>
+    <ListCard
+      toolbar={
+        <CardHeader title="Subjects">
+          <SubjectForm>Add a subject</SubjectForm>
+        </CardHeader>
+      }
+    >
       {items.length === 0 ? (
-        <p className="px-5 py-6 text-sm text-muted sm:px-6">
-          No subjects yet. You can also add one while creating a class.
-        </p>
+        <EmptyMessage
+          icon={<BookIcon />}
+          title="No subjects yet"
+          text="You can also add one while creating a class."
+        />
       ) : (
-        <ul className="divide-y divide-border">
-          {items.map((subject) => (
-            <ManagedRow
-              key={subject.id}
-              name={subject.name}
-              details={subject.code}
-              classCount={subject.classCount}
-              editor={
-                <SubjectForm subject={subject} variant="quiet">
-                  Edit
-                </SubjectForm>
-              }
-              onDelete={removeSubject.bind(null, subject.id)}
-            />
-          ))}
-        </ul>
+        <>
+          <ListColumns className={MANAGED_COLUMNS}>
+            <span>Subject</span>
+            <span>Code</span>
+            <span>Used by</span>
+          </ListColumns>
+          <ul className="divide-y divide-border">
+            {items.map((subject) => (
+              <ManagedRow
+                key={subject.id}
+                name={subject.name}
+                detailsLabel="Code"
+                details={subject.code}
+                classCount={subject.classCount}
+                editor={
+                  <SubjectForm subject={subject} variant="quiet">
+                    Edit
+                  </SubjectForm>
+                }
+                onDelete={removeSubject.bind(null, subject.id)}
+              />
+            ))}
+          </ul>
+        </>
       )}
-    </Card>
+    </ListCard>
   );
 }
