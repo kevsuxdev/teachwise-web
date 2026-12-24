@@ -19,7 +19,7 @@ export function AcademicPeriodChoice({
   fieldErrors,
 }: AcademicPeriodChoiceProps) {
   return (
-    <>
+    <div className="flex flex-col gap-5 border-t border-border pt-5">
       {academicPeriods.length > 0 ? (
         <SelectField
           label="Academic period"
@@ -63,6 +63,6 @@ export function AcademicPeriodChoice({
           </div>
         </NewRecordFields>
       )}
-    </>
+    </div>
   );
 }

@@ -8,6 +8,7 @@ import {
   type SubmitEvent,
 } from "react";
 import { ButtonLink } from "@/components/ui/button-link.component";
+import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { TextField } from "@/components/ui/text-field.component";
@@ -80,6 +81,13 @@ function ClassFields({ subjects, academicPeriods }: ClassFormProps) {
           errors={state.fieldErrors?.section}
         />
       </div>
+      <TextField
+        label="Schedule (optional)"
+        name="scheduleNotes"
+        autoComplete="off"
+        hint="For example, Mon and Wed, 8:00–9:30, Room 204."
+        errors={state.fieldErrors?.scheduleNotes}
+      />
       <SubjectChoice
         subjects={subjects}
         subjectId={subjectId}
@@ -92,19 +100,12 @@ function ClassFields({ subjects, academicPeriods }: ClassFormProps) {
         onChange={setAcademicPeriodId}
         fieldErrors={state.fieldErrors}
       />
-      <TextField
-        label="Schedule (optional)"
-        name="scheduleNotes"
-        autoComplete="off"
-        hint="For example, Mon and Wed, 8:00–9:30, Room 204."
-        errors={state.fieldErrors?.scheduleNotes}
-      />
-      <div className="flex flex-wrap gap-3 pt-2">
+      <FormActions>
         <SubmitButton pendingLabel="Creating…">Create class</SubmitButton>
         <ButtonLink href="/dashboard" variant="secondary">
           Cancel
         </ButtonLink>
-      </div>
+      </FormActions>
     </form>
   );
 }

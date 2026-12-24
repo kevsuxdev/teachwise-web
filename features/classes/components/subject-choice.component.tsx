@@ -19,7 +19,7 @@ export function SubjectChoice({
   fieldErrors,
 }: SubjectChoiceProps) {
   return (
-    <>
+    <div className="flex flex-col gap-5 border-t border-border pt-5">
       {subjects.length > 0 ? (
         <SelectField
           label="Subject"
@@ -59,6 +59,6 @@ export function SubjectChoice({
           </div>
         </NewRecordFields>
       )}
-    </>
+    </div>
   );
 }
