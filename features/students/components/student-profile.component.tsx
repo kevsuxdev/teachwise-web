@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { TextLink } from "@/components/ui/text-link.component";
 import { StudentGrade } from "@/features/gradebook/components/student-grade.component";
+import { StudentResults } from "@/features/reports/components/student-results.component";
 import { restoreStudent } from "@/features/students/actions/student.action";
 import { StudentDetailsForm } from "@/features/students/components/student-details-form.component";
 import { getListedName } from "@/features/students/services/student-name.service";
@@ -45,6 +46,9 @@ export async function StudentProfile({ params }: StudentProfileProps) {
       <div className="flex max-w-3xl flex-col gap-6">
         <Suspense fallback={<CardSkeleton label="Loading the grade" />}>
           <StudentGrade classId={classId} studentId={studentId} />
+        </Suspense>
+        <Suspense fallback={<CardSkeleton label="Loading the results" />}>
+          <StudentResults classId={classId} studentId={studentId} />
         </Suspense>
         <Card className="print:hidden">
           <CardHeader title="Details" />

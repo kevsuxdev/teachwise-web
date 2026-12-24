@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { z } from "zod";
 import { scoreStatusSchema } from "@/features/assessments/services/assessment.service";
 import type {
@@ -122,15 +123,13 @@ export async function getGradebook(
   });
 }
 
-export async function getStudentGradebook(
-  classId: string,
-  studentId: string,
-): Promise<StudentGradebook> {
-  return getAuthorized(
-    `/classes/${classId}/gradebook/${studentId}`,
-    studentGradebookSchema,
-  );
-}
+export const getStudentGradebook = cache(
+  (classId: string, studentId: string): Promise<StudentGradebook> =>
+    getAuthorized(
+      `/classes/${classId}/gradebook/${studentId}`,
+      studentGradebookSchema,
+    ),
+);
 
 export async function getGradingSetup(classId: string): Promise<GradingSetup> {
   return getAuthorized(`/classes/${classId}/grading-setup`, setupSchema);
