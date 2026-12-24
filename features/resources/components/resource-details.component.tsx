@@ -1,3 +1,4 @@
+import { PageColumns } from "@/components/shared/page-columns.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { getButtonClassName } from "@/components/ui/button.component";
 import { Card } from "@/components/ui/card.component";
@@ -61,20 +62,25 @@ export async function ResourceDetails({ params }: ResourceDetailsProps) {
           </div>
         }
       />
-      <div className="flex max-w-3xl flex-col gap-6">
+      <PageColumns
+        aside={
+          <>
+            <Card>
+              <CardHeader title="Details" />
+              <ResourceForm
+                resource={{ id, name, folder, tags }}
+                folders={folders.items}
+              />
+            </Card>
+            <ResourceUses uses={uses} />
+          </>
+        }
+      >
         <Card className="overflow-hidden">
           <CardHeader title="Preview" />
           <ResourcePreview {...resource} />
         </Card>
-        <Card>
-          <CardHeader title="Details" />
-          <ResourceForm
-            resource={{ id, name, folder, tags }}
-            folders={folders.items}
-          />
-        </Card>
-        <ResourceUses uses={uses} />
-      </div>
+      </PageColumns>
     </>
   );
 }

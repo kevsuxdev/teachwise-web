@@ -40,14 +40,14 @@ export function GradeSample({ categories }: { categories: WrittenCategory[] }) {
   return (
     <section
       aria-label="Sample grade"
-      className="rounded-xl bg-surface px-4 py-4 sm:px-5"
+      className="@container rounded-xl bg-surface px-4 py-4 sm:px-5"
     >
       <h3 className="text-sm font-medium">Try a sample grade</h3>
       <p className="mt-0.5 mb-3 text-sm text-muted">
         Type a result for each category. Clear one to see what happens before it
         has scores.
       </p>
-      <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+      <ul className="grid gap-x-6 gap-y-2 @lg:grid-cols-2">
         {samples.map(({ key, name, weight, written }) => (
           <li key={key} className="flex items-center justify-between gap-3">
             <label

@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
@@ -35,20 +36,30 @@ function MaterialFields({ material }: MaterialFormProps) {
       noValidate
       className="flex flex-col gap-5"
     >
-      <TextField
-        label="Title"
-        name="title"
-        autoComplete="off"
-        defaultValue={material.title}
-        errors={fieldErrors?.title}
-      />
-      <TextAreaField
-        label="Content"
-        name="content"
-        rows={12}
-        defaultValue={material.content}
-        errors={fieldErrors?.content}
-      />
+      <FieldGroup columns="@3xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] @3xl:gap-8">
+        <div className="flex flex-col gap-4">
+          <TextField
+            label="Title"
+            name="title"
+            autoComplete="off"
+            defaultValue={material.title}
+            errors={fieldErrors?.title}
+          />
+          {material.isAiAssisted && (
+            <p className="text-sm text-pretty text-muted">
+              AI wrote the first version and can get things wrong. Check and
+              edit it before you use it in class.
+            </p>
+          )}
+        </div>
+        <TextAreaField
+          label="Content"
+          name="content"
+          rows={16}
+          defaultValue={material.content}
+          errors={fieldErrors?.content}
+        />
+      </FieldGroup>
       <FormActions>
         <SubmitButton pendingLabel="Saving…">Save changes</SubmitButton>
         {(message || status === "error") && (

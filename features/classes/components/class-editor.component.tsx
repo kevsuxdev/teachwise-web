@@ -16,7 +16,7 @@ export async function ClassEditor({ params }: ClassEditorProps) {
   ]);
 
   return (
-    <Card className="max-w-2xl p-5 sm:p-6">
+    <Card className="p-5 sm:p-6">
       <h2 className="mb-5 text-lg font-semibold">Edit class</h2>
       <ClassForm
         subjects={subjects.items}

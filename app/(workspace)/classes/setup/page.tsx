@@ -21,7 +21,7 @@ export default function ClassSetupPage() {
           </ButtonLink>
         }
       />
-      <div className="flex flex-col gap-6">
+      <div className="grid items-start gap-6 2xl:grid-cols-2">
         <Suspense fallback={<CardSkeleton label="Loading your subjects" />}>
           <SubjectList />
         </Suspense>

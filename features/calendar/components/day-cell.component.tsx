@@ -15,7 +15,7 @@ export function DayCell({ date, events, isInMonth, today }: DayCellProps) {
   return (
     <td
       aria-current={isToday ? "date" : undefined}
-      className={`h-28 p-1.5 align-top ${isInMonth ? "" : "bg-background"}`}
+      className={`h-28 p-1.5 2xl:h-32 align-top ${isInMonth ? "" : "bg-background"}`}
     >
       <time
         dateTime={date}

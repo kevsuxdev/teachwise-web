@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PageColumns } from "@/components/shared/page-columns.component";
 import { Card } from "@/components/ui/card.component";
 import { DraftForm } from "@/features/assistant/components/draft-form.component";
 import { ExampleList } from "@/features/assistant/components/example-list.component";
@@ -47,7 +48,7 @@ export async function AssistantWorkbench({
         {usedCount} of {monthlyLimit} drafts used this month. The count starts
         again on {resetDate}.
       </p>
-      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,48rem)_minmax(0,20rem)]">
+      <PageColumns aside={<ExampleList />}>
         <Card className="p-5 sm:p-6">
           <DraftForm
             key={JSON.stringify(params)}
@@ -57,15 +58,14 @@ export async function AssistantWorkbench({
             defaultClassId={findRecordId(params.classId)}
           />
         </Card>
-        <ExampleList />
-      </div>
+      </PageColumns>
     </>
   );
 }
 
 function Notice({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <Card className="flex max-w-2xl flex-col gap-2 p-5 sm:p-6">
+    <Card className="flex flex-col gap-2 p-5 sm:p-6">
       <h2 className="font-semibold">{title}</h2>
       <p className="text-pretty text-muted">{children}</p>
     </Card>

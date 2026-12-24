@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { PasswordField } from "@/components/ui/password-field.component";
@@ -19,19 +20,21 @@ export function PasswordForm() {
           {state.message}
         </FormMessage>
       )}
-      <PasswordField
-        label="Current password"
-        name="currentPassword"
-        autoComplete="current-password"
-        errors={state.fieldErrors?.currentPassword}
-      />
-      <PasswordField
-        label="New password"
-        name="newPassword"
-        autoComplete="new-password"
-        hint={PASSWORD_HINT}
-        errors={state.fieldErrors?.newPassword}
-      />
+      <FieldGroup>
+        <PasswordField
+          label="Current password"
+          name="currentPassword"
+          autoComplete="current-password"
+          errors={state.fieldErrors?.currentPassword}
+        />
+        <PasswordField
+          label="New password"
+          name="newPassword"
+          autoComplete="new-password"
+          hint={PASSWORD_HINT}
+          errors={state.fieldErrors?.newPassword}
+        />
+      </FieldGroup>
       <FormActions>
         <SubmitButton pendingLabel="Changing…">Change password</SubmitButton>
       </FormActions>

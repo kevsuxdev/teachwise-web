@@ -4,6 +4,7 @@ import { startTransition, useActionState, useState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { FormActions } from "@/components/ui/form-actions.component";
+import { FormColumns } from "@/components/ui/form-columns.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { TextField } from "@/components/ui/text-field.component";
@@ -58,28 +59,35 @@ function AssessmentFields({
       className="flex flex-col gap-5"
     >
       {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
-      <TextField
-        label="Title"
-        name="title"
-        autoComplete="off"
-        defaultValue={quiz?.title}
-        hint="For example, Quiz 1 or Midterm exam."
-        errors={state.fieldErrors?.title}
-      />
-      <ClassSelect
-        classes={classes}
-        defaultClassId={defaultClassId}
-        onChange={showCategories}
-        errors={state.fieldErrors?.classId}
-      />
-      <CategorySelect
-        categories={categories}
-        errors={state.fieldErrors?.categoryId}
-      />
-      <AssessmentScheduleFields
-        assessment={quiz && { maxScore: quiz.totalPoints }}
-        fieldErrors={state.fieldErrors}
-      />
+      <FormColumns
+        aside={
+          <>
+            <ClassSelect
+              classes={classes}
+              defaultClassId={defaultClassId}
+              onChange={showCategories}
+              errors={state.fieldErrors?.classId}
+            />
+            <CategorySelect
+              categories={categories}
+              errors={state.fieldErrors?.categoryId}
+            />
+          </>
+        }
+      >
+        <TextField
+          label="Title"
+          name="title"
+          autoComplete="off"
+          defaultValue={quiz?.title}
+          hint="For example, Quiz 1 or Midterm exam."
+          errors={state.fieldErrors?.title}
+        />
+        <AssessmentScheduleFields
+          assessment={quiz && { maxScore: quiz.totalPoints }}
+          fieldErrors={state.fieldErrors}
+        />
+      </FormColumns>
       <FormActions>
         <SubmitButton pendingLabel="Adding…">Add assessment</SubmitButton>
         <ButtonLink

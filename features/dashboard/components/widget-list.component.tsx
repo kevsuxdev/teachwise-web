@@ -25,7 +25,7 @@ export function WidgetList({ widgets }: { widgets: Widget[] }) {
         return (
           <div
             key={name}
-            className={`min-w-0 grow ${name === "classes" ? "basis-full" : "basis-88"}`}
+            className={`min-w-0 ${name === "classes" ? "grow-2 basis-full 2xl:basis-7/12" : "grow basis-88 2xl:basis-1/4"}`}
           >
             <Suspense
               fallback={

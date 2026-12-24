@@ -1,4 +1,5 @@
 import type { Ref } from "react";
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { TextField } from "@/components/ui/text-field.component";
 import type { Student } from "@/features/students/types/student.type";
 import type { FormState } from "@/lib/form-state";
@@ -15,7 +16,7 @@ export function StudentFields({
   fieldErrors,
 }: StudentFieldsProps) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 @3xl:grid-cols-4">
+    <FieldGroup columns="@sm:grid-cols-2 @3xl:grid-cols-4">
       <TextField
         ref={firstNameRef}
         label="First name"
@@ -45,6 +46,6 @@ export function StudentFields({
         defaultValue={student?.studentNumber ?? ""}
         errors={fieldErrors?.studentNumber}
       />
-    </div>
+    </FieldGroup>
   );
 }

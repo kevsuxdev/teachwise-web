@@ -49,13 +49,7 @@ export async function MaterialEditor({ params }: MaterialEditorProps) {
           </div>
         }
       />
-      {material.isAiAssisted && (
-        <p className="mb-5 max-w-3xl text-pretty text-muted">
-          AI wrote the first version and can get things wrong. Check and edit it
-          before you use it in class.
-        </p>
-      )}
-      <Card className="max-w-3xl p-5 sm:p-6">
+      <Card className="p-5 sm:p-6">
         <MaterialForm material={material} />
       </Card>
     </>

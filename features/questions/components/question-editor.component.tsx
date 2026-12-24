@@ -45,7 +45,7 @@ export async function QuestionEditor({
           )
         }
       />
-      <Card className="max-w-3xl p-5 sm:p-6">
+      <Card className="p-5 sm:p-6">
         <QuestionForm
           question={question}
           subjects={subjects.items}

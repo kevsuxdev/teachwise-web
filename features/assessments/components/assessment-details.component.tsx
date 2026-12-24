@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { CardSkeleton } from "@/components/shared/card-skeleton.component";
+import { PageColumns } from "@/components/shared/page-columns.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { Pagination } from "@/components/shared/pagination.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
@@ -78,33 +79,40 @@ export async function AssessmentDetails({
           </div>
         }
       />
-      <Card className="max-w-3xl">
-        <CardHeader title="Scores">
-          <p className="text-sm text-muted">
-            <AssessmentProgress {...assessment} />
-          </p>
-        </CardHeader>
-        {scores.items.length === 0 ? (
-          <div className="flex flex-col items-start gap-4 px-5 py-6 sm:px-6">
-            <p className="text-muted">
-              Add the students of this class, then enter their scores here.
+      <PageColumns
+        aside={
+          <Suspense
+            fallback={<CardSkeleton label="Loading the attached files" />}
+          >
+            <AttachedResources target={{ type: "assessment", id }} />
+          </Suspense>
+        }
+      >
+        <Card>
+          <CardHeader title="Scores">
+            <p className="text-sm text-muted">
+              <AssessmentProgress {...assessment} />
             </p>
-            <ButtonLink href={`${classPath}/students`} variant="secondary">
-              Add students
-            </ButtonLink>
-          </div>
-        ) : (
-          <ScoreForm key={page} assessmentId={id} scores={scores.items} />
-        )}
-        <Pagination
-          path={`/assessments/${id}`}
-          page={page}
-          total={scores.total}
-        />
-      </Card>
-      <Suspense fallback={<CardSkeleton label="Loading the attached files" />}>
-        <AttachedResources target={{ type: "assessment", id }} />
-      </Suspense>
+          </CardHeader>
+          {scores.items.length === 0 ? (
+            <div className="flex flex-col items-start gap-4 px-5 py-6 sm:px-6">
+              <p className="text-muted">
+                Add the students of this class, then enter their scores here.
+              </p>
+              <ButtonLink href={`${classPath}/students`} variant="secondary">
+                Add students
+              </ButtonLink>
+            </div>
+          ) : (
+            <ScoreForm key={page} assessmentId={id} scores={scores.items} />
+          )}
+          <Pagination
+            path={`/assessments/${id}`}
+            page={page}
+            total={scores.total}
+          />
+        </Card>
+      </PageColumns>
     </>
   );
 }

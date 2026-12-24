@@ -59,7 +59,7 @@ export async function DeadlineEditor({ params }: DeadlineEditorProps) {
           </div>
         }
       />
-      <Card className="max-w-2xl p-5 sm:p-6">
+      <Card className="p-5 sm:p-6">
         <DeadlineForm
           classes={classes}
           deadline={deadline}

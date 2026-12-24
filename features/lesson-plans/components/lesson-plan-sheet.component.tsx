@@ -1,7 +1,7 @@
 import { PageHeader } from "@/components/shared/page-header.component";
 import { PrintButton } from "@/components/shared/print-button.component";
+import { PrintSheet } from "@/components/shared/print-sheet.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
-import { Card } from "@/components/ui/card.component";
 import { getClassLabel } from "@/features/classes/services/class-label.service";
 import { getLessonPlan } from "@/features/lesson-plans/services/lesson-plan.service";
 import { formatDate } from "@/lib/format-date";
@@ -43,21 +43,23 @@ export async function LessonPlanSheet({ params }: LessonPlanSheetProps) {
           </div>
         }
       />
-      <Card className="flex max-w-3xl flex-col gap-7 p-5 sm:p-8 print:block print:max-w-none print:border-0 print:p-0">
-        {sections.length === 0 && (
-          <p className="text-muted">This lesson plan has no content yet.</p>
-        )}
-        {sections.map(({ heading, text }) => (
-          <section key={heading} className="print:mb-7">
-            <h2 className="mb-2 font-semibold print:break-after-avoid">
-              {heading}
-            </h2>
-            <p className="max-w-prose leading-relaxed break-words whitespace-pre-line print:max-w-none">
-              {text}
-            </p>
-          </section>
-        ))}
-      </Card>
+      <PrintSheet>
+        <div className="flex flex-col gap-7 print:block">
+          {sections.length === 0 && (
+            <p className="text-muted">This lesson plan has no content yet.</p>
+          )}
+          {sections.map(({ heading, text }) => (
+            <section key={heading} className="print:mb-7">
+              <h2 className="mb-2 font-semibold print:break-after-avoid">
+                {heading}
+              </h2>
+              <p className="leading-relaxed break-words whitespace-pre-line">
+                {text}
+              </p>
+            </section>
+          ))}
+        </div>
+      </PrintSheet>
     </>
   );
 }

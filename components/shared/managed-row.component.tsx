@@ -5,7 +5,7 @@ import { formatCount } from "@/lib/format-count";
 import type { FormState } from "@/lib/form-state";
 
 export const MANAGED_COLUMNS =
-  "@3xl:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,2fr)_9rem]";
+  "@3xl:grid-cols-[minmax(0,4fr)_minmax(0,4fr)_minmax(0,2fr)_8.5rem]";
 
 type ManagedRowProps = {
   name: string;

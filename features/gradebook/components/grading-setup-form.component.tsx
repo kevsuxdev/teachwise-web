@@ -52,52 +52,60 @@ function GradingSetupFields({ classId, setup }: GradingSetupFormProps) {
       className="flex flex-col gap-7 px-5 py-5 sm:px-6"
     >
       {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
-      <CategoryFields
-        categories={categories}
-        onChange={setCategories}
-        fieldErrors={state.fieldErrors}
-      />
-      {categories.length > 0 && <GradeSample categories={categories} />}
-      <ChoiceField
-        legend="Combining scores"
-        name="averagingMethod"
-        defaultValue={setup.averagingMethod}
-        options={[
-          {
-            value: "points",
-            label: AVERAGING_LABELS.points,
-            description:
-              "Bigger assessments count more. 8 out of 10 and 60 out of 100 make 61.82%.",
-          },
-          {
-            value: "percentages",
-            label: AVERAGING_LABELS.percentages,
-            description:
-              "Every assessment counts the same. 8 out of 10 and 60 out of 100 make 70%.",
-          },
-        ]}
-      />
-      <ChoiceField
-        legend="Missing scores"
-        name="missingScoreRule"
-        defaultValue={setup.missingScoreRule}
-        options={[
-          {
-            value: "zero",
-            label: MISSING_SCORE_LABELS.zero,
-            description: "Work that was not handed in lowers the grade.",
-          },
-          {
-            value: "excluded",
-            label: MISSING_SCORE_LABELS.excluded,
-            description: "Only recorded scores are used.",
-          },
-        ]}
-      />
-      <p className="max-w-prose text-sm text-muted">
-        Exempt and not yet scored work is always left out. If a category has no
-        scores yet, the other categories share its weight.
-      </p>
+      <div className="@container">
+        <div className="grid gap-7 @3xl:grid-cols-2 @3xl:gap-8">
+          <div className="flex min-w-0 flex-col gap-7">
+            <CategoryFields
+              categories={categories}
+              onChange={setCategories}
+              fieldErrors={state.fieldErrors}
+            />
+            {categories.length > 0 && <GradeSample categories={categories} />}
+          </div>
+          <div className="flex min-w-0 flex-col gap-7 @3xl:border-l @3xl:border-border @3xl:pl-8">
+            <ChoiceField
+              legend="Combining scores"
+              name="averagingMethod"
+              defaultValue={setup.averagingMethod}
+              options={[
+                {
+                  value: "points",
+                  label: AVERAGING_LABELS.points,
+                  description:
+                    "Bigger assessments count more. 8 out of 10 and 60 out of 100 make 61.82%.",
+                },
+                {
+                  value: "percentages",
+                  label: AVERAGING_LABELS.percentages,
+                  description:
+                    "Every assessment counts the same. 8 out of 10 and 60 out of 100 make 70%.",
+                },
+              ]}
+            />
+            <ChoiceField
+              legend="Missing scores"
+              name="missingScoreRule"
+              defaultValue={setup.missingScoreRule}
+              options={[
+                {
+                  value: "zero",
+                  label: MISSING_SCORE_LABELS.zero,
+                  description: "Work that was not handed in lowers the grade.",
+                },
+                {
+                  value: "excluded",
+                  label: MISSING_SCORE_LABELS.excluded,
+                  description: "Only recorded scores are used.",
+                },
+              ]}
+            />
+            <p className="max-w-prose text-sm text-muted">
+              Exempt and not yet scored work is always left out. If a category
+              has no scores yet, the other categories share its weight.
+            </p>
+          </div>
+        </div>
+      </div>
       <FormActions>
         <SubmitButton pendingLabel="Saving…">Save grading setup</SubmitButton>
         <ButtonLink href={`/classes/${classId}/gradebook`} variant="secondary">

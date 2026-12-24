@@ -14,7 +14,7 @@ export async function GradingSetup({ params }: GradingSetupProps) {
   const setup = await getGradingSetup(classId);
 
   return (
-    <Card className="max-w-3xl">
+    <Card>
       <CardHeader title="Grading setup" />
       <GradingSetupForm classId={classId} setup={setup} />
     </Card>

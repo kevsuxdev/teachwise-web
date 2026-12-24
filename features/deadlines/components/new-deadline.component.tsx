@@ -9,7 +9,7 @@ export async function NewDeadline({ searchParams }: NewDeadlineProps) {
   const isFromCalendar = from === "calendar";
 
   return (
-    <Card className="max-w-2xl p-5 sm:p-6">
+    <Card className="p-5 sm:p-6">
       <DeadlineForm
         classes={classes.items}
         returnPath={isFromCalendar ? "/calendar" : "/dashboard"}

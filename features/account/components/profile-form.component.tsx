@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
@@ -19,7 +20,7 @@ export function ProfileForm({ user }: { user: User }) {
           {state.message}
         </FormMessage>
       )}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <FieldGroup>
         <TextField
           label="First name"
           name="firstName"
@@ -34,29 +35,31 @@ export function ProfileForm({ user }: { user: User }) {
           defaultValue={state.values?.lastName ?? user.lastName}
           errors={state.fieldErrors?.lastName}
         />
-      </div>
-      <TextField
-        label="Email"
-        name="email"
-        type="email"
-        readOnly
-        value={user.email}
-        hint="Your sign-in email can’t be changed yet."
-      />
-      <TextField
-        label="Job title (optional)"
-        name="jobTitle"
-        autoComplete="organization-title"
-        defaultValue={state.values?.jobTitle ?? user.jobTitle ?? ""}
-        errors={state.fieldErrors?.jobTitle}
-      />
-      <TextField
-        label="School or institution (optional)"
-        name="institution"
-        autoComplete="organization"
-        defaultValue={state.values?.institution ?? user.institution ?? ""}
-        errors={state.fieldErrors?.institution}
-      />
+      </FieldGroup>
+      <FieldGroup columns="@3xl:grid-cols-3">
+        <TextField
+          label="Email"
+          name="email"
+          type="email"
+          readOnly
+          value={user.email}
+          hint="Your sign-in email can’t be changed yet."
+        />
+        <TextField
+          label="Job title (optional)"
+          name="jobTitle"
+          autoComplete="organization-title"
+          defaultValue={state.values?.jobTitle ?? user.jobTitle ?? ""}
+          errors={state.fieldErrors?.jobTitle}
+        />
+        <TextField
+          label="School or institution (optional)"
+          name="institution"
+          autoComplete="organization"
+          defaultValue={state.values?.institution ?? user.institution ?? ""}
+          errors={state.fieldErrors?.institution}
+        />
+      </FieldGroup>
       <FormActions>
         <SubmitButton pendingLabel="Saving…">Save profile</SubmitButton>
       </FormActions>

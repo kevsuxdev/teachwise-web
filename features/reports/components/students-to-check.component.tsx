@@ -39,8 +39,10 @@ export function StudentsToCheck({
             </div>
           </CardHeader>
           <p className="border-b border-border px-5 py-3 text-sm text-pretty text-muted sm:px-6">
-            Students with {describeRules(rules)}. This is a prompt for your own
-            review, not a decision about a student.
+            <span className="block max-w-prose">
+              Students with {describeRules(rules)}. This is a prompt for your
+              own review, not a decision about a student.
+            </span>
           </p>
         </>
       }

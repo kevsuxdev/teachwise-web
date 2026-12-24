@@ -12,7 +12,7 @@ export async function UploadPage() {
   const [folders, storage] = await Promise.all([getFolders(), getStorageUse()]);
 
   return (
-    <Card className="max-w-3xl p-5 sm:p-6">
+    <Card className="p-5 sm:p-6">
       {storage.canUpload ? (
         <div className="flex flex-col gap-6">
           <StorageMeter {...storage} />

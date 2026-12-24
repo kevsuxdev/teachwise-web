@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { AiAssistedBadge } from "@/components/shared/ai-assisted-badge.component";
 import { CardSkeleton } from "@/components/shared/card-skeleton.component";
+import { PageColumns } from "@/components/shared/page-columns.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { Card } from "@/components/ui/card.component";
@@ -65,22 +66,29 @@ export async function LessonPlanEditor({ params }: LessonPlanEditorProps) {
         }
       />
       {lessonPlan.isAiAssisted && lessonPlan.status === "draft" && (
-        <p className="mb-5 max-w-3xl text-pretty text-muted">
+        <p className="mb-5 text-pretty text-muted">
           AI wrote the first version of this lesson and can get things wrong.
           Check and edit it, then mark it as ready.
         </p>
       )}
-      <Card className="max-w-3xl p-5 sm:p-6">
-        <LessonPlanForm
-          classes={
-            isListed ? classes.items : [lessonPlan.class, ...classes.items]
-          }
-          lessonPlan={lessonPlan}
-        />
-      </Card>
-      <Suspense fallback={<CardSkeleton label="Loading the attached files" />}>
-        <AttachedResources target={{ type: "lesson-plan", id }} />
-      </Suspense>
+      <PageColumns
+        aside={
+          <Suspense
+            fallback={<CardSkeleton label="Loading the attached files" />}
+          >
+            <AttachedResources target={{ type: "lesson-plan", id }} />
+          </Suspense>
+        }
+      >
+        <Card className="p-5 sm:p-6">
+          <LessonPlanForm
+            classes={
+              isListed ? classes.items : [lessonPlan.class, ...classes.items]
+            }
+            lessonPlan={lessonPlan}
+          />
+        </Card>
+      </PageColumns>
     </>
   );
 }

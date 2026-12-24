@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { CardSkeleton } from "@/components/shared/card-skeleton.component";
+import { PageColumns } from "@/components/shared/page-columns.component";
 import { ActionButton } from "@/components/ui/action-button.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
@@ -30,7 +31,7 @@ export async function StudentProfile({ params }: StudentProfileProps) {
       <p className="mb-4 text-sm print:hidden">
         <TextLink href={`/classes/${classId}/students`}>All students</TextLink>
       </p>
-      <div className="mb-6 flex max-w-3xl flex-wrap items-center justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h2 className="min-w-0 text-xl font-semibold tracking-tight break-words">
           {getListedName(student)}
         </h2>
@@ -44,21 +45,28 @@ export async function StudentProfile({ params }: StudentProfileProps) {
           </ActionButton>
         )}
       </div>
-      <div className="flex max-w-3xl flex-col gap-6">
+      <PageColumns
+        aside={
+          <>
+            <Suspense
+              fallback={<CardSkeleton label="Loading the attendance" />}
+            >
+              <StudentHistoryCard classId={classId} studentId={studentId} />
+            </Suspense>
+            <Card className="print:hidden">
+              <CardHeader title="Details" />
+              <StudentDetailsForm classId={classId} student={student} />
+            </Card>
+          </>
+        }
+      >
         <Suspense fallback={<CardSkeleton label="Loading the grade" />}>
           <StudentGrade classId={classId} studentId={studentId} />
         </Suspense>
         <Suspense fallback={<CardSkeleton label="Loading the results" />}>
           <StudentResults classId={classId} studentId={studentId} />
         </Suspense>
-        <Suspense fallback={<CardSkeleton label="Loading the attendance" />}>
-          <StudentHistoryCard classId={classId} studentId={studentId} />
-        </Suspense>
-        <Card className="print:hidden">
-          <CardHeader title="Details" />
-          <StudentDetailsForm classId={classId} student={student} />
-        </Card>
-      </div>
+      </PageColumns>
     </>
   );
 }

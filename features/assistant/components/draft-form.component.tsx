@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SelectField } from "@/components/ui/select-field.component";
@@ -60,18 +61,27 @@ function DraftFields({
       noValidate
       className="flex flex-col gap-5"
     >
-      <SelectField
-        label="What do you need?"
-        name="task"
-        defaultValue={start.task}
-        onChange={(event) => setTask(event.target.value as AssistantTask)}
-      >
-        {TASKS.map((option) => (
-          <option key={option} value={option}>
-            {TASK_LABELS[option]}
-          </option>
-        ))}
-      </SelectField>
+      <div className="flex flex-col gap-5 lg:flex-row *:flex-1">
+        <SelectField
+          label="What do you need?"
+          name="task"
+          defaultValue={start.task}
+          onChange={(event) => setTask(event.target.value as AssistantTask)}
+        >
+          {TASKS.map((option) => (
+            <option key={option} value={option}>
+              {TASK_LABELS[option]}
+            </option>
+          ))}
+        </SelectField>
+        {task === "lesson" && !isClassMissing && (
+          <ClassSelect
+            classes={classes}
+            defaultClassId={defaultClassId}
+            errors={fieldErrors?.classId}
+          />
+        )}
+      </div>
       {isClassMissing ? (
         <p className="text-muted">
           A lesson plan belongs to one of your classes.{" "}
@@ -80,19 +90,12 @@ function DraftFields({
         </p>
       ) : (
         <>
-          {task === "lesson" && (
-            <ClassSelect
-              classes={classes}
-              defaultClassId={defaultClassId}
-              errors={fieldErrors?.classId}
-            />
-          )}
           {task === "rewrite" ? (
             <RewriteFields start={start} fieldErrors={fieldErrors} />
           ) : (
             <TopicFields task={task} start={start} fieldErrors={fieldErrors} />
           )}
-          <div className="grid gap-5 sm:grid-cols-2">
+          <FieldGroup>
             <TextField
               label="Grade or level (optional)"
               name="level"
@@ -110,7 +113,7 @@ function DraftFields({
               defaultValue={isRewrite ? "" : preferences.language}
               errors={fieldErrors?.language}
             />
-          </div>
+          </FieldGroup>
           <p className="text-sm text-pretty text-muted">
             Your request is sent to OpenAI. Leave out student names and other
             personal details.

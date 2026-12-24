@@ -1,8 +1,8 @@
 import { PageHeader } from "@/components/shared/page-header.component";
 import { PrintButton } from "@/components/shared/print-button.component";
+import { PrintSheet } from "@/components/shared/print-sheet.component";
 import { TabBar } from "@/components/shared/tab-bar.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
-import { Card } from "@/components/ui/card.component";
 import { TabLink } from "@/components/ui/tab-link.component";
 import { AnswerKey } from "@/features/quizzes/components/answer-key.component";
 import { StudentCopy } from "@/features/quizzes/components/student-copy.component";
@@ -64,13 +64,13 @@ export async function QuizSheet({ params, searchParams }: QuizSheetProps) {
         view={isAnswerKey ? "answers" : undefined}
         version={version}
       />
-      <Card className="max-w-3xl p-5 sm:p-8 print:max-w-none print:border-0 print:p-0">
+      <PrintSheet>
         {isAnswerKey ? (
           <AnswerKey questions={questions} />
         ) : (
           <StudentCopy quiz={quiz} questions={questions} />
         )}
-      </Card>
+      </PrintSheet>
     </>
   );
 }

@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SelectField } from "@/components/ui/select-field.component";
@@ -58,34 +59,36 @@ function DeadlineFields({
           {message}
         </FormMessage>
       )}
-      <TextField
-        label="What is due"
-        name="title"
-        autoComplete="off"
-        defaultValue={deadline?.title}
-        hint="For example, Submit first quarter grades."
-        errors={fieldErrors?.title}
-      />
-      <TextField
-        label="Due date"
-        name="dueOn"
-        type="date"
-        defaultValue={deadline?.dueOn}
-        errors={fieldErrors?.dueOn}
-      />
-      <SelectField
-        label="Class (optional)"
-        name="classId"
-        defaultValue={deadline?.class?.id ?? ""}
-        errors={fieldErrors?.classId}
-      >
-        <option value="">No class</option>
-        {classes.map((option) => (
-          <option key={option.id} value={option.id}>
-            {getClassLabel(option)}
-          </option>
-        ))}
-      </SelectField>
+      <FieldGroup columns="@3xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <TextField
+          label="What is due"
+          name="title"
+          autoComplete="off"
+          defaultValue={deadline?.title}
+          hint="For example, Submit first quarter grades."
+          errors={fieldErrors?.title}
+        />
+        <TextField
+          label="Due date"
+          name="dueOn"
+          type="date"
+          defaultValue={deadline?.dueOn}
+          errors={fieldErrors?.dueOn}
+        />
+        <SelectField
+          label="Class (optional)"
+          name="classId"
+          defaultValue={deadline?.class?.id ?? ""}
+          errors={fieldErrors?.classId}
+        >
+          <option value="">No class</option>
+          {classes.map((option) => (
+            <option key={option.id} value={option.id}>
+              {getClassLabel(option)}
+            </option>
+          ))}
+        </SelectField>
+      </FieldGroup>
       <FormActions>
         <SubmitButton pendingLabel={deadline ? "Saving…" : "Adding…"}>
           {deadline ? "Save changes" : "Add deadline"}

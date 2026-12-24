@@ -1,3 +1,4 @@
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { TextField } from "@/components/ui/text-field.component";
 import type { Assessment } from "@/features/assessments/types/assessment.type";
 import type { FormState } from "@/lib/form-state";
@@ -12,7 +13,7 @@ export function AssessmentScheduleFields({
   fieldErrors,
 }: AssessmentScheduleFieldsProps) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2">
+    <FieldGroup>
       <TextField
         label="Date"
         name="heldOn"
@@ -28,6 +29,6 @@ export function AssessmentScheduleFields({
         defaultValue={assessment?.maxScore}
         errors={fieldErrors?.maxScore}
       />
-    </div>
+    </FieldGroup>
   );
 }

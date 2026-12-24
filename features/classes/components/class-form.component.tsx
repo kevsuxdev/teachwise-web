@@ -3,7 +3,9 @@
 import { useActionState, useState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { FormActions } from "@/components/ui/form-actions.component";
+import { FormColumns } from "@/components/ui/form-columns.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { TextAreaField } from "@/components/ui/text-area-field.component";
@@ -77,49 +79,56 @@ function ClassFields({
       className="flex flex-col gap-5"
     >
       {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <FormColumns
+        aside={
+          <>
+            <SubjectChoice
+              subjects={subjects}
+              subjectId={subjectId}
+              onChange={setSubjectId}
+              fieldErrors={state.fieldErrors}
+            />
+            <AcademicPeriodChoice
+              academicPeriods={academicPeriods}
+              academicPeriodId={academicPeriodId}
+              onChange={setAcademicPeriodId}
+              fieldErrors={state.fieldErrors}
+            />
+          </>
+        }
+      >
+        <FieldGroup>
+          <TextField
+            label="Class name"
+            name="name"
+            autoComplete="off"
+            defaultValue={source?.name}
+            errors={state.fieldErrors?.name}
+          />
+          <TextField
+            label="Section (optional)"
+            name="section"
+            autoComplete="off"
+            defaultValue={source?.section ?? ""}
+            errors={state.fieldErrors?.section}
+          />
+        </FieldGroup>
         <TextField
-          label="Class name"
-          name="name"
+          label="Schedule (optional)"
+          name="scheduleNotes"
           autoComplete="off"
-          defaultValue={source?.name}
-          errors={state.fieldErrors?.name}
+          defaultValue={source?.scheduleNotes ?? ""}
+          hint="For example, Mon and Wed, 8:00–9:30, Room 204."
+          errors={state.fieldErrors?.scheduleNotes}
         />
-        <TextField
-          label="Section (optional)"
-          name="section"
-          autoComplete="off"
-          defaultValue={source?.section ?? ""}
-          errors={state.fieldErrors?.section}
+        <TextAreaField
+          label="Description (optional)"
+          name="description"
+          rows={3}
+          defaultValue={source?.description ?? ""}
+          errors={state.fieldErrors?.description}
         />
-      </div>
-      <TextField
-        label="Schedule (optional)"
-        name="scheduleNotes"
-        autoComplete="off"
-        defaultValue={source?.scheduleNotes ?? ""}
-        hint="For example, Mon and Wed, 8:00–9:30, Room 204."
-        errors={state.fieldErrors?.scheduleNotes}
-      />
-      <TextAreaField
-        label="Description (optional)"
-        name="description"
-        rows={3}
-        defaultValue={source?.description ?? ""}
-        errors={state.fieldErrors?.description}
-      />
-      <SubjectChoice
-        subjects={subjects}
-        subjectId={subjectId}
-        onChange={setSubjectId}
-        fieldErrors={state.fieldErrors}
-      />
-      <AcademicPeriodChoice
-        academicPeriods={academicPeriods}
-        academicPeriodId={academicPeriodId}
-        onChange={setAcademicPeriodId}
-        fieldErrors={state.fieldErrors}
-      />
+      </FormColumns>
       <FormActions>
         {isEditing ? (
           <SubmitButton pendingLabel="Saving…">Save changes</SubmitButton>

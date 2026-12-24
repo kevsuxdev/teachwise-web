@@ -15,7 +15,7 @@ export default function CustomizeDashboardPage() {
         title="Customize your dashboard"
         description="Choose which sections to show and in what order."
       />
-      <div className="max-w-2xl">
+      <div>
         <Suspense fallback={<CardSkeleton label="Loading your sections" />}>
           <Card>
             <LayoutEditor />

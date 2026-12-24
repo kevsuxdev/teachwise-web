@@ -22,7 +22,7 @@ export async function NewLessonPlan({ searchParams }: NewLessonPlanProps) {
 
   return (
     <>
-      <p className="mb-5 max-w-3xl break-words text-muted">
+      <p className="mb-5 break-words text-muted">
         {notice ?? (
           <>
             Start from scratch,{" "}
@@ -35,7 +35,7 @@ export async function NewLessonPlan({ searchParams }: NewLessonPlanProps) {
           </>
         )}
       </p>
-      <Card className="max-w-3xl p-5 sm:p-6">
+      <Card className="p-5 sm:p-6">
         <LessonPlanForm
           classes={items}
           start={start}

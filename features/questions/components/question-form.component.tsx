@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { FormActions } from "@/components/ui/form-actions.component";
+import { FormColumns } from "@/components/ui/form-columns.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SelectField } from "@/components/ui/select-field.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
@@ -94,46 +95,51 @@ function QuestionFields({
       noValidate
       className="flex flex-col gap-5"
     >
-      <SelectField
-        label="Type"
-        name="type"
-        value={type}
-        onChange={(event) => setType(event.target.value as QuestionType)}
+      <FormColumns
+        aside={
+          <QuestionSortingFields
+            question={question}
+            subjects={subjects}
+            defaultSubjectId={defaultSubjectId}
+            fieldErrors={fieldErrors}
+          />
+        }
       >
-        {Object.entries(QUESTION_LABELS).map(([value, label]) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </SelectField>
-      <TextAreaField
-        label="Question"
-        name="prompt"
-        rows={3}
-        autoFocus={isNext}
-        defaultValue={question?.prompt}
-        errors={fieldErrors?.prompt}
-      />
-      <AnswerFields
-        key={type}
-        type={type}
-        question={question}
-        fieldErrors={fieldErrors}
-      />
-      <TextAreaField
-        label="Explanation (optional)"
-        name="explanation"
-        rows={2}
-        defaultValue={question?.explanation ?? ""}
-        hint="Why the answer is correct. Shown only in the answer key."
-        errors={fieldErrors?.explanation}
-      />
-      <QuestionSortingFields
-        question={question}
-        subjects={subjects}
-        defaultSubjectId={defaultSubjectId}
-        fieldErrors={fieldErrors}
-      />
+        <SelectField
+          label="Type"
+          name="type"
+          value={type}
+          onChange={(event) => setType(event.target.value as QuestionType)}
+        >
+          {Object.entries(QUESTION_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </SelectField>
+        <TextAreaField
+          label="Question"
+          name="prompt"
+          rows={3}
+          autoFocus={isNext}
+          defaultValue={question?.prompt}
+          errors={fieldErrors?.prompt}
+        />
+        <AnswerFields
+          key={type}
+          type={type}
+          question={question}
+          fieldErrors={fieldErrors}
+        />
+        <TextAreaField
+          label="Explanation (optional)"
+          name="explanation"
+          rows={2}
+          defaultValue={question?.explanation ?? ""}
+          hint="Why the answer is correct. Shown only in the answer key."
+          errors={fieldErrors?.explanation}
+        />
+      </FormColumns>
       <FormActions>
         <SubmitButton
           name="next"

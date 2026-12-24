@@ -24,7 +24,7 @@ export function ResourcePreview({
 
   return (
     <>
-      <div className="relative h-[65vh] min-h-80 bg-background">
+      <div className="relative h-[70vh] min-h-80 bg-background">
         {kind === "image" ? (
           <Image
             src={path}

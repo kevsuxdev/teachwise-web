@@ -23,7 +23,7 @@ export async function NewQuestion({ searchParams }: NewQuestionProps) {
           This question will be added to {quiz.title} and to your question bank.
         </p>
       )}
-      <Card className="max-w-3xl p-5 sm:p-6">
+      <Card className="p-5 sm:p-6">
         <QuestionForm
           subjects={subjects.items}
           defaultSubjectId={quiz?.subject?.id}

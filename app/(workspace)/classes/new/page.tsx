@@ -14,7 +14,7 @@ export default function NewClassPage({
   return (
     <PageMain>
       <PageHeader title="Create a class" />
-      <Card className="max-w-2xl p-5 sm:p-6">
+      <Card className="p-5 sm:p-6">
         <Suspense fallback={<FormSkeleton label="Loading the class form" />}>
           <NewClass searchParams={searchParams} />
         </Suspense>

@@ -6,7 +6,7 @@ export async function NewQuiz() {
   const { items } = await getSubjects();
 
   return (
-    <Card className="max-w-2xl p-5 sm:p-6">
+    <Card className="p-5 sm:p-6">
       <QuizForm subjects={items} />
     </Card>
   );

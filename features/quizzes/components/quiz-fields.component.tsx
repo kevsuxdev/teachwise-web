@@ -1,3 +1,5 @@
+import { FieldGroup } from "@/components/ui/field-group.component";
+import { FormColumns } from "@/components/ui/form-columns.component";
 import { SelectField } from "@/components/ui/select-field.component";
 import { TextAreaField } from "@/components/ui/text-area-field.component";
 import { TextField } from "@/components/ui/text-field.component";
@@ -13,7 +15,33 @@ type QuizFieldsProps = {
 
 export function QuizFields({ quiz, subjects, fieldErrors }: QuizFieldsProps) {
   return (
-    <>
+    <FormColumns
+      aside={
+        <FieldGroup>
+          <SelectField
+            label="Subject (optional)"
+            name="subjectId"
+            defaultValue={quiz?.subject?.id ?? ""}
+            errors={fieldErrors?.subjectId}
+          >
+            <option value="">No subject</option>
+            {subjects.map(({ id, name }) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </SelectField>
+          <TextField
+            label="Minutes allowed (optional)"
+            name="timeLimitMinutes"
+            inputMode="numeric"
+            autoComplete="off"
+            defaultValue={quiz?.timeLimitMinutes ?? ""}
+            errors={fieldErrors?.timeLimitMinutes}
+          />
+        </FieldGroup>
+      }
+    >
       <TextField
         label="Title"
         name="title"
@@ -21,29 +49,6 @@ export function QuizFields({ quiz, subjects, fieldErrors }: QuizFieldsProps) {
         defaultValue={quiz?.title}
         errors={fieldErrors?.title}
       />
-      <div className="grid gap-5 sm:grid-cols-2">
-        <SelectField
-          label="Subject (optional)"
-          name="subjectId"
-          defaultValue={quiz?.subject?.id ?? ""}
-          errors={fieldErrors?.subjectId}
-        >
-          <option value="">No subject</option>
-          {subjects.map(({ id, name }) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </SelectField>
-        <TextField
-          label="Minutes allowed (optional)"
-          name="timeLimitMinutes"
-          inputMode="numeric"
-          autoComplete="off"
-          defaultValue={quiz?.timeLimitMinutes ?? ""}
-          errors={fieldErrors?.timeLimitMinutes}
-        />
-      </div>
       <TextAreaField
         label="Instructions (optional)"
         name="instructions"
@@ -52,6 +57,6 @@ export function QuizFields({ quiz, subjects, fieldErrors }: QuizFieldsProps) {
         hint="Printed at the top of the student copy."
         errors={fieldErrors?.instructions}
       />
-    </>
+    </FormColumns>
   );
 }

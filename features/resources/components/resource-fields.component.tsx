@@ -1,3 +1,4 @@
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { SelectField } from "@/components/ui/select-field.component";
 import { TextField } from "@/components/ui/text-field.component";
 import type { ResourceFolder } from "@/features/resources/types/resource.type";
@@ -17,7 +18,7 @@ export function ResourceFields({
   fieldErrors,
 }: ResourceFieldsProps) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2">
+    <FieldGroup>
       <SelectField
         label="Folder (optional)"
         name="folderId"
@@ -39,6 +40,6 @@ export function ResourceFields({
         hint="Separate tags with commas."
         errors={fieldErrors?.tags}
       />
-    </div>
+    </FieldGroup>
   );
 }

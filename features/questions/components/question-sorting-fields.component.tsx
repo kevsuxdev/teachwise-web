@@ -1,3 +1,4 @@
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { SelectField } from "@/components/ui/select-field.component";
 import { TextField } from "@/components/ui/text-field.component";
 import {
@@ -21,7 +22,7 @@ export function QuestionSortingFields({
   fieldErrors,
 }: QuestionSortingFieldsProps) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2">
+    <FieldGroup>
       <TextField
         label="Points"
         name="points"
@@ -65,6 +66,6 @@ export function QuestionSortingFields({
         defaultValue={question?.topic ?? ""}
         errors={fieldErrors?.topic}
       />
-    </div>
+    </FieldGroup>
   );
 }

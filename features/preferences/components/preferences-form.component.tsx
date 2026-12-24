@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SelectField } from "@/components/ui/select-field.component";
@@ -40,15 +41,15 @@ function PreferencesFields({ preferences }: PreferencesFormProps) {
           {message}
         </FormMessage>
       )}
-      <SelectField
-        label="Week starts on"
-        name="weekStartsOn"
-        defaultValue={preferences.weekStartsOn}
-      >
-        <option value="monday">Monday</option>
-        <option value="sunday">Sunday</option>
-      </SelectField>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <FieldGroup columns="@3xl:grid-cols-3">
+        <SelectField
+          label="Week starts on"
+          name="weekStartsOn"
+          defaultValue={preferences.weekStartsOn}
+        >
+          <option value="monday">Monday</option>
+          <option value="sunday">Sunday</option>
+        </SelectField>
         <TextField
           label="Usual grade or level (optional)"
           name="level"
@@ -65,7 +66,7 @@ function PreferencesFields({ preferences }: PreferencesFormProps) {
           defaultValue={preferences.language}
           errors={fieldErrors?.language}
         />
-      </div>
+      </FieldGroup>
       <FormActions>
         <SubmitButton pendingLabel="Saving…">Save preferences</SubmitButton>
       </FormActions>

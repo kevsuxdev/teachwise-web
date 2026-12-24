@@ -5,6 +5,7 @@ import { useState, type SubmitEvent } from "react";
 import { SpinnerIcon } from "@/components/icons/spinner.icon";
 import { Button, type ButtonVariant } from "@/components/ui/button.component";
 import { FileField } from "@/components/ui/file-field.component";
+import { FormColumns } from "@/components/ui/form-columns.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { ResourceFields } from "@/features/resources/components/resource-fields.component";
 import { uploadResource } from "@/features/resources/services/upload-resource.service";
@@ -100,6 +101,17 @@ export function UploadForm({
     setState(createFailedState(files.length, failed));
   }
 
+  const fileField = (
+    <FileField
+      label={maxFiles > 1 ? "Upload files" : "Upload a file"}
+      name="file"
+      multiple={maxFiles > 1}
+      accept={FILE_EXTENSIONS.join(",")}
+      hint="PDF, Word, PowerPoint, Excel, text or image, up to 20 MB each."
+      errors={state.fieldErrors?.file}
+    />
+  );
+
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       {state.success && (
@@ -116,16 +128,16 @@ export function UploadForm({
           </ul>
         </FormMessage>
       )}
-      <FileField
-        label={maxFiles > 1 ? "Upload files" : "Upload a file"}
-        name="file"
-        multiple={maxFiles > 1}
-        accept={FILE_EXTENSIONS.join(",")}
-        hint="PDF, Word, PowerPoint, Excel, text or image, up to 20 MB each."
-        errors={state.fieldErrors?.file}
-      />
-      {folders && (
-        <ResourceFields folders={folders} fieldErrors={state.fieldErrors} />
+      {folders ? (
+        <FormColumns
+          aside={
+            <ResourceFields folders={folders} fieldErrors={state.fieldErrors} />
+          }
+        >
+          {fileField}
+        </FormColumns>
+      ) : (
+        fileField
       )}
       <Button
         type="submit"

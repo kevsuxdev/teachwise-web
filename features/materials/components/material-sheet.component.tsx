@@ -1,7 +1,7 @@
 import { PageHeader } from "@/components/shared/page-header.component";
 import { PrintButton } from "@/components/shared/print-button.component";
+import { PrintSheet } from "@/components/shared/print-sheet.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
-import { Card } from "@/components/ui/card.component";
 import { getMaterial } from "@/features/materials/services/material.service";
 import { requireRecordId } from "@/lib/record-id";
 
@@ -27,11 +27,11 @@ export async function MaterialSheet({ params }: MaterialSheetProps) {
           </div>
         }
       />
-      <Card className="max-w-3xl p-5 sm:p-8 print:max-w-none print:border-0 print:p-0">
-        <p className="max-w-prose leading-relaxed break-words whitespace-pre-wrap print:max-w-none">
+      <PrintSheet>
+        <p className="leading-relaxed break-words whitespace-pre-wrap">
           {content}
         </p>
-      </Card>
+      </PrintSheet>
     </>
   );
 }

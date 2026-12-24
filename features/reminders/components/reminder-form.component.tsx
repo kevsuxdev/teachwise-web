@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { CheckboxField } from "@/components/ui/checkbox-field.component";
+import { FieldGroup } from "@/components/ui/field-group.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SelectField } from "@/components/ui/select-field.component";
@@ -66,37 +67,39 @@ function ReminderFields({ settings, email }: ReminderFormProps) {
         name="isEnabled"
         defaultChecked={settings.isEnabled}
       />
-      <SelectField
-        label="When"
-        name="daysBefore"
-        defaultValue={settings.daysBefore}
-        errors={fieldErrors?.daysBefore}
-      >
-        {DAY_OPTIONS.map(({ value, label }) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </SelectField>
-      <fieldset aria-describedby={typesError ? "types-error" : undefined}>
-        <legend className="mb-1 text-sm font-medium">About</legend>
-        <div className="flex flex-wrap gap-x-6">
-          {TYPE_OPTIONS.map(({ value, label }) => (
-            <CheckboxField
-              key={value}
-              label={label}
-              name="eventTypes"
-              value={value}
-              defaultChecked={settings.eventTypes.includes(value)}
-            />
+      <FieldGroup>
+        <SelectField
+          label="When"
+          name="daysBefore"
+          defaultValue={settings.daysBefore}
+          errors={fieldErrors?.daysBefore}
+        >
+          {DAY_OPTIONS.map(({ value, label }) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
           ))}
-        </div>
-        {typesError && (
-          <p id="types-error" className="mt-1 text-sm text-danger">
-            {typesError}
-          </p>
-        )}
-      </fieldset>
+        </SelectField>
+        <fieldset aria-describedby={typesError ? "types-error" : undefined}>
+          <legend className="mb-1 text-sm font-medium">About</legend>
+          <div className="flex flex-wrap gap-x-6">
+            {TYPE_OPTIONS.map(({ value, label }) => (
+              <CheckboxField
+                key={value}
+                label={label}
+                name="eventTypes"
+                value={value}
+                defaultChecked={settings.eventTypes.includes(value)}
+              />
+            ))}
+          </div>
+          {typesError && (
+            <p id="types-error" className="mt-1 text-sm text-danger">
+              {typesError}
+            </p>
+          )}
+        </fieldset>
+      </FieldGroup>
       <FormActions>
         <SubmitButton pendingLabel="Saving…">Save reminders</SubmitButton>
       </FormActions>
