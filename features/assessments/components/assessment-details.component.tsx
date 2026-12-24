@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { CardSkeleton } from "@/components/shared/card-skeleton.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { Pagination } from "@/components/shared/pagination.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
@@ -16,6 +18,7 @@ import {
 } from "@/features/assessments/services/assessment.service";
 import { getClassLabel } from "@/features/classes/services/class-label.service";
 import { getGradingSetup } from "@/features/gradebook/services/gradebook.service";
+import { AttachedResources } from "@/features/resources/components/attached-resources.component";
 import { formatDate } from "@/lib/format-date";
 import { parsePageNumber } from "@/lib/page";
 import { requireRecordId } from "@/lib/record-id";
@@ -99,6 +102,9 @@ export async function AssessmentDetails({
           total={scores.total}
         />
       </Card>
+      <Suspense fallback={<CardSkeleton label="Loading the attached files" />}>
+        <AttachedResources target={{ type: "assessment", id }} />
+      </Suspense>
     </>
   );
 }

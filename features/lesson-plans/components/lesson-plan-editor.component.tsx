@@ -7,11 +7,11 @@ import { Card } from "@/components/ui/card.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
 import { getClasses } from "@/features/classes/services/class.service";
 import { removeLessonPlan } from "@/features/lesson-plans/actions/lesson-plan.action";
-import { LessonAttachments } from "@/features/lesson-plans/components/lesson-attachments.component";
 import { LessonPlanForm } from "@/features/lesson-plans/components/lesson-plan-form.component";
 import { LessonStatus } from "@/features/lesson-plans/components/lesson-status.component";
 import { TemplateButton } from "@/features/lesson-plans/components/template-button.component";
 import { getLessonPlan } from "@/features/lesson-plans/services/lesson-plan.service";
+import { AttachedResources } from "@/features/resources/components/attached-resources.component";
 import { requireRecordId } from "@/lib/record-id";
 
 type LessonPlanEditorProps = Pick<
@@ -54,7 +54,7 @@ export async function LessonPlanEditor({ params }: LessonPlanEditorProps) {
             <TemplateButton lessonPlan={lessonPlan} />
             <ConfirmButton
               title={`Delete ${lessonPlan.title}?`}
-              description="This lesson plan and its attached files will be deleted for good. This can’t be undone."
+              description="This lesson plan will be deleted for good. This can’t be undone. Its attached files stay in your resources."
               confirmLabel="Delete lesson plan"
               pendingLabel="Deleting…"
               action={removeLessonPlan.bind(null, id)}
@@ -79,7 +79,7 @@ export async function LessonPlanEditor({ params }: LessonPlanEditorProps) {
         />
       </Card>
       <Suspense fallback={<CardSkeleton label="Loading the attached files" />}>
-        <LessonAttachments lessonPlanId={id} />
+        <AttachedResources target={{ type: "lesson-plan", id }} />
       </Suspense>
     </>
   );
