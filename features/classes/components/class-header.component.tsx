@@ -70,6 +70,7 @@ export async function ClassHeader({ params }: ClassHeaderProps) {
         <TabLink href={`/classes/${id}/students`} includesSubpages>
           Students
         </TabLink>
+        <TabLink href={`/classes/${id}/reports`}>Reports</TabLink>
       </nav>
     </>
   );

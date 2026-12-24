@@ -30,6 +30,8 @@
   --subject-4: #6a3fd0;
   --subject-5: #ab2866;
   --subject-6: #775d00;
+  --chart: #1d5fc0;
+  --chart-context: #868f9d;
 }
 
 @media screen {
@@ -58,6 +60,8 @@
     --subject-4: #c0a8ff;
     --subject-5: #ff9cc8;
     --subject-6: #e0c465;
+    --chart: #6a9ef2;
+    --chart-context: #656f89;
   }
 }
 
@@ -88,6 +92,8 @@
   --color-subject-4: var(--subject-4);
   --color-subject-5: var(--subject-5);
   --color-subject-6: var(--subject-6);
+  --color-chart: var(--chart);
+  --color-chart-context: var(--chart-context);
   --radius-lg: 0.625rem;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
