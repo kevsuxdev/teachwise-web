@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { toCalendarDate } from "@/lib/format-date";
 import { TIME_ZONE_COOKIE } from "@/lib/time-zone";
@@ -12,6 +13,7 @@ export async function getTimeZone(): Promise<string> {
 
 export async function getToday(): Promise<string> {
   const timeZone = await getTimeZone();
+  await io();
   return toCalendarDate(new Date(), timeZone);
 }
 
