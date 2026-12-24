@@ -9,12 +9,24 @@ import {
   type ImportCheckState,
 } from "@/features/students/actions/class-list.action";
 import { ClassListPreview } from "@/features/students/components/class-list-preview.component";
+import { findFileError } from "@/features/students/validations/class-list-file.validation";
+import { convertExcelToCsv } from "@/lib/excel-file";
 import { INITIAL_FORM_STATE } from "@/lib/form-state";
 import { submitWithoutReset } from "@/lib/submit-without-reset";
 
 export function ClassListForm({ classId }: { classId: string }) {
   const [state, action] = useActionState<ImportCheckState, FormData>(
-    checkClassList.bind(null, classId),
+    async (previous, formData) => {
+      const file = await convertExcelToCsv(formData.get("file") as File);
+      const fileError = findFileError(file);
+
+      if (fileError) {
+        return fileError;
+      }
+
+      formData.set("file", file);
+      return checkClassList(classId, previous, formData);
+    },
     INITIAL_FORM_STATE,
   );
 
@@ -30,9 +42,9 @@ export function ClassListForm({ classId }: { classId: string }) {
           <FormMessage tone="error">{state.message}</FormMessage>
         )}
         <FileField
-          label="CSV file"
+          label="Excel or CSV file"
           name="file"
-          accept=".csv,text/csv"
+          accept=".xlsx,.csv,text/csv"
           errors={state.fieldErrors?.file}
         />
         <SubmitButton

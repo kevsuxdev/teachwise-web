@@ -15,6 +15,7 @@ import { createPageSchema, MAX_PAGE_SIZE, type Page } from "@/lib/page";
 const studentFields = z.object({
   id: z.string(),
   firstName: z.string(),
+  middleName: z.string().nullable(),
   lastName: z.string(),
   studentNumber: z.string().nullable(),
 });

@@ -11,17 +11,20 @@ import {
 } from "@/features/students/services/student.service";
 import type { ImportRow } from "@/features/students/types/student.type";
 import {
+  createFileError,
+  findFileError,
+} from "@/features/students/validations/class-list-file.validation";
+import {
   importedStudentsSchema,
   MAX_IMPORTED_STUDENTS,
   studentSchema,
 } from "@/features/students/validations/student.validation";
-import { decodeCsv } from "@/lib/csv";
+import { decodeCsv, parseCsv } from "@/lib/csv";
+import { isExcelFile } from "@/lib/excel-file";
 import { formatCount } from "@/lib/format-count";
 import { createAuthorizedFailedState } from "@/lib/form-response";
 import type { FormState } from "@/lib/form-state";
 import { requireRecordId } from "@/lib/record-id";
-
-const MAX_FILE_BYTES = 500_000;
 
 export type ImportCheckState = FormState & { rows?: ImportRow[] };
 
@@ -32,19 +35,27 @@ export async function checkClassList(
 ): Promise<ImportCheckState> {
   const file = formData.get("file");
 
-  if (!(file instanceof File) || file.size === 0) {
-    return createFileError("Choose a CSV file.");
+  if (!(file instanceof File)) {
+    return createFileError("Choose an Excel or CSV file.");
   }
 
-  if (file.size > MAX_FILE_BYTES) {
-    return createFileError("This file is too large. Use a file under 500 KB.");
+  const fileError = findFileError(file);
+
+  if (fileError) {
+    return fileError;
   }
 
-  const rows = readClassList(decodeCsv(await file.arrayBuffer()));
+  if (await isExcelFile(file)) {
+    return createFileError(
+      "This file can’t be read. In Excel, save it as an Excel Workbook (.xlsx) without a password.",
+    );
+  }
+
+  const rows = readClassList(parseCsv(decodeCsv(await file.arrayBuffer())));
 
   if (!rows) {
     return createFileError(
-      "The first row needs the column names First name and Last name.",
+      "The first row needs the column names Last Name and First Name.",
     );
   }
 
@@ -114,10 +125,6 @@ async function checkRows(
       ? (checksInOrder.next().value?.status ?? "invalid")
       : "invalid",
   }));
-}
-
-function createFileError(message: string): ImportCheckState {
-  return { status: "error", fieldErrors: { file: [message] } };
 }
 
 function readJson(text: string): unknown {

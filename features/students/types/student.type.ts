@@ -1,6 +1,7 @@
 export type Student = {
   id: string;
   firstName: string;
+  middleName: string | null;
   lastName: string;
   studentNumber: string | null;
 };
@@ -19,6 +20,7 @@ export type ImportStatus =
 export type ImportRow = {
   line: number;
   firstName: string;
+  middleName: string;
   lastName: string;
   studentNumber: string;
   status: ImportStatus;

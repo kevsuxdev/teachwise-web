@@ -23,15 +23,16 @@ export async function ClassListImport({ params }: ClassListImportProps) {
         <div className="border-b border-border px-5 py-5 sm:px-6">
           <h2 className="font-semibold">Import a class list</h2>
           <p className="mt-2 text-pretty text-muted">
-            Use a CSV file with the columns First name, Last name and,
-            optionally, Student number. In Excel or Google Sheets, choose Save
-            as or Download, then CSV.{" "}
+            Use an Excel or CSV file with the columns Student No., Last Name,
+            First Name and Middle Name. Only the last and first names are
+            required. The easiest way is to fill in the example: replace its two
+            sample students with yours.{" "}
             <a
-              href="/class-list-example.csv"
+              href="/class-list-example.xlsx"
               download
               className="rounded-sm font-medium text-link underline decoration-link/35 underline-offset-4 hover:decoration-current"
             >
-              Download an example
+              Download the Excel example
             </a>
           </p>
         </div>

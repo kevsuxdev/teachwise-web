@@ -15,7 +15,7 @@ export function StudentFields({
   fieldErrors,
 }: StudentFieldsProps) {
   return (
-    <div className="grid gap-4 sm:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2">
       <TextField
         ref={firstNameRef}
         label="First name"
@@ -23,6 +23,13 @@ export function StudentFields({
         autoComplete="off"
         defaultValue={student?.firstName}
         errors={fieldErrors?.firstName}
+      />
+      <TextField
+        label="Middle name (optional)"
+        name="middleName"
+        autoComplete="off"
+        defaultValue={student?.middleName ?? ""}
+        errors={fieldErrors?.middleName}
       />
       <TextField
         label="Last name"

@@ -22,11 +22,12 @@ export async function GET(
   return createCsvResponse(
     `${getClassLabel(exportedClass)} students ${today}`,
     [
-      ["Last name", "First name", "Student number"],
-      ...students.map(({ lastName, firstName, studentNumber }) => [
+      ["Student No.", "Last Name", "First Name", "Middle Name"],
+      ...students.map(({ studentNumber, lastName, firstName, middleName }) => [
+        studentNumber,
         lastName,
         firstName,
-        studentNumber,
+        middleName,
       ]),
     ],
   );

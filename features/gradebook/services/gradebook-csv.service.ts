@@ -15,6 +15,7 @@ export function createGradebookRows({
   const header = [
     "Last name",
     "First name",
+    "Middle name",
     "Student number",
     ...groups.flatMap(({ category, assessments: grouped }) => [
       ...grouped.map(({ title, maxScore }) => `${title} (out of ${maxScore})`),
@@ -31,6 +32,7 @@ export function createGradebookRows({
     ...items.map(({ student, grade, isComplete, categories, scores }) => [
       student.lastName,
       student.firstName,
+      student.middleName,
       student.studentNumber,
       ...groups.flatMap(({ category, assessments: grouped }) => [
         ...grouped.map(({ id }) => {

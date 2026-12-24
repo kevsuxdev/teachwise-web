@@ -19,6 +19,7 @@ Default rules for Next.js projects. A project's own conventions win where they d
 - Zod for validation
 - axios for backend requests, through the shared client in `lib/api.ts`
 - next-themes for light and dark mode
+- read-excel-file for reading Excel files
 
 ## Structure
 

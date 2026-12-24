@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ChevronDownIcon } from "@/components/icons/chevron-down.icon";
 import { FIELD_CLASS_NAME } from "@/components/ui/form-field.component";
 import type { StudentScore } from "@/features/assessments/types/assessment.type";
+import { getListedName } from "@/features/students/services/student-name.service";
 
 type ScoreRowProps = StudentScore & { error?: string };
 
@@ -19,7 +20,7 @@ export function ScoreRow({ student, status, score, error }: ScoreRowProps) {
   return (
     <li className="grid items-center gap-x-4 gap-y-2 px-5 py-3 sm:grid-cols-[1fr_auto] sm:px-6">
       <p className="min-w-0 font-medium break-words">
-        {student.lastName}, {student.firstName}
+        {getListedName(student)}
       </p>
       <div className="flex gap-3">
         <input type="hidden" name="studentId" value={student.id} />

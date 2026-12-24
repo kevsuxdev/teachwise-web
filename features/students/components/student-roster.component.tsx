@@ -70,7 +70,7 @@ export async function StudentRoster({
           <p className="px-5 py-6 text-sm text-muted sm:px-6">
             {search
               ? "No student matches this search."
-              : "No students yet. Add them one by one, or import your class list from a CSV file."}
+              : "No students yet. Add them one by one, or import your class list from an Excel or CSV file."}
           </p>
         ) : (
           <StudentList classId={classId} students={items} />

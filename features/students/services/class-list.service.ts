@@ -1,16 +1,17 @@
-import { parseCsv } from "@/lib/csv";
-
-type StudentColumn = "firstName" | "lastName" | "studentNumber" | "fullName";
+type StudentColumn =
+  "firstName" | "middleName" | "lastName" | "studentNumber" | "fullName";
 
 export type ClassListRow = {
   line: number;
   firstName: string;
+  middleName: string;
   lastName: string;
   studentNumber: string;
 };
 
 const COLUMN_NAMES: Record<StudentColumn, string[]> = {
   firstName: ["firstname", "givenname", "first", "given"],
+  middleName: ["middlename", "middleinitial", "middle", "mi"],
   lastName: ["lastname", "surname", "familyname", "last"],
   studentNumber: [
     "studentnumber",
@@ -25,8 +26,8 @@ const COLUMN_NAMES: Record<StudentColumn, string[]> = {
   fullName: ["name", "fullname", "studentname", "student", "students"],
 };
 
-export function readClassList(text: string): ClassListRow[] | undefined {
-  const [header = [], ...rows] = parseCsv(text);
+export function readClassList([header = [], ...rows]: string[][]):
+  ClassListRow[] | undefined {
   const columns = header.map(findColumn);
   const hasNames =
     columns.includes("fullName") ||
@@ -52,6 +53,7 @@ function readRow(
   return {
     line,
     firstName: read("firstName") || firstNames.join(",").trim(),
+    middleName: read("middleName"),
     lastName: read("lastName") || lastName.trim(),
     studentNumber: read("studentNumber"),
   };
