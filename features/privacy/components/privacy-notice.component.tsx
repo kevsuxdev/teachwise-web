@@ -101,8 +101,8 @@ export function PrivacyNotice() {
           <Section title="Cookies">
             <p>
               We use one cookie to keep you signed in and one to remember your
-              time zone. Your light or dark theme is saved in your browser.
-              There are no advertising or tracking cookies.
+              time zone. Your theme and sidebar choice are saved in your
+              browser. There are no advertising or tracking cookies.
             </p>
           </Section>
           <Section title="How long we keep it">

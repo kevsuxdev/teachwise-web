@@ -30,7 +30,11 @@ export function SignOutForm({
 
   return (
     <form action={action} className="flex flex-col items-start gap-3">
-      {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
+      {state.message && (
+        <div className="collapsed:fixed collapsed:bottom-4 collapsed:left-22 collapsed:w-72">
+          <FormMessage tone="error">{state.message}</FormMessage>
+        </div>
+      )}
       <SubmitButton variant={variant} pendingLabel="Signing out…">
         <SignOutIcon className="size-5 shrink-0" />
         {label}

@@ -1,0 +1,57 @@
+"use client";
+
+import { useState, type ReactNode, type SyntheticEvent } from "react";
+import { isSidebarCollapsed } from "@/features/workspace/services/sidebar-state.service";
+
+const GAP = 24;
+
+type Tip = { text: string; top: number; left: number };
+
+export function SidebarTips({ children }: { children: ReactNode }) {
+  const [tip, setTip] = useState<Tip | null>(null);
+
+  function showTip({ target }: SyntheticEvent) {
+    const item =
+      target instanceof Element
+        ? target.closest<HTMLElement>("a, button")
+        : null;
+    const text = item?.innerText.trim().split("\n")[0];
+
+    if (!item || !text || !isSidebarCollapsed()) {
+      setTip(null);
+      return;
+    }
+
+    const { top, height, right } = item.getBoundingClientRect();
+    setTip({ text, top: top + height / 2, left: right + GAP });
+  }
+
+  function hideTip() {
+    setTip(null);
+  }
+
+  return (
+    <div
+      className="contents"
+      onMouseOver={showTip}
+      onMouseLeave={hideTip}
+      onFocus={(event) =>
+        event.target.matches(":focus-visible") && showTip(event)
+      }
+      onBlur={hideTip}
+      onClick={hideTip}
+      onKeyDown={(event) => event.key === "Escape" && hideTip()}
+    >
+      {children}
+      {tip && (
+        <span
+          aria-hidden
+          style={{ top: tip.top, left: tip.left }}
+          className="pointer-events-none fixed -translate-y-1/2 rounded-lg bg-foreground px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-background transition-opacity delay-150 duration-150 starting:opacity-0"
+        >
+          {tip.text}
+        </span>
+      )}
+    </div>
+  );
+}

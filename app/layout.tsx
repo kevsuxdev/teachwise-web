@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { Geist, Geist_Mono } from "next/font/google";
+import { RESTORE_SIDEBAR_SCRIPT } from "@/features/workspace/services/sidebar-state.service";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -33,6 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem={false}
           disableTransitionOnChange
         >
+          <script
+            dangerouslySetInnerHTML={{ __html: RESTORE_SIDEBAR_SCRIPT }}
+          />
           {children}
         </ThemeProvider>
       </body>

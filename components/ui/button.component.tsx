@@ -9,7 +9,7 @@ const VARIANTS = {
     "justify-center gap-2 border border-transparent bg-danger px-4 text-danger-foreground hover:bg-danger-hover",
   quiet:
     "justify-center gap-2 px-3 text-muted hover:bg-surface hover:text-foreground",
-  menu: "w-full justify-start gap-3 px-3 text-muted hover:bg-surface hover:text-foreground",
+  menu: "w-full justify-start gap-3 overflow-hidden px-3 text-muted hover:bg-surface/60 hover:text-foreground active:bg-surface",
 };
 
 export type ButtonVariant = keyof typeof VARIANTS;
@@ -17,7 +17,10 @@ export type ButtonVariant = keyof typeof VARIANTS;
 type ButtonProps = ComponentProps<"button"> & { variant?: ButtonVariant };
 
 export function getButtonClassName(variant: ButtonVariant): string {
-  return `inline-flex min-h-11 items-center rounded-lg text-sm font-medium whitespace-nowrap transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 pointer-fine:min-h-10 ${VARIANTS[variant]}`;
+  const height =
+    variant === "menu" ? "pointer-fine:min-h-9" : "pointer-fine:min-h-10";
+
+  return `inline-flex min-h-11 items-center rounded-lg text-sm font-medium whitespace-nowrap transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 ${height} ${VARIANTS[variant]}`;
 }
 
 export function Button({

@@ -30,7 +30,7 @@ export function MobileMenu({ trigger, children }: MobileMenuProps) {
         id={id}
         popover="auto"
         onClick={closeOnNavigation}
-        className="inset-auto top-18 right-4 w-72 max-w-[calc(100vw-2rem)] rounded-2xl bg-card p-2 text-foreground shadow-xl transition-[opacity,translate] duration-200 ease-out dark:border dark:border-border motion-safe:starting:-translate-y-1 motion-safe:starting:opacity-0"
+        className="inset-auto top-18 right-4 max-h-[calc(100dvh-5.5rem)] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl bg-card p-2 text-foreground opacity-0 shadow-xl transition-[opacity,translate,display,overlay] transition-discrete duration-200 ease-out open:opacity-100 open:starting:opacity-0 dark:border dark:border-border motion-safe:-translate-y-2 motion-safe:open:translate-y-0 motion-safe:open:starting:-translate-y-2 motion-reduce:transition-none"
       >
         {children}
       </div>
