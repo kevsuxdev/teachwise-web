@@ -23,7 +23,7 @@ export function RegisterForm() {
             hours.
           </p>
         </FormMessage>
-        <p>
+        <p className="text-sm text-muted">
           No email after a few minutes? Check your spam folder or{" "}
           <TextLink href="/verify-email">request a new link</TextLink>.
         </p>

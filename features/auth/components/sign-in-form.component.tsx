@@ -41,7 +41,7 @@ export function SignInForm() {
         errors={state.fieldErrors?.password}
       />
       <SubmitButton pendingLabel="Signing in…">Sign in</SubmitButton>
-      <TextLink href="/forgot-password" className="self-start">
+      <TextLink href="/forgot-password" className="self-center text-sm">
         Forgot your password?
       </TextLink>
     </form>
