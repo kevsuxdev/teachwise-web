@@ -109,6 +109,11 @@ function LessonPlanFields({
         name="activities"
         rows={4}
         defaultValue={shown?.activities ?? ""}
+        hint={
+          lessonPlan
+            ? undefined
+            : "You can attach files after you save the lesson."
+        }
         errors={fieldErrors?.activities}
       />
       <FormActions>

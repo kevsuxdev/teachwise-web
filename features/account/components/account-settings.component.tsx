@@ -52,7 +52,8 @@ export async function AccountSettings() {
         description="Take a copy with you, or delete your account and everything in it."
       >
         <p className="mb-5 text-sm text-pretty text-muted">
-          The download is one JSON file with all your records. For spreadsheets,
+          The download is one JSON file with all your records. Attached files
+          aren’t in it: download those from each lesson plan. For spreadsheets,
           use the CSV downloads in each class. Our{" "}
           <TextLink href="/privacy">privacy notice</TextLink> explains what we
           keep and why.

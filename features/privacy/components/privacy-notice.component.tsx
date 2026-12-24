@@ -37,8 +37,8 @@ export function PrivacyNotice() {
                 changes.
               </li>
               <li>
-                Your teaching material: lesson plans, templates, deadlines and
-                saved AI drafts.
+                Your teaching material: lesson plans and the files you attach to
+                them, templates, deadlines and saved AI drafts.
               </li>
               <li>
                 Technical records: how many AI drafts you made, short-lived
@@ -80,6 +80,7 @@ export function PrivacyNotice() {
             <List>
               <li>Vercel runs the website and its server.</li>
               <li>Neon stores the database.</li>
+              <li>Cloudflare stores the files you attach to lesson plans.</li>
               <li>Google delivers account emails.</li>
               <li>OpenAI writes AI drafts, only when you ask for one.</li>
             </List>

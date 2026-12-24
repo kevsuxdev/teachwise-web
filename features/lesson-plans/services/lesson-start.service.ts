@@ -24,7 +24,7 @@ export async function findLessonStart(
     return {
       start: source,
       classId: source.class.id,
-      notice: `This copies ${source.title}. The original stays as it is.`,
+      notice: `This copies ${source.title}, without its attached files. The original stays as it is.`,
     };
   }
 
