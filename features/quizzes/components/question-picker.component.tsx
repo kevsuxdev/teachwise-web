@@ -6,13 +6,15 @@ import { ListFilters } from "@/components/shared/list-filters.component";
 import { NoMatches } from "@/components/shared/no-matches.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { Pagination } from "@/components/shared/pagination.component";
+import { RecordChooser } from "@/components/shared/record-chooser.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import {
   createQuestionSelects,
   readQuestionFilters,
 } from "@/features/questions/services/question-filters.service";
+import { describeQuestion } from "@/features/questions/services/question-text.service";
 import { getQuestions } from "@/features/questions/services/question.service";
-import { QuestionChooser } from "@/features/quizzes/components/question-chooser.component";
+import { addChosenQuestions } from "@/features/quizzes/actions/quiz-question.action";
 import { RandomPicker } from "@/features/quizzes/components/random-picker.component";
 import { describeQuiz } from "@/features/quizzes/services/quiz-text.service";
 import { getQuiz } from "@/features/quizzes/services/quiz.service";
@@ -86,7 +88,23 @@ export async function QuestionPicker({
         {total > 0 && (
           <RandomPicker quizId={quizId} filters={filters} total={total} />
         )}
-        <QuestionChooser quizId={quizId} questions={items} />
+        <RecordChooser
+          name="questionId"
+          noun="question"
+          submitLabel="Add to the quiz"
+          records={items.map((question) => ({
+            id: question.id,
+            title: question.prompt,
+            details: [
+              describeQuestion(question),
+              question.subject?.name,
+              question.topic,
+            ]
+              .filter(Boolean)
+              .join(", "),
+          }))}
+          action={addChosenQuestions.bind(null, quizId)}
+        />
         <Pagination path={path} filters={filters} page={page} total={total} />
       </ListCard>
     </>
