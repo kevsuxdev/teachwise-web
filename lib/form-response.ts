@@ -1,6 +1,8 @@
 import "server-only";
 import { isAxiosError } from "axios";
+import { redirect } from "next/navigation";
 import { z } from "zod";
+import { isApiError } from "@/lib/api";
 import type { FormState } from "@/lib/form-state";
 
 const TOO_MANY_REQUESTS = 429;
@@ -52,4 +54,15 @@ export function createFailedState(
       : UNAVAILABLE_MESSAGE);
 
   return { status: "error", message, values };
+}
+
+export function createAuthorizedFailedState(
+  error: unknown,
+  messages: Record<number, string> = {},
+): FormState {
+  if (isApiError(error, 401)) {
+    redirect("/login");
+  }
+
+  return createFailedState(error, messages);
 }

@@ -1,8 +1,40 @@
+const MS_PER_DAY = 86_400_000;
+const NEARBY_DAYS: Record<number, string> = {
+  [-1]: "yesterday",
+  0: "today",
+  1: "tomorrow",
+};
+
 const dateRangeFormat = new Intl.DateTimeFormat("en", {
   dateStyle: "medium",
   timeZone: "UTC",
 });
 
+const dayFormat = new Intl.DateTimeFormat("en", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
 export function formatDateRange(startsOn: string, endsOn: string): string {
   return dateRangeFormat.formatRange(new Date(startsOn), new Date(endsOn));
+}
+
+export function formatDate(date: string): string {
+  return dateRangeFormat.format(new Date(date));
+}
+
+export function formatNearbyDate(date: string, today: string): string {
+  const daysAway = (Date.parse(date) - Date.parse(today)) / MS_PER_DAY;
+  const isSameYear = date.slice(0, 4) === today.slice(0, 4);
+
+  return (
+    NEARBY_DAYS[daysAway] ??
+    (isSameYear ? dayFormat.format(new Date(date)) : formatDate(date))
+  );
+}
+
+export function toCalendarDate(moment: Date, timeZone: string): string {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone }).format(moment);
 }

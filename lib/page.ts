@@ -2,6 +2,10 @@ import { z } from "zod";
 
 export const MAX_PAGE_SIZE = 100;
 
+export function parsePageNumber(value: string | string[] | undefined): number {
+  return z.coerce.number().int().min(1).catch(1).parse(value);
+}
+
 export type Page<Item> = { items: Item[]; total: number };
 
 export function createPageSchema<Item>(

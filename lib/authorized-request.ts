@@ -1,5 +1,5 @@
 import "server-only";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { z } from "zod";
 import { api, isApiError } from "@/lib/api";
 import { getAuthorizationHeaders, getSessionToken } from "@/lib/session";
@@ -7,7 +7,7 @@ import { getAuthorizationHeaders, getSessionToken } from "@/lib/session";
 export async function getAuthorized<Data>(
   path: string,
   schema: z.ZodType<Data>,
-  params?: Record<string, number>,
+  params?: Record<string, string | number | boolean | undefined>,
 ): Promise<Data> {
   if (!(await getSessionToken())) {
     redirect("/login");
@@ -24,6 +24,10 @@ export async function getAuthorized<Data>(
       redirect("/login");
     }
 
+    if (isApiError(error, 404)) {
+      notFound();
+    }
+
     throw error;
   }
 }
@@ -37,4 +41,17 @@ export async function postAuthorized<Data>(
     headers: await getAuthorizationHeaders(),
   });
   return schema.parse(data);
+}
+
+export async function sendAuthorized(
+  method: "put" | "patch" | "delete",
+  path: string,
+  body?: object,
+): Promise<void> {
+  await api.request({
+    method,
+    url: path,
+    data: body,
+    headers: await getAuthorizationHeaders(),
+  });
 }
