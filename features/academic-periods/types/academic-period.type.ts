@@ -4,3 +4,5 @@ export type AcademicPeriod = {
   startsOn: string;
   endsOn: string;
 };
+
+export type AcademicPeriodWithUsage = AcademicPeriod & { classCount: number };
