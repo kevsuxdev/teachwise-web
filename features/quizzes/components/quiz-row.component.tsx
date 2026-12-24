@@ -1,11 +1,12 @@
 import { ListRow } from "@/components/shared/list-row.component";
 import { RowLink } from "@/components/ui/row-link.component";
+import { SubjectTag } from "@/features/classes/components/subject-tag.component";
 import type { QuizSummary } from "@/features/quizzes/types/quiz.type";
 import { formatCount } from "@/lib/format-count";
 import { formatMoment } from "@/lib/format-date";
 
 export const QUIZ_COLUMNS =
-  "@3xl:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_6.5rem_5rem_12rem]";
+  "@3xl:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_6.5rem_5rem_12rem]";
 
 type QuizRowProps = QuizSummary & { timeZone: string };
 
@@ -27,7 +28,7 @@ export function QuizRow({
         {subject && (
           <>
             <span className="sr-only">Subject: </span>
-            {subject.name}
+            <SubjectTag {...subject} />
           </>
         )}
       </p>

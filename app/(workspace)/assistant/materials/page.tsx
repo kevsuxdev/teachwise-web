@@ -15,6 +15,7 @@ export default function MaterialsPage({
   return (
     <PageMain>
       <PageHeader
+        back={{ href: "/assistant", label: "AI assistant" }}
         title="Saved materials"
         action={
           !IS_ASSISTANT_LOCKED && (

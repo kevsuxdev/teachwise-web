@@ -24,6 +24,7 @@ export async function MaterialEditor({ params }: MaterialEditorProps) {
   return (
     <>
       <PageHeader
+        back={{ href: "/assistant/materials", label: "Saved materials" }}
         title={material.title}
         description={
           <span className="flex flex-wrap gap-2">

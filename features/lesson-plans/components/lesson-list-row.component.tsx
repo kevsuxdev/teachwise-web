@@ -1,5 +1,6 @@
 import { ListRow } from "@/components/shared/list-row.component";
 import { RowLink } from "@/components/ui/row-link.component";
+import { ClassTag } from "@/features/classes/components/class-tag.component";
 import { LessonStatus } from "@/features/lesson-plans/components/lesson-status.component";
 import type { LessonPlanSummary } from "@/features/lesson-plans/types/lesson-plan.type";
 import { formatNearbyDate } from "@/lib/format-date";
@@ -15,7 +16,7 @@ export function LessonListRow({
   topic,
   status,
   taughtOn,
-  class: { name, section },
+  class: plannedClass,
   today,
 }: LessonListRowProps) {
   return (
@@ -31,10 +32,9 @@ export function LessonListRow({
           </p>
         )}
       </div>
-      <p className="col-start-1 min-w-0 break-words text-muted @3xl:col-start-auto">
+      <p className="col-start-1 min-w-0 break-words text-muted @3xl:col-start-auto @3xl:text-foreground">
         <span className="sr-only">Class: </span>
-        <span className="@3xl:text-foreground">{name}</span>{" "}
-        {section && <span className="@3xl:block">{section}</span>}
+        <ClassTag {...plannedClass} />
       </p>
       <p className="col-start-1 text-muted empty:hidden @3xl:col-start-auto @3xl:empty:block">
         {taughtOn && (

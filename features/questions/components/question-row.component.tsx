@@ -1,5 +1,6 @@
 import { ListRow } from "@/components/shared/list-row.component";
 import { RowLink } from "@/components/ui/row-link.component";
+import { SubjectTag } from "@/features/classes/components/subject-tag.component";
 import {
   DIFFICULTY_LABELS,
   QUESTION_LABELS,
@@ -49,7 +50,7 @@ export function QuestionRow({
         {subject && (
           <>
             <span className="sr-only">Subject: </span>
-            {subject.name}
+            <SubjectTag {...subject} />
           </>
         )}
       </p>

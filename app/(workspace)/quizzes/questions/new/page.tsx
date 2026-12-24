@@ -12,7 +12,10 @@ export default function NewQuestionPage({
 }: PageProps<"/quizzes/questions/new">) {
   return (
     <PageMain>
-      <PageHeader title="Write a question" />
+      <PageHeader
+        back={{ href: "/quizzes/questions", label: "Question bank" }}
+        title="Write a question"
+      />
       <Suspense fallback={<CardSkeleton label="Loading the question form" />}>
         <NewQuestion searchParams={searchParams} />
       </Suspense>

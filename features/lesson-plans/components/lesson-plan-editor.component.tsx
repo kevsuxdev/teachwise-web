@@ -4,11 +4,14 @@ import { PrintIcon } from "@/components/icons/print.icon";
 import { TrashIcon } from "@/components/icons/trash.icon";
 import { AiAssistedBadge } from "@/components/shared/ai-assisted-badge.component";
 import { CardSkeleton } from "@/components/shared/card-skeleton.component";
+import { OptionsMenu } from "@/components/shared/options-menu.component";
 import { PageColumns } from "@/components/shared/page-columns.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { Card } from "@/components/ui/card.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
+import { TextLink } from "@/components/ui/text-link.component";
+import { ClassTag } from "@/features/classes/components/class-tag.component";
 import { getClasses } from "@/features/classes/services/class.service";
 import { removeLessonPlan } from "@/features/lesson-plans/actions/lesson-plan.action";
 import { LessonPlanForm } from "@/features/lesson-plans/components/lesson-plan-form.component";
@@ -37,9 +40,13 @@ export async function LessonPlanEditor({ params }: LessonPlanEditorProps) {
   return (
     <>
       <PageHeader
+        back={{ href: "/lesson-plans", label: "Lesson plans" }}
         title={lessonPlan.title}
         description={
-          <span className="flex flex-wrap gap-2">
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+            <TextLink href={`/classes/${lessonPlan.class.id}`}>
+              <ClassTag {...lessonPlan.class} />
+            </TextLink>
             <LessonStatus status={lessonPlan.status} />
             {lessonPlan.isAiAssisted && <AiAssistedBadge />}
           </span>
@@ -50,25 +57,27 @@ export async function LessonPlanEditor({ params }: LessonPlanEditorProps) {
               <PrintIcon className="size-5 shrink-0" />
               Print or PDF
             </ButtonLink>
-            <ButtonLink
-              href={`/lesson-plans/new?from=${id}`}
-              variant="secondary"
-            >
-              <CopyIcon className="size-5 shrink-0" />
-              Duplicate
-            </ButtonLink>
-            <TemplateButton lessonPlan={lessonPlan} />
-            <ConfirmButton
-              variant="secondary-danger"
-              title={`Delete ${lessonPlan.title}?`}
-              description="This lesson plan will be deleted for good. This can’t be undone. Its attached files stay in your resources."
-              confirmLabel="Delete lesson plan"
-              pendingLabel="Deleting…"
-              action={removeLessonPlan.bind(null, id)}
-            >
-              <TrashIcon className="size-5 shrink-0" />
-              Delete
-            </ConfirmButton>
+            <OptionsMenu>
+              <ButtonLink
+                href={`/lesson-plans/new?from=${id}`}
+                variant="option"
+              >
+                <CopyIcon className="size-5 shrink-0" />
+                Duplicate
+              </ButtonLink>
+              <TemplateButton lessonPlan={lessonPlan} />
+              <ConfirmButton
+                variant="option-danger"
+                title={`Delete ${lessonPlan.title}?`}
+                description="This lesson plan will be deleted for good. This can’t be undone. Its attached files stay in your resources."
+                confirmLabel="Delete lesson plan"
+                pendingLabel="Deleting…"
+                action={removeLessonPlan.bind(null, id)}
+              >
+                <TrashIcon className="size-5 shrink-0" />
+                Delete
+              </ConfirmButton>
+            </OptionsMenu>
           </div>
         }
       />

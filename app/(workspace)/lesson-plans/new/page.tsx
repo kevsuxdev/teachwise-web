@@ -12,7 +12,10 @@ export default function NewLessonPlanPage({
 }: PageProps<"/lesson-plans/new">) {
   return (
     <PageMain>
-      <PageHeader title="Plan a lesson" />
+      <PageHeader
+        back={{ href: "/lesson-plans", label: "Lesson plans" }}
+        title="Plan a lesson"
+      />
       <Suspense
         fallback={<CardSkeleton label="Loading the lesson plan form" />}
       >

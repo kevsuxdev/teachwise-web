@@ -26,6 +26,11 @@ export async function QuestionEditor({
   return (
     <>
       <PageHeader
+        back={
+          quizId
+            ? { href: `/quizzes/${quizId}`, label: "Back to the quiz" }
+            : { href: "/quizzes/questions", label: "Question bank" }
+        }
         title="Edit question"
         description={
           quizCount > 0

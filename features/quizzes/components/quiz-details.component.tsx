@@ -1,4 +1,3 @@
-import { BookIcon } from "@/components/icons/book.icon";
 import { ClipboardIcon } from "@/components/icons/clipboard.icon";
 import { ClockIcon } from "@/components/icons/clock.icon";
 import { CopyIcon } from "@/components/icons/copy.icon";
@@ -10,12 +9,14 @@ import { TrashIcon } from "@/components/icons/trash.icon";
 import { DetailList } from "@/components/shared/detail-list.component";
 import { EmptyMessage } from "@/components/shared/empty-message.component";
 import { ListCard } from "@/components/shared/list-card.component";
+import { OptionsMenu } from "@/components/shared/options-menu.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { ActionButton } from "@/components/ui/action-button.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
 import { MarkdownText } from "@/components/ui/markdown-text.component";
+import { SubjectTag } from "@/features/classes/components/subject-tag.component";
 import {
   duplicateQuiz,
   removeQuiz,
@@ -37,14 +38,14 @@ export async function QuizDetails({ params }: QuizDetailsProps) {
   return (
     <>
       <PageHeader
+        back={{ href: "/quizzes", label: "Quizzes" }}
         title={quiz.title}
         description={
           <DetailList
             details={[
               {
                 label: "Subject",
-                icon: <BookIcon />,
-                value: quiz.subject?.name,
+                value: quiz.subject && <SubjectTag {...quiz.subject} />,
               },
               {
                 label: "Questions",
@@ -83,26 +84,28 @@ export async function QuizDetails({ params }: QuizDetailsProps) {
                 </ButtonLink>
               </>
             )}
-            <QuizEditor quiz={quiz} subjects={subjects.items} />
-            <ActionButton
-              variant="secondary"
-              pendingLabel="Copying…"
-              action={duplicateQuiz.bind(null, id)}
-            >
-              <CopyIcon className="size-5 shrink-0" />
-              Duplicate
-            </ActionButton>
-            <ConfirmButton
-              variant="secondary-danger"
-              title={`Delete ${quiz.title}?`}
-              description="The quiz will be deleted for good. Its questions stay in your question bank."
-              confirmLabel="Delete quiz"
-              pendingLabel="Deleting…"
-              action={removeQuiz.bind(null, id)}
-            >
-              <TrashIcon className="size-5 shrink-0" />
-              Delete
-            </ConfirmButton>
+            <OptionsMenu>
+              <QuizEditor quiz={quiz} subjects={subjects.items} />
+              <ActionButton
+                variant="option"
+                pendingLabel="Copying…"
+                action={duplicateQuiz.bind(null, id)}
+              >
+                <CopyIcon className="size-5 shrink-0" />
+                Duplicate
+              </ActionButton>
+              <ConfirmButton
+                variant="option-danger"
+                title={`Delete ${quiz.title}?`}
+                description="The quiz will be deleted for good. Its questions stay in your question bank."
+                confirmLabel="Delete quiz"
+                pendingLabel="Deleting…"
+                action={removeQuiz.bind(null, id)}
+              >
+                <TrashIcon className="size-5 shrink-0" />
+                Delete
+              </ConfirmButton>
+            </OptionsMenu>
           </div>
         }
       />

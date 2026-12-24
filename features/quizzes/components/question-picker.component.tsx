@@ -51,13 +51,9 @@ export async function QuestionPicker({
   return (
     <>
       <PageHeader
+        back={{ href: `/quizzes/${quizId}`, label: "Back to the quiz" }}
         title={`Add questions to ${quiz.title}`}
         description={describeQuiz(quiz)}
-        action={
-          <ButtonLink href={`/quizzes/${quizId}`} variant="secondary">
-            Back to the quiz
-          </ButtonLink>
-        }
       />
       <ListCard
         toolbar={

@@ -11,6 +11,7 @@ export default function NewQuizPage() {
   return (
     <PageMain>
       <PageHeader
+        back={{ href: "/quizzes", label: "Quizzes" }}
         title="Create a quiz"
         description="You add the questions in the next step."
       />

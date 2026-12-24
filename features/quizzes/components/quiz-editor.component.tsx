@@ -13,6 +13,7 @@ export function QuizEditor({ quiz, subjects }: QuizEditorProps) {
   return (
     <DialogForm
       title="Edit quiz details"
+      variant="option"
       trigger={
         <>
           <PencilIcon className="size-5 shrink-0" />

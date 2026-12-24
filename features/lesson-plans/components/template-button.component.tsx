@@ -12,6 +12,7 @@ export function TemplateButton({ lessonPlan }: TemplateButtonProps) {
   return (
     <DialogForm
       title="Save as a template"
+      variant="option"
       trigger={
         <>
           <BookmarkIcon className="size-5 shrink-0" />

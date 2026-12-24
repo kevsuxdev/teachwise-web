@@ -2,11 +2,11 @@ import { redirect } from "next/navigation";
 import { FolderIcon } from "@/components/icons/folder.icon";
 import { PencilIcon } from "@/components/icons/pencil.icon";
 import { TrashIcon } from "@/components/icons/trash.icon";
-import { BackLink } from "@/components/shared/back-link.component";
 import { EmptyMessage } from "@/components/shared/empty-message.component";
 import { ListCard } from "@/components/shared/list-card.component";
 import { ListFilters } from "@/components/shared/list-filters.component";
 import { NoMatches } from "@/components/shared/no-matches.component";
+import { OptionsMenu } from "@/components/shared/options-menu.component";
 import { PageActions } from "@/components/shared/page-actions.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { Pagination } from "@/components/shared/pagination.component";
@@ -63,29 +63,31 @@ export async function FolderDetails({
 
   return (
     <RemovalNotice>
-      <BackLink href="/resources">All resources</BackLink>
       <PageHeader
+        back={{ href: "/resources", label: "Resources" }}
         icon={<FolderMark color={folder.color} className="size-12" />}
         title={folder.name}
         description={describeFolder(folder)}
         action={
           <PageActions>
-            <ConfirmButton
-              variant="secondary-danger"
-              title={`Delete ${folder.name}?`}
-              description={<FolderWarning folder={folder} />}
-              confirmLabel="Delete folder"
-              pendingLabel="Deleting…"
-              action={removeOpenFolder.bind(null, folderId)}
-            >
-              <TrashIcon className="size-5 shrink-0" />
-              Delete
-            </ConfirmButton>
-            <FolderForm folder={folder}>
-              <PencilIcon className="size-5 shrink-0" />
-              Edit folder
-            </FolderForm>
             <UploadAction folderId={folderId} />
+            <OptionsMenu>
+              <FolderForm folder={folder} variant="option">
+                <PencilIcon className="size-5 shrink-0" />
+                Edit folder
+              </FolderForm>
+              <ConfirmButton
+                variant="option-danger"
+                title={`Delete ${folder.name}?`}
+                description={<FolderWarning folder={folder} />}
+                confirmLabel="Delete folder"
+                pendingLabel="Deleting…"
+                action={removeOpenFolder.bind(null, folderId)}
+              >
+                <TrashIcon className="size-5 shrink-0" />
+                Delete
+              </ConfirmButton>
+            </OptionsMenu>
           </PageActions>
         }
       />

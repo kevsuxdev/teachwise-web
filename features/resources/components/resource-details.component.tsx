@@ -1,6 +1,5 @@
 import { DownloadIcon } from "@/components/icons/download.icon";
 import { TrashIcon } from "@/components/icons/trash.icon";
-import { BackLink } from "@/components/shared/back-link.component";
 import { PageColumns } from "@/components/shared/page-columns.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { getButtonClassName } from "@/components/ui/button.component";
@@ -41,10 +40,11 @@ export async function ResourceDetails({ params }: ResourceDetailsProps) {
 
   return (
     <>
-      <BackLink href={folder ? getFolderPage(folder.id) : "/resources"}>
-        {folder?.name ?? "All resources"}
-      </BackLink>
       <PageHeader
+        back={{
+          href: folder ? getFolderPage(folder.id) : "/resources",
+          label: folder?.name ?? "Resources",
+        }}
         title={name}
         description={`${describeResource(resource)}, added ${formatDate(addedOn)}`}
         action={

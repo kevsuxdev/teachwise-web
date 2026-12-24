@@ -7,7 +7,6 @@ import { NoMatches } from "@/components/shared/no-matches.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { Pagination } from "@/components/shared/pagination.component";
 import { RecordChooser } from "@/components/shared/record-chooser.component";
-import { ButtonLink } from "@/components/ui/button-link.component";
 import { attachChosenResources } from "@/features/resources/actions/resource-link.action";
 import { UploadAction } from "@/features/resources/components/upload-action.component";
 import {
@@ -68,13 +67,9 @@ export async function ResourcePicker({
   return (
     <>
       <PageHeader
+        back={{ href: getTargetPage(target), label: backLabel }}
         title={`Attach files to ${title}`}
         description={`${attached.items.length} of ${attached.maxItems} files attached`}
-        action={
-          <ButtonLink href={getTargetPage(target)} variant="secondary">
-            {backLabel}
-          </ButtonLink>
-        }
       />
       <ListCard
         toolbar={
