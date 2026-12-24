@@ -10,9 +10,15 @@ export default function RegisterPage() {
     <AuthPage
       title="Create your account"
       footer={
-        <p>
-          Already have an account? <TextLink href="/login">Sign in</TextLink>
-        </p>
+        <>
+          <p>
+            Already have an account? <TextLink href="/login">Sign in</TextLink>
+          </p>
+          <p>
+            See what we keep in our{" "}
+            <TextLink href="/privacy">privacy notice</TextLink>
+          </p>
+        </>
       }
     >
       <RegisterForm />
