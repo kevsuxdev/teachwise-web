@@ -1,5 +1,6 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   saveDeadline,
@@ -29,6 +30,7 @@ export async function createDeadline(
     return createAuthorizedFailedState(error);
   }
 
+  refresh();
   redirect("/dashboard");
 }
 

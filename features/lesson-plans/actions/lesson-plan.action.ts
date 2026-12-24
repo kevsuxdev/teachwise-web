@@ -37,6 +37,7 @@ export async function createLessonPlan(
     return createAuthorizedFailedState(error, FAILED_MESSAGES);
   }
 
+  refresh();
   redirect(`/lesson-plans/${id}`);
 }
 

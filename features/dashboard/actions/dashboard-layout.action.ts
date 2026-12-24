@@ -1,5 +1,6 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { saveWidgets } from "@/features/dashboard/services/dashboard-layout.service";
@@ -32,5 +33,6 @@ export async function saveDashboardLayout(
     return createAuthorizedFailedState(error, { 400: FAILED_MESSAGE });
   }
 
+  refresh();
   redirect("/dashboard");
 }

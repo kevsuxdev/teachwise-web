@@ -1,5 +1,6 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   deleteAssessment,
@@ -31,6 +32,7 @@ export async function createAssessment(
     });
   }
 
+  refresh();
   redirect(`/classes/${result.data.classId}`);
 }
 
@@ -46,5 +48,6 @@ export async function removeAssessment(
     });
   }
 
+  refresh();
   redirect(`/classes/${requireRecordId(classId)}`);
 }
