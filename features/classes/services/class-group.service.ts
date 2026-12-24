@@ -22,6 +22,19 @@ export function isActive({ academicPeriod }: Class, today: string): boolean {
   return academicPeriod.endsOn >= today;
 }
 
+export type PeriodStatus = "Upcoming" | "Current" | "Ended";
+
+export function getPeriodStatus(
+  academicPeriod: AcademicPeriod,
+  today: string,
+): PeriodStatus {
+  if (isCurrentPeriod(academicPeriod, today)) {
+    return "Current";
+  }
+
+  return academicPeriod.startsOn > today ? "Upcoming" : "Ended";
+}
+
 export function isCurrentPeriod(
   { startsOn, endsOn }: AcademicPeriod,
   today: string,

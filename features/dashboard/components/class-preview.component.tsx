@@ -19,6 +19,7 @@ const SAMPLE_CLASSES: Class[] = [
     archivedAt: null,
     subject: { id: "algebra", name: "Algebra", code: "MATH 101" },
     academicPeriod: ACADEMIC_PERIOD,
+    studentCount: 32,
   },
   {
     id: "sample-physics",
@@ -29,6 +30,7 @@ const SAMPLE_CLASSES: Class[] = [
     archivedAt: null,
     subject: { id: "physics", name: "Physics", code: "SCI 204" },
     academicPeriod: ACADEMIC_PERIOD,
+    studentCount: 28,
   },
   {
     id: "sample-literature",
@@ -39,6 +41,7 @@ const SAMPLE_CLASSES: Class[] = [
     archivedAt: null,
     subject: { id: "literature", name: "Literature", code: "ENG 110" },
     academicPeriod: ACADEMIC_PERIOD,
+    studentCount: 35,
   },
 ];
 

@@ -6,6 +6,7 @@ export const FIELD_CLASS_NAME =
 type FormFieldProps = {
   id: string;
   label: string;
+  isLabelHidden?: boolean;
   hint?: string;
   error?: string;
   children: ReactNode;
@@ -14,6 +15,7 @@ type FormFieldProps = {
 export function FormField({
   id,
   label,
+  isLabelHidden = false,
   hint,
   error,
   children,
@@ -22,7 +24,10 @@ export function FormField({
 
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium">
+      <label
+        htmlFor={id}
+        className={isLabelHidden ? "sr-only" : "text-sm font-medium"}
+      >
         {label}
       </label>
       {children}

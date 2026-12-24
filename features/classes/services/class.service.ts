@@ -27,6 +27,7 @@ const classSchema: z.ZodType<Class> = z.object({
   archivedAt: z.string().nullable(),
   subject: subjectSchema,
   academicPeriod: academicPeriodSchema,
+  studentCount: z.number(),
 });
 
 export type ClassFilters = {

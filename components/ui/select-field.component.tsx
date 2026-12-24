@@ -7,16 +7,27 @@ import {
 
 type SelectFieldProps = Omit<ComponentProps<"select">, "id"> & {
   label: string;
+  isLabelHidden?: boolean;
   name: string;
   errors?: string[];
 };
 
-export function SelectField({ label, errors, ...props }: SelectFieldProps) {
+export function SelectField({
+  label,
+  isLabelHidden,
+  errors,
+  ...props
+}: SelectFieldProps) {
   const id = useId();
   const error = errors?.[0];
 
   return (
-    <FormField id={id} label={label} error={error}>
+    <FormField
+      id={id}
+      label={label}
+      isLabelHidden={isLabelHidden}
+      error={error}
+    >
       <div className="relative">
         <select
           id={id}

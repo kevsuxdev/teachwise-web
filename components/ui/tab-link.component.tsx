@@ -3,6 +3,7 @@ import { CurrentLink } from "@/components/ui/current-link.component";
 
 type TabLinkProps = {
   href: string;
+  isCurrent?: boolean;
   includesSubpages?: boolean;
   children: ReactNode;
 };

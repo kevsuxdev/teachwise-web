@@ -14,4 +14,5 @@ export type Class = {
   archivedAt: string | null;
   subject: Subject;
   academicPeriod: AcademicPeriod;
+  studentCount: number;
 };

@@ -31,11 +31,10 @@ export function ClassGroup({
         </div>
       </CardHeader>
       <ul className="divide-y divide-border">
-        {classes.map(({ id, archivedAt, ...classDetails }) => (
+        {classes.map(({ id, ...classDetails }) => (
           <ClassRow
             key={id}
             {...classDetails}
-            isArchived={archivedAt !== null}
             href={isSample ? undefined : `/classes/${id}`}
             toneClassName={subjectTones.get(classDetails.subject.id)}
           />
