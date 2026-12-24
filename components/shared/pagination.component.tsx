@@ -1,9 +1,17 @@
 import { ButtonLink } from "@/components/ui/button-link.component";
+import { createFilteredPath } from "@/lib/list-filters";
 import { MAX_PAGE_SIZE } from "@/lib/page";
 
-type PaginationProps = { path: string; page: number; total: number };
+type PaginationProps = {
+  path: string;
+  filters?: Record<string, string | undefined>;
+  page: number;
+  total: number;
+};
 
-export function Pagination({ path, page, total }: PaginationProps) {
+export function Pagination({ path, filters, page, total }: PaginationProps) {
+  const createPagePath = (target: number) =>
+    createFilteredPath(path, { ...filters, page: target });
   const pageCount = Math.ceil(total / MAX_PAGE_SIZE);
 
   if (pageCount <= 1) {
@@ -20,12 +28,12 @@ export function Pagination({ path, page, total }: PaginationProps) {
       </p>
       <div className="flex gap-3">
         {page > 1 && (
-          <ButtonLink href={`${path}?page=${page - 1}`} variant="secondary">
+          <ButtonLink href={createPagePath(page - 1)} variant="secondary">
             Previous
           </ButtonLink>
         )}
         {page < pageCount && (
-          <ButtonLink href={`${path}?page=${page + 1}`} variant="secondary">
+          <ButtonLink href={createPagePath(page + 1)} variant="secondary">
             Next
           </ButtonLink>
         )}
