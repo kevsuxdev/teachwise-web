@@ -23,6 +23,7 @@ export const lessonPlanSchema = lessonBodySchema.extend({
     .literal("")
     .transform(() => null)
     .or(createDateSchema("Enter a complete date.")),
+  isAiAssisted: z.stringbool().default(false),
 });
 
 export type LessonPlanInput = z.infer<typeof lessonPlanSchema>;

@@ -4,6 +4,7 @@ import { ClassRequired } from "@/features/classes/components/class-required.comp
 import { getClasses } from "@/features/classes/services/class.service";
 import { LessonPlanForm } from "@/features/lesson-plans/components/lesson-plan-form.component";
 import { findLessonStart } from "@/features/lesson-plans/services/lesson-start.service";
+import { createRecordPath } from "@/lib/create-record-path";
 
 type NewLessonPlanProps = Pick<PageProps<"/lesson-plans/new">, "searchParams">;
 
@@ -24,8 +25,13 @@ export async function NewLessonPlan({ searchParams }: NewLessonPlanProps) {
       <p className="mb-5 max-w-3xl break-words text-muted">
         {notice ?? (
           <>
-            Start from scratch, or{" "}
-            <TextLink href="/lesson-plans/templates">use a template</TextLink>.
+            Start from scratch,{" "}
+            <TextLink href="/lesson-plans/templates">use a template</TextLink>{" "}
+            or let the{" "}
+            <TextLink href={createRecordPath("/assistant", classId)}>
+              AI assistant
+            </TextLink>{" "}
+            write a first draft.
           </>
         )}
       </p>

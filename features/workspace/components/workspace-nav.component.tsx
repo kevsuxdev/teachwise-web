@@ -2,6 +2,7 @@ import { AccountIcon } from "@/components/icons/account.icon";
 import { BookIcon } from "@/components/icons/book.icon";
 import { ClassesIcon } from "@/components/icons/classes.icon";
 import { DashboardIcon } from "@/components/icons/dashboard.icon";
+import { SparkleIcon } from "@/components/icons/sparkle.icon";
 import { NavLink } from "@/components/ui/nav-link.component";
 
 export function WorkspaceNav() {
@@ -24,6 +25,12 @@ export function WorkspaceNav() {
         icon={<BookIcon className="size-5 shrink-0" />}
       >
         Lesson plans
+      </NavLink>
+      <NavLink
+        href="/assistant"
+        icon={<SparkleIcon className="size-5 shrink-0" />}
+      >
+        AI assistant
       </NavLink>
       <NavLink
         href="/account"

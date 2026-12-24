@@ -1,3 +1,4 @@
+import { AiAssistedBadge } from "@/components/shared/ai-assisted-badge.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { Card } from "@/components/ui/card.component";
@@ -30,7 +31,12 @@ export async function LessonPlanEditor({ params }: LessonPlanEditorProps) {
     <>
       <PageHeader
         title={lessonPlan.title}
-        description={<LessonStatus status={lessonPlan.status} />}
+        description={
+          <span className="flex flex-wrap gap-2">
+            <LessonStatus status={lessonPlan.status} />
+            {lessonPlan.isAiAssisted && <AiAssistedBadge />}
+          </span>
+        }
         action={
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={`/lesson-plans/${id}/print`} variant="secondary">
@@ -55,6 +61,12 @@ export async function LessonPlanEditor({ params }: LessonPlanEditorProps) {
           </div>
         }
       />
+      {lessonPlan.isAiAssisted && lessonPlan.status === "draft" && (
+        <p className="mb-5 max-w-3xl text-pretty text-muted">
+          AI wrote the first version of this lesson and can get things wrong.
+          Check and edit it, then mark it as ready.
+        </p>
+      )}
       <Card className="max-w-3xl p-5 sm:p-6">
         <LessonPlanForm
           classes={

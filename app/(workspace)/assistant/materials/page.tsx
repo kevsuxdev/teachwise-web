@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { CardSkeleton } from "@/components/shared/card-skeleton.component";
+import { PageHeader } from "@/components/shared/page-header.component";
+import { PageMain } from "@/components/shared/page-main.component";
+import { ButtonLink } from "@/components/ui/button-link.component";
+import { MaterialList } from "@/features/materials/components/material-list.component";
+
+export const metadata: Metadata = { title: "Saved materials" };
+
+export default function MaterialsPage({
+  searchParams,
+}: PageProps<"/assistant/materials">) {
+  return (
+    <PageMain>
+      <PageHeader
+        title="Saved materials"
+        action={<ButtonLink href="/assistant">Write a draft</ButtonLink>}
+      />
+      <Suspense fallback={<CardSkeleton label="Loading your materials" />}>
+        <MaterialList searchParams={searchParams} />
+      </Suspense>
+    </PageMain>
+  );
+}

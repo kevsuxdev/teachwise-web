@@ -58,6 +58,9 @@ function LessonPlanFields({
       noValidate
       className="flex flex-col gap-5"
     >
+      {start?.isAiAssisted && (
+        <input type="hidden" name="isAiAssisted" value="true" />
+      )}
       <TextField
         label="Lesson title"
         name="title"

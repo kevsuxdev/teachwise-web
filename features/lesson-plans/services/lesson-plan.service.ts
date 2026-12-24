@@ -30,8 +30,10 @@ export const lessonBodyFields = {
   activities: z.string().nullable(),
 };
 
-const lessonPlanSchema: z.ZodType<LessonPlan> =
-  lessonPlanSummarySchema.extend(lessonBodyFields);
+const lessonPlanSchema: z.ZodType<LessonPlan> = lessonPlanSummarySchema.extend({
+  ...lessonBodyFields,
+  isAiAssisted: z.boolean(),
+});
 
 type LessonPlanFilters = {
   search?: string;

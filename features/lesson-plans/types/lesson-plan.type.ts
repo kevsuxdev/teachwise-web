@@ -18,8 +18,9 @@ export type LessonBody = {
   activities: string | null;
 };
 
-export type LessonPlan = LessonPlanSummary & LessonBody;
+export type LessonPlan = LessonPlanSummary &
+  LessonBody & { isAiAssisted: boolean };
 
 export type LessonPlanStart = Partial<
-  LessonBody & Pick<LessonPlan, "title" | "topic">
+  LessonBody & Pick<LessonPlan, "title" | "topic" | "isAiAssisted">
 >;

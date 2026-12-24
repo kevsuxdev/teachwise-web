@@ -1,7 +1,7 @@
 import "server-only";
 import { notFound, redirect } from "next/navigation";
 import type { z } from "zod";
-import { api, isApiError } from "@/lib/api";
+import { api, isApiError, REQUEST_TIMEOUT_MS } from "@/lib/api";
 import { getAuthorizationHeaders, getSessionToken } from "@/lib/session";
 
 export async function getAuthorized<Data>(
@@ -36,9 +36,11 @@ export async function postAuthorized<Data>(
   path: string,
   body: object,
   schema: z.ZodType<Data>,
+  timeout = REQUEST_TIMEOUT_MS,
 ): Promise<Data> {
   const { data } = await api.post<unknown>(path, body, {
     headers: await getAuthorizationHeaders(),
+    timeout,
   });
   return schema.parse(data);
 }
