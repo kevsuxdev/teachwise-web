@@ -14,6 +14,7 @@ import { ClassSelect } from "@/features/classes/components/class-select.componen
 import type { ClassSummary } from "@/features/classes/types/class.type";
 import { findAssessmentCategories } from "@/features/gradebook/actions/grading-setup.action";
 import type { AssessmentCategory } from "@/features/gradebook/types/gradebook.type";
+import type { QuizSummary } from "@/features/quizzes/types/quiz.type";
 import { INITIAL_FORM_STATE } from "@/lib/form-state";
 import { submitWithoutReset } from "@/lib/submit-without-reset";
 
@@ -21,6 +22,7 @@ type AssessmentFormProps = {
   classes: ClassSummary[];
   defaultClassId?: string;
   defaultCategories: AssessmentCategory[];
+  quiz?: QuizSummary;
 };
 
 export function AssessmentForm(props: AssessmentFormProps) {
@@ -35,6 +37,7 @@ function AssessmentFields({
   classes,
   defaultClassId,
   defaultCategories,
+  quiz,
 }: AssessmentFormProps) {
   const [categories, setCategories] = useState(defaultCategories);
   const [state, action] = useActionState(createAssessment, INITIAL_FORM_STATE);
@@ -59,6 +62,7 @@ function AssessmentFields({
         label="Title"
         name="title"
         autoComplete="off"
+        defaultValue={quiz?.title}
         hint="For example, Quiz 1 or Midterm exam."
         errors={state.fieldErrors?.title}
       />
@@ -72,11 +76,14 @@ function AssessmentFields({
         categories={categories}
         errors={state.fieldErrors?.categoryId}
       />
-      <AssessmentScheduleFields fieldErrors={state.fieldErrors} />
+      <AssessmentScheduleFields
+        assessment={quiz && { maxScore: quiz.totalPoints }}
+        fieldErrors={state.fieldErrors}
+      />
       <FormActions>
         <SubmitButton pendingLabel="Adding…">Add assessment</SubmitButton>
         <ButtonLink
-          href={defaultClassId ? `/classes/${defaultClassId}` : "/dashboard"}
+          href={getCancelPath(quiz?.id, defaultClassId)}
           variant="secondary"
         >
           Cancel
@@ -84,4 +91,12 @@ function AssessmentFields({
       </FormActions>
     </form>
   );
+}
+
+function getCancelPath(quizId?: string, classId?: string): string {
+  if (quizId) {
+    return `/quizzes/${quizId}`;
+  }
+
+  return classId ? `/classes/${classId}` : "/dashboard";
 }

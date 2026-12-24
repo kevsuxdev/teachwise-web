@@ -3,7 +3,7 @@ import type { Assessment } from "@/features/assessments/types/assessment.type";
 import type { FormState } from "@/lib/form-state";
 
 type AssessmentScheduleFieldsProps = {
-  assessment?: Pick<Assessment, "heldOn" | "maxScore">;
+  assessment?: Partial<Pick<Assessment, "heldOn" | "maxScore">>;
   fieldErrors: FormState["fieldErrors"];
 };
 

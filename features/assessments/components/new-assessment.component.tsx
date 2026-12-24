@@ -4,12 +4,13 @@ import { ClassRequired } from "@/features/classes/components/class-required.comp
 import { findChosenClass } from "@/features/classes/services/class-choice.service";
 import { getClasses } from "@/features/classes/services/class.service";
 import { getGradingSetup } from "@/features/gradebook/services/gradebook.service";
+import { getQuiz } from "@/features/quizzes/services/quiz.service";
 import { findRecordId } from "@/lib/record-id";
 
 type NewAssessmentProps = Pick<PageProps<"/assessments/new">, "searchParams">;
 
 export async function NewAssessment({ searchParams }: NewAssessmentProps) {
-  const [{ classId }, { items }] = await Promise.all([
+  const [{ classId, quizId }, { items }] = await Promise.all([
     searchParams,
     getClasses(),
   ]);
@@ -21,7 +22,11 @@ export async function NewAssessment({ searchParams }: NewAssessmentProps) {
   }
 
   const chosenClass = findChosenClass(items, findRecordId(classId));
-  const setup = chosenClass && (await getGradingSetup(chosenClass.id));
+  const sourceQuizId = findRecordId(quizId);
+  const [setup, quiz] = await Promise.all([
+    chosenClass && getGradingSetup(chosenClass.id),
+    sourceQuizId ? getQuiz(sourceQuizId) : undefined,
+  ]);
 
   return (
     <Card className="max-w-2xl p-5 sm:p-6">
@@ -29,6 +34,7 @@ export async function NewAssessment({ searchParams }: NewAssessmentProps) {
         classes={items}
         defaultClassId={chosenClass?.id}
         defaultCategories={setup?.categories ?? []}
+        quiz={quiz}
       />
     </Card>
   );
