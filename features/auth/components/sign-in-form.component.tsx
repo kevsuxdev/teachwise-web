@@ -7,10 +7,21 @@ import { SubmitButton } from "@/components/ui/submit-button.component";
 import { TextField } from "@/components/ui/text-field.component";
 import { TextLink } from "@/components/ui/text-link.component";
 import { signIn } from "@/features/auth/actions/auth.action";
-import { INITIAL_FORM_STATE } from "@/lib/form-state";
+import { INITIAL_FORM_STATE, type FormState } from "@/lib/form-state";
 
 export function SignInForm() {
-  const [state, action] = useActionState(signIn, INITIAL_FORM_STATE);
+  const [state, action] = useActionState(
+    async (previous: FormState, formData: FormData) => {
+      const next = await signIn(previous, formData);
+
+      if (next.status === "success") {
+        window.location.replace("/dashboard");
+      }
+
+      return next;
+    },
+    INITIAL_FORM_STATE,
+  );
 
   return (
     <form action={action} noValidate className="flex flex-col gap-5">

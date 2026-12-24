@@ -1,6 +1,5 @@
 "use server";
 
-import { redirect } from "next/navigation";
 import {
   confirmEmailVerification,
   confirmPasswordReset,
@@ -53,7 +52,7 @@ export async function signIn(
     );
   }
 
-  redirect("/account");
+  return { status: "success" };
 }
 
 export async function signOut(): Promise<FormState> {
