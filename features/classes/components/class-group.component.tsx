@@ -2,8 +2,8 @@ import { CalendarIcon } from "@/components/icons/calendar.icon";
 import { Badge } from "@/components/ui/badge.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
-import { ClassRow } from "@/features/dashboard/components/class-row.component";
-import type { ClassesInPeriod } from "@/features/dashboard/services/class-group.service";
+import { ClassRow } from "@/features/classes/components/class-row.component";
+import type { ClassesInPeriod } from "@/features/classes/services/class-group.service";
 import { formatDateRange } from "@/lib/format-date";
 
 type ClassGroupProps = ClassesInPeriod & {
@@ -31,10 +31,11 @@ export function ClassGroup({
         </div>
       </CardHeader>
       <ul className="divide-y divide-border">
-        {classes.map(({ id, ...classDetails }) => (
+        {classes.map(({ id, archivedAt, ...classDetails }) => (
           <ClassRow
             key={id}
             {...classDetails}
+            isArchived={archivedAt !== null}
             href={isSample ? undefined : `/classes/${id}`}
             toneClassName={subjectTones.get(classDetails.subject.id)}
           />

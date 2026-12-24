@@ -1,12 +1,12 @@
 import { ChevronDownIcon } from "@/components/icons/chevron-down.icon";
 import { getClasses } from "@/features/classes/services/class.service";
-import { ClassGroup } from "@/features/dashboard/components/class-group.component";
+import { ClassGroup } from "@/features/classes/components/class-group.component";
 import {
   groupByAcademicPeriod,
   isActive,
   isCurrentPeriod,
-} from "@/features/dashboard/services/class-group.service";
-import { getSubjectTones } from "@/features/dashboard/services/subject-tone.service";
+} from "@/features/classes/services/class-group.service";
+import { getSubjectTones } from "@/features/classes/services/subject-tone.service";
 import { formatCount } from "@/lib/format-count";
 import { getToday } from "@/lib/today";
 

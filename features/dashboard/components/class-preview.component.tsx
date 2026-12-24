@@ -1,5 +1,5 @@
-import { ClassGroup } from "@/features/dashboard/components/class-group.component";
-import { getSubjectTones } from "@/features/dashboard/services/subject-tone.service";
+import { ClassGroup } from "@/features/classes/components/class-group.component";
+import { getSubjectTones } from "@/features/classes/services/subject-tone.service";
 import type { Class } from "@/features/classes/types/class.type";
 
 const ACADEMIC_PERIOD = {
@@ -15,6 +15,8 @@ const SAMPLE_CLASSES: Class[] = [
     name: "Algebra 1",
     section: "Grade 10 – Rizal",
     scheduleNotes: "Mon and Wed, 8:00–9:30",
+    description: null,
+    archivedAt: null,
     subject: { id: "algebra", name: "Algebra", code: "MATH 101" },
     academicPeriod: ACADEMIC_PERIOD,
   },
@@ -23,6 +25,8 @@ const SAMPLE_CLASSES: Class[] = [
     name: "General Physics",
     section: "Grade 12 – Mabini",
     scheduleNotes: "Tue and Thu, 10:00–11:30",
+    description: null,
+    archivedAt: null,
     subject: { id: "physics", name: "Physics", code: "SCI 204" },
     academicPeriod: ACADEMIC_PERIOD,
   },
@@ -31,6 +35,8 @@ const SAMPLE_CLASSES: Class[] = [
     name: "World Literature",
     section: "Grade 11 – Luna",
     scheduleNotes: "Fri, 13:00–16:00",
+    description: null,
+    archivedAt: null,
     subject: { id: "literature", name: "Literature", code: "ENG 110" },
     academicPeriod: ACADEMIC_PERIOD,
   },

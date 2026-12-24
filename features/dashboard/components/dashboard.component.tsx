@@ -6,7 +6,7 @@ import { getClasses } from "@/features/classes/services/class.service";
 import { NoClasses } from "@/features/dashboard/components/no-classes.component";
 import { QuickActions } from "@/features/dashboard/components/quick-actions.component";
 import { WidgetList } from "@/features/dashboard/components/widget-list.component";
-import { isActive } from "@/features/dashboard/services/class-group.service";
+import { isActive } from "@/features/classes/services/class-group.service";
 import { getWidgets } from "@/features/dashboard/services/dashboard-layout.service";
 import { formatCount } from "@/lib/format-count";
 import { getToday } from "@/lib/today";

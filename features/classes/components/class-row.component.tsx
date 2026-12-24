@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ClockIcon } from "@/components/icons/clock.icon";
+import { Badge } from "@/components/ui/badge.component";
 import type { Class } from "@/features/classes/types/class.type";
-import { SubjectTile } from "@/features/dashboard/components/subject-tile.component";
+import { SubjectTile } from "@/features/classes/components/subject-tile.component";
 
 type ClassRowProps = Pick<
   Class,
   "name" | "section" | "scheduleNotes" | "subject"
-> & { href?: string; toneClassName?: string };
+> & { href?: string; toneClassName?: string; isArchived?: boolean };
 
 export function ClassRow({
   href,
@@ -15,6 +16,7 @@ export function ClassRow({
   scheduleNotes,
   subject,
   toneClassName,
+  isArchived = false,
 }: ClassRowProps) {
   return (
     <li
@@ -33,6 +35,11 @@ export function ClassRow({
             )}
           </h3>
           {section && <p className="break-words text-muted">{section}</p>}
+          {isArchived && (
+            <p className="mt-1.5">
+              <Badge tone="neutral">Archived</Badge>
+            </p>
+          )}
         </div>
         <div className="grid min-w-0 items-center gap-x-6 gap-y-1.5 @2xl:grid-cols-[2fr_3fr]">
           <p className="min-w-0 break-words">
