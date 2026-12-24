@@ -4,9 +4,10 @@ import { ListSkeleton } from "@/components/shared/list-skeleton.component";
 import { PageActions } from "@/components/shared/page-actions.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { PageMain } from "@/components/shared/page-main.component";
-import { ButtonLink } from "@/components/ui/button-link.component";
-import { ResourceList } from "@/features/resources/components/resource-list.component";
-import { UploadLink } from "@/features/resources/components/upload-link.component";
+import { Button } from "@/components/ui/button.component";
+import { FolderForm } from "@/features/resources/components/folder-form.component";
+import { ResourceLibrary } from "@/features/resources/components/resource-library.component";
+import { UploadAction } from "@/features/resources/components/upload-action.component";
 
 export const metadata: Metadata = { title: "Resources" };
 
@@ -19,15 +20,15 @@ export default function ResourcesPage({
         title="Resources"
         action={
           <PageActions>
-            <ButtonLink href="/resources/folders" variant="secondary">
-              Folders
-            </ButtonLink>
-            <UploadLink />
+            <FolderForm>New folder</FolderForm>
+            <Suspense fallback={<Button disabled>Upload files</Button>}>
+              <UploadAction />
+            </Suspense>
           </PageActions>
         }
       />
       <Suspense fallback={<ListSkeleton label="Loading your files" />}>
-        <ResourceList searchParams={searchParams} />
+        <ResourceLibrary searchParams={searchParams} />
       </Suspense>
     </PageMain>
   );

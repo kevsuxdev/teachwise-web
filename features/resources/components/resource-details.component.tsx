@@ -4,16 +4,20 @@ import { getButtonClassName } from "@/components/ui/button.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
-import { removeResource } from "@/features/resources/actions/resource.action";
+import { TextLink } from "@/components/ui/text-link.component";
+import { removeOpenResource } from "@/features/resources/actions/resource.action";
 import { ResourceForm } from "@/features/resources/components/resource-form.component";
 import { ResourcePreview } from "@/features/resources/components/resource-preview.component";
 import { ResourceUses } from "@/features/resources/components/resource-uses.component";
-import { describeResource } from "@/features/resources/services/resource-text.service";
+import { ResourceWarning } from "@/features/resources/components/resource-warning.component";
+import {
+  describeResource,
+  getFolderPage,
+} from "@/features/resources/services/resource-text.service";
 import {
   getFolders,
   getResource,
 } from "@/features/resources/services/resource.service";
-import { formatCount } from "@/lib/format-count";
 import { formatDate, toCalendarDate } from "@/lib/format-date";
 import { requireRecordId } from "@/lib/record-id";
 import { getTimeZone } from "@/lib/today";
@@ -35,6 +39,11 @@ export async function ResourceDetails({ params }: ResourceDetailsProps) {
 
   return (
     <>
+      <p className="mb-4 text-sm">
+        <TextLink href={folder ? getFolderPage(folder.id) : "/resources"}>
+          {folder?.name ?? "All resources"}
+        </TextLink>
+      </p>
       <PageHeader
         title={name}
         description={`${describeResource(resource)}, added ${formatDate(addedOn)}`}
@@ -48,14 +57,10 @@ export async function ResourceDetails({ params }: ResourceDetailsProps) {
             </a>
             <ConfirmButton
               title={`Delete ${name}?`}
-              description={
-                useCount === 0
-                  ? "This file will be deleted for good. This can’t be undone."
-                  : `This file will be deleted for good and removed from the ${formatCount(useCount, "place")} it’s used in. This can’t be undone.`
-              }
+              description={<ResourceWarning useCount={useCount} />}
               confirmLabel="Delete file"
               pendingLabel="Deleting…"
-              action={removeResource.bind(null, id)}
+              action={removeOpenResource.bind(null, id, folder?.id)}
             >
               Delete
             </ConfirmButton>

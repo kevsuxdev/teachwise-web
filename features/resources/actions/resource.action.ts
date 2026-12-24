@@ -2,12 +2,13 @@
 
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
+import { getFolderPage } from "@/features/resources/services/resource-text.service";
 import {
   createFolder,
   deleteFolder,
   deleteResource,
-  renameFolder,
   saveResource,
+  updateFolder,
 } from "@/features/resources/services/resource.service";
 import {
   folderSchema,
@@ -67,7 +68,23 @@ export async function removeResource(resourceId: string): Promise<FormState> {
   }
 
   refresh();
-  redirect("/resources");
+  return { status: "success" };
+}
+
+export async function removeOpenResource(
+  resourceId: string,
+  folderId: string | undefined,
+): Promise<FormState> {
+  const nextPage = folderId
+    ? getFolderPage(requireRecordId(folderId))
+    : "/resources";
+  const result = await removeResource(resourceId);
+
+  if (result.status !== "success") {
+    return result;
+  }
+
+  redirect(nextPage);
 }
 
 export async function saveFolder(
@@ -80,13 +97,13 @@ export async function saveFolder(
     return createInvalidState(result.error);
   }
 
-  const { folderName } = result.data;
+  const { folderName: name, folderColor: color } = result.data;
 
   try {
     if (folderId) {
-      await renameFolder(requireRecordId(folderId), folderName);
+      await updateFolder({ id: requireRecordId(folderId), name, color });
     } else {
-      await createFolder(folderName);
+      await createFolder({ name, color });
     }
   } catch (error) {
     return isApiError(error, 409)
@@ -114,4 +131,14 @@ export async function removeFolder(folderId: string): Promise<FormState> {
 
   refresh();
   return { status: "success" };
+}
+
+export async function removeOpenFolder(folderId: string): Promise<FormState> {
+  const result = await removeFolder(folderId);
+
+  if (result.status !== "success") {
+    return result;
+  }
+
+  redirect("/resources");
 }

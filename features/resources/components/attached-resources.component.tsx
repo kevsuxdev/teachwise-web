@@ -54,12 +54,7 @@ export async function AttachedResources({
               )}
             </p>
             {canUpload ? (
-              <UploadForm
-                target={target}
-                maxFiles={freeCount}
-                submitLabel="Attach"
-                submitVariant="secondary"
-              />
+              <UploadForm target={target} maxFiles={freeCount} />
             ) : (
               <p className="text-muted">File uploads aren’t set up yet.</p>
             )}

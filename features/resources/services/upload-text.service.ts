@@ -64,18 +64,13 @@ export function describePosition({
     : `Uploading ${position} of ${fileCount}, ${percent}%`;
 }
 
-export function createSuccessMessages(
-  files: File[],
-  isAttached: boolean,
-): UploadMessages {
-  const verb = isAttached ? "attached" : "uploaded";
-
+export function createSuccessMessages(files: File[]): UploadMessages {
   return {
     problems: [],
     success:
       files.length === 1
-        ? `${files[0].name} is ${verb}.`
-        : `${files.length} files are ${verb}.`,
+        ? `${files[0].name} is attached.`
+        : `${files.length} files are attached.`,
   };
 }
 

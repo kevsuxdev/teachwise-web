@@ -5,7 +5,7 @@ import {
 } from "@/features/resources/actions/upload.action";
 import { attachResource } from "@/features/resources/actions/resource-link.action";
 import type { ResourceTarget } from "@/features/resources/types/resource.type";
-import type { NewFile } from "@/features/resources/validations/resource.validation";
+import type { UploadDetails } from "@/features/resources/types/upload.type";
 import { INITIAL_FORM_STATE, type FormState } from "@/lib/form-state";
 import { uploadFile } from "@/lib/upload-file";
 
@@ -17,7 +17,7 @@ const UPLOAD_FAILED: FormState = {
 
 type UploadOptions = {
   file: File;
-  details: Pick<NewFile, "folderId" | "tags">;
+  details: UploadDetails;
   target?: ResourceTarget;
   signal: AbortSignal;
   onProgress: (percent: number) => void;

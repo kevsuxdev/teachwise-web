@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Button } from "@/components/ui/button.component";
-import { DialogPanel } from "@/components/ui/dialog-panel.component";
+import { Modal } from "@/components/ui/modal.component";
 import { UploadProgress } from "@/features/resources/components/upload-progress.component";
 import {
   describeUpload,
@@ -27,8 +27,6 @@ export function UploadDialog({
   onCancel,
   onRetry,
 }: UploadDialogProps) {
-  const titleId = useId();
-  const [dialog, setDialog] = useState<HTMLDialogElement | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const summary = summarizeUpload(items);
   const failed = items.filter(({ status }) => status === "failed");
@@ -36,14 +34,10 @@ export function UploadDialog({
   const title = describeUpload(summary);
 
   useLayoutEffect(() => {
-    if (!isOpen || !dialog) {
-      return;
+    if (isOpen) {
+      closeButton.current?.focus();
     }
-
-    dialog.showModal();
-    closeButton.current?.focus();
-    return () => dialog.close();
-  }, [isOpen, dialog]);
+  }, [isOpen]);
 
   function retry() {
     closeButton.current?.focus();
@@ -51,15 +45,7 @@ export function UploadDialog({
   }
 
   return (
-    <DialogPanel
-      ref={setDialog}
-      aria-labelledby={titleId}
-      onClose={onClose}
-      className="w-[min(28rem,calc(100vw-2rem))] p-6"
-    >
-      <h2 id={titleId} className="mb-4 text-lg font-semibold">
-        {title}
-      </h2>
+    <Modal title={title} isOpen={isOpen} onClose={onClose}>
       <p role="status" className="sr-only">
         {summary.isFinished && title}
       </p>
@@ -100,6 +86,6 @@ export function UploadDialog({
           </Button>
         )}
       </div>
-    </DialogPanel>
+    </Modal>
   );
 }

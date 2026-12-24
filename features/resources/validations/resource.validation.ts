@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { FILE_EXTENSIONS } from "@/features/resources/types/resource.type";
+import {
+  FILE_EXTENSIONS,
+  FOLDER_COLORS,
+} from "@/features/resources/types/resource.type";
 import type { FormState } from "@/lib/form-state";
 import { createRequiredTextSchema } from "@/lib/text-schema";
 
@@ -85,6 +88,7 @@ export const resourceDetailsSchema = z.object({
 
 export const folderSchema = z.object({
   folderName: createRequiredTextSchema("Enter the folder name."),
+  folderColor: z.enum(FOLDER_COLORS).nullable().catch(null),
 });
 
 export const resourceIdsSchema = z.array(z.uuid());

@@ -1,4 +1,7 @@
+import type { NewFile } from "@/features/resources/validations/resource.validation";
 import type { FormState } from "@/lib/form-state";
+
+export type UploadDetails = Pick<NewFile, "folderId" | "tags">;
 
 export type UploadItem = {
   id: string;
@@ -24,3 +27,5 @@ export type UploadMessages = Pick<FormState, "fieldErrors"> & {
   success?: string;
   problems: string[];
 };
+
+export const NO_UPLOAD_MESSAGES: UploadMessages = { problems: [] };

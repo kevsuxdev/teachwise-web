@@ -51,7 +51,32 @@ export type AttachedResourceList = {
 
 export type ResourceFolder = { id: string; name: string };
 
-export type ResourceFolderWithCount = ResourceFolder & { fileCount: number };
+export const FOLDER_COLORS = [
+  "blue",
+  "orange",
+  "teal",
+  "purple",
+  "pink",
+  "yellow",
+] as const;
+
+export type FolderColor = (typeof FOLDER_COLORS)[number];
+
+export const FOLDER_COLOR_LABELS: Record<FolderColor, string> = {
+  blue: "Blue",
+  orange: "Orange",
+  teal: "Teal",
+  purple: "Purple",
+  pink: "Pink",
+  yellow: "Gold",
+};
+
+export type ColoredFolder = ResourceFolder & { color: FolderColor | null };
+
+export type FolderWithUse = ColoredFolder & {
+  fileCount: number;
+  sizeBytes: number;
+};
 
 export type StorageUse = {
   usedBytes: number;

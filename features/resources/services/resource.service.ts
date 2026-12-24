@@ -1,14 +1,17 @@
 import "server-only";
+import { cache } from "react";
 import { z } from "zod";
 import type { ResourceFilters } from "@/features/resources/services/resource-filters.service";
-import type {
-  AttachedResourceList,
-  Resource,
-  ResourceFolderWithCount,
-  ResourceTarget,
-  ResourceUpload,
-  ResourceWithUses,
-  StorageUse,
+import {
+  FOLDER_COLORS,
+  type AttachedResourceList,
+  type ColoredFolder,
+  type FolderWithUse,
+  type Resource,
+  type ResourceTarget,
+  type ResourceUpload,
+  type ResourceWithUses,
+  type StorageUse,
 } from "@/features/resources/types/resource.type";
 import type { NewFileInput } from "@/features/resources/validations/resource.validation";
 import {
@@ -68,14 +71,17 @@ const uploadSchema: z.ZodType<ResourceUpload> = z.object({
   headers: z.record(z.string(), z.string()),
 });
 
-const folderSchema: z.ZodType<ResourceFolderWithCount> = z.object({
+const folderSchema: z.ZodType<FolderWithUse> = z.object({
   id: z.string(),
   name: z.string(),
+  color: z.enum(FOLDER_COLORS).nullable(),
   fileCount: z.number(),
+  sizeBytes: z.number(),
 });
 
 type ResourceQuery = ResourceFilters & {
   page: number;
+  pageSize?: number;
   exceptLessonPlanId?: string;
   exceptAssessmentId?: string;
 };
@@ -97,9 +103,9 @@ export async function getResourceTags(): Promise<string[]> {
   return getAuthorized("/resources/tags", z.array(z.string()));
 }
 
-export async function getStorageUse(): Promise<StorageUse> {
-  return getAuthorized("/resources/storage", storageUseSchema);
-}
+export const getStorageUse = cache(async (): Promise<StorageUse> =>
+  getAuthorized("/resources/storage", storageUseSchema),
+);
 
 export async function getFileUrl(
   id: string,
@@ -134,18 +140,27 @@ export async function deleteResource(id: string): Promise<void> {
   await sendAuthorized("delete", `/resources/${id}`);
 }
 
-export async function getFolders(): Promise<Page<ResourceFolderWithCount>> {
-  return getAuthorized("/resource-folders", createPageSchema(folderSchema), {
+export const getFolders = cache(async (): Promise<Page<FolderWithUse>> =>
+  getAuthorized("/resource-folders", createPageSchema(folderSchema), {
     pageSize: MAX_PAGE_SIZE,
-  });
+  }),
+);
+
+export async function getFolder(id: string): Promise<FolderWithUse> {
+  return getAuthorized(`/resource-folders/${id}`, folderSchema);
 }
 
-export async function createFolder(name: string): Promise<void> {
-  await postAuthorized("/resource-folders", { name }, z.unknown());
+export async function createFolder(
+  folder: Omit<ColoredFolder, "id">,
+): Promise<void> {
+  await postAuthorized("/resource-folders", folder, z.unknown());
 }
 
-export async function renameFolder(id: string, name: string): Promise<void> {
-  await sendAuthorized("put", `/resource-folders/${id}`, { name });
+export async function updateFolder({
+  id,
+  ...folder
+}: ColoredFolder): Promise<void> {
+  await sendAuthorized("put", `/resource-folders/${id}`, folder);
 }
 
 export async function deleteFolder(id: string): Promise<void> {

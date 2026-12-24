@@ -9,7 +9,7 @@ import { Pagination } from "@/components/shared/pagination.component";
 import { RecordChooser } from "@/components/shared/record-chooser.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { attachChosenResources } from "@/features/resources/actions/resource-link.action";
-import { UploadLink } from "@/features/resources/components/upload-link.component";
+import { UploadAction } from "@/features/resources/components/upload-action.component";
 import {
   createResourceSelects,
   readResourceFilters,
@@ -98,7 +98,7 @@ export async function ResourcePicker({
             title="No files to choose from"
             text="Every file in your resources is already attached here, or you haven’t uploaded any yet."
           >
-            {attached.canUpload && <UploadLink />}
+            <UploadAction />
           </EmptyMessage>
         )}
         <RecordChooser
