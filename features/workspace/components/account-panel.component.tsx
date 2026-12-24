@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { ThemeToggle } from "@/components/shared/theme-toggle.component";
 import { Skeleton } from "@/components/ui/skeleton.component";
 import { AccountSummary } from "@/features/account/components/account-summary.component";
 import { signOut } from "@/features/auth/actions/auth.action";
@@ -10,6 +11,7 @@ export function AccountPanel() {
       <Suspense fallback={<Skeleton className="m-2 h-10" />}>
         <AccountSummary />
       </Suspense>
+      <ThemeToggle />
       <SignOutForm label="Sign out" signOut={signOut} variant="menu" />
     </div>
   );

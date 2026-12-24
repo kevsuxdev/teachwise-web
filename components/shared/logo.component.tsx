@@ -16,6 +16,7 @@ export function Logo({ className = "" }: { className?: string }) {
         alt="Teachwise"
         width={144}
         height={26}
+        loading="eager"
         className={`hidden dark:block ${className}`}
       />
     </>
