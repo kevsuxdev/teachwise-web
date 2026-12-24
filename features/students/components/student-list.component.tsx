@@ -47,7 +47,7 @@ export function StudentList({ classId, students }: StudentListProps) {
                   variant="quiet"
                   label={`Remove ${firstName} ${lastName}`}
                   title={`Remove ${firstName} ${lastName}?`}
-                  description="They will leave this class list. If they have scores, the scores are kept and you can put them back later."
+                  description="They will leave this class list. If they have scores or attendance, those are kept and you can put them back later."
                   confirmLabel="Remove student"
                   pendingLabel="Removing…"
                   action={removeStudent.bind(null, classId, id)}

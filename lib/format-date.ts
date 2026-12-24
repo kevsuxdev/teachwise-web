@@ -53,6 +53,12 @@ export function formatMoment(moment: string, timeZone: string): string {
   }).format(new Date(moment));
 }
 
+export function formatTime(moment: string, timeZone: string): string {
+  return new Intl.DateTimeFormat("en", { timeStyle: "short", timeZone }).format(
+    new Date(moment),
+  );
+}
+
 export function toCalendarDate(moment: Date, timeZone: string): string {
   return new Intl.DateTimeFormat("sv-SE", { timeZone }).format(moment);
 }

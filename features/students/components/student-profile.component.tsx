@@ -4,6 +4,7 @@ import { ActionButton } from "@/components/ui/action-button.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { TextLink } from "@/components/ui/text-link.component";
+import { StudentHistoryCard } from "@/features/attendance/components/student-history-card.component";
 import { StudentGrade } from "@/features/gradebook/components/student-grade.component";
 import { StudentResults } from "@/features/reports/components/student-results.component";
 import { restoreStudent } from "@/features/students/actions/student.action";
@@ -49,6 +50,9 @@ export async function StudentProfile({ params }: StudentProfileProps) {
         </Suspense>
         <Suspense fallback={<CardSkeleton label="Loading the results" />}>
           <StudentResults classId={classId} studentId={studentId} />
+        </Suspense>
+        <Suspense fallback={<CardSkeleton label="Loading the attendance" />}>
+          <StudentHistoryCard classId={classId} studentId={studentId} />
         </Suspense>
         <Card className="print:hidden">
           <CardHeader title="Details" />

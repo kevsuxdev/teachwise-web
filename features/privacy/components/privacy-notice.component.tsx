@@ -33,8 +33,8 @@ export function PrivacyNotice() {
               </li>
               <li>
                 Your class records: subjects, classes, students’ names and
-                student numbers, assessments, scores, and a history of grade
-                changes.
+                student numbers, assessments, scores, attendance with your
+                notes, and a history of grade changes.
               </li>
               <li>
                 Your teaching material: lesson plans, the files you upload,
@@ -65,6 +65,11 @@ export function PrivacyNotice() {
               You decide which students to add, and no other teacher can open
               their records. Enter only what you need for teaching, and make
               sure your school allows you to keep it here.
+            </p>
+            <p>
+              When you open a QR check-in, students enter their student number
+              without an account. We keep the time they checked in. They see the
+              name of the class and their own first name.
             </p>
           </Section>
           <Section title="The AI assistant">

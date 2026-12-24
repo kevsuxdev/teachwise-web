@@ -6,13 +6,20 @@ type PaginationProps = {
   path: string;
   filters?: Record<string, string | undefined>;
   page: number;
+  pageSize?: number;
   total: number;
 };
 
-export function Pagination({ path, filters, page, total }: PaginationProps) {
+export function Pagination({
+  path,
+  filters,
+  page,
+  pageSize = MAX_PAGE_SIZE,
+  total,
+}: PaginationProps) {
   const createPagePath = (target: number) =>
     createFilteredPath(path, { ...filters, page: target });
-  const pageCount = Math.ceil(total / MAX_PAGE_SIZE);
+  const pageCount = Math.ceil(total / pageSize);
 
   if (pageCount <= 1) {
     return null;
