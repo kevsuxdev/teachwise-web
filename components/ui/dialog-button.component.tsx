@@ -13,6 +13,7 @@ import { DialogPanel } from "@/components/ui/dialog-panel.component";
 
 type DialogButtonProps = {
   title: string;
+  descriptionId?: string;
   trigger: ReactNode;
   label?: string;
   variant?: ButtonVariant;
@@ -21,6 +22,7 @@ type DialogButtonProps = {
 
 export function DialogButton({
   title,
+  descriptionId,
   trigger,
   label,
   variant = "secondary",
@@ -45,7 +47,7 @@ export function DialogButton({
       <DialogPanel
         ref={setDialog}
         aria-labelledby={titleId}
-        className="w-[min(28rem,calc(100vw-2rem))] p-6"
+        aria-describedby={descriptionId}
       >
         <h2 id={titleId} className="mb-4 text-lg font-semibold break-words">
           {title}

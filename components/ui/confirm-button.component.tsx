@@ -1,22 +1,17 @@
 "use client";
 
-import { useActionState, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import type { ButtonVariant } from "@/components/ui/button.component";
-import { DialogActions } from "@/components/ui/dialog-actions.component";
+import {
+  ConfirmForm,
+  type ConfirmFormProps,
+} from "@/components/ui/confirm-form.component";
 import { DialogButton } from "@/components/ui/dialog-button.component";
-import { FormMessage } from "@/components/ui/form-message.component";
-import { SubmitButton } from "@/components/ui/submit-button.component";
-import { INITIAL_FORM_STATE, type FormState } from "@/lib/form-state";
 
-type ConfirmFormProps = {
-  description: string;
-  confirmLabel: string;
-  pendingLabel: string;
-  confirmVariant?: ButtonVariant;
-  action: () => Promise<FormState>;
-};
-
-type ConfirmButtonProps = ConfirmFormProps & {
+type ConfirmButtonProps = Omit<
+  ConfirmFormProps,
+  "descriptionId" | "onClose"
+> & {
   title: string;
   variant?: ButtonVariant;
   label?: string;
@@ -30,45 +25,23 @@ export function ConfirmButton({
   children,
   ...formProps
 }: ConfirmButtonProps) {
+  const descriptionId = useId();
+
   return (
     <DialogButton
       title={title}
+      descriptionId={descriptionId}
       variant={variant}
       label={label}
       trigger={children}
     >
-      {(close) => <ConfirmForm {...formProps} onClose={close} />}
+      {(close) => (
+        <ConfirmForm
+          {...formProps}
+          descriptionId={descriptionId}
+          onClose={close}
+        />
+      )}
     </DialogButton>
-  );
-}
-
-function ConfirmForm({
-  description,
-  confirmLabel,
-  pendingLabel,
-  confirmVariant = "danger",
-  action,
-  onClose,
-}: ConfirmFormProps & { onClose: () => void }) {
-  const [state, formAction] = useActionState(async () => {
-    const next = await action();
-
-    if (next.status === "success") {
-      onClose();
-    }
-
-    return next;
-  }, INITIAL_FORM_STATE);
-
-  return (
-    <form action={formAction} className="flex flex-col gap-5">
-      <p className="text-pretty whitespace-normal text-muted">{description}</p>
-      {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
-      <DialogActions onCancel={onClose}>
-        <SubmitButton variant={confirmVariant} pendingLabel={pendingLabel}>
-          {confirmLabel}
-        </SubmitButton>
-      </DialogActions>
-    </form>
   );
 }
