@@ -15,15 +15,20 @@ export function SidebarTips({ children }: { children: ReactNode }) {
       target instanceof Element
         ? target.closest<HTMLElement>("a, button")
         : null;
-    const text = item?.innerText.trim().split("\n")[0];
+    const name = item?.innerText.trim().split("\n")[0];
+    const note = item?.querySelector<HTMLElement>("[data-note]")?.dataset.note;
 
-    if (!item || !text || !isSidebarCollapsed()) {
+    if (!item || !name || !isSidebarCollapsed()) {
       setTip(null);
       return;
     }
 
     const { top, height, right } = item.getBoundingClientRect();
-    setTip({ text, top: top + height / 2, left: right + GAP });
+    setTip({
+      text: note ? `${name}, ${note}` : name,
+      top: top + height / 2,
+      left: right + GAP,
+    });
   }
 
   function hideTip() {

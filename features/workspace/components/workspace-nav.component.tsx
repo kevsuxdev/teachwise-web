@@ -5,7 +5,9 @@ import { DashboardIcon } from "@/components/icons/dashboard.icon";
 import { FolderIcon } from "@/components/icons/folder.icon";
 import { QuizIcon } from "@/components/icons/quiz.icon";
 import { SparkleIcon } from "@/components/icons/sparkle.icon";
+import { SoonNote } from "@/components/shared/soon-note.component";
 import { NavLink } from "@/components/ui/nav-link.component";
+import { IS_ASSISTANT_LOCKED } from "@/features/assistant/services/assistant-status.service";
 import { NavGroup } from "@/features/workspace/components/nav-group.component";
 import { NavIndicator } from "@/features/workspace/components/nav-indicator.component";
 
@@ -57,6 +59,7 @@ export function WorkspaceNav() {
           icon={<SparkleIcon className="size-5 shrink-0" />}
         >
           AI assistant
+          {IS_ASSISTANT_LOCKED && <SoonNote />}
         </NavLink>
       </NavGroup>
     </nav>

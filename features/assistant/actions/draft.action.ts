@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { saveNewDraft } from "@/features/assistant/services/ai-draft.service";
+import { IS_ASSISTANT_LOCKED } from "@/features/assistant/services/assistant-status.service";
 import { draftRequestSchema } from "@/features/assistant/validations/draft-request.validation";
 import {
   createAuthorizedFailedState,
@@ -12,6 +13,8 @@ import type { FormState } from "@/lib/form-state";
 
 const NO_RESPONSE_MESSAGE =
   "The AI didn’t answer. This try doesn’t count toward your monthly limit. Try again in a moment.";
+
+const LOCKED_MESSAGE = "The AI assistant isn’t available yet.";
 
 const FAILED_MESSAGES = {
   0: NO_RESPONSE_MESSAGE,
@@ -26,6 +29,10 @@ export async function createDraft(
   _previous: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  if (IS_ASSISTANT_LOCKED) {
+    return { status: "error", message: LOCKED_MESSAGE };
+  }
+
   const result = draftRequestSchema.safeParse(Object.fromEntries(formData));
 
   if (!result.success) {

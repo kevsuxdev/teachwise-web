@@ -7,6 +7,7 @@ import { PasswordForm } from "@/features/account/components/password-form.compon
 import { ProfileForm } from "@/features/account/components/profile-form.component";
 import { ProfileIdentity } from "@/features/account/components/profile-identity.component";
 import { getCurrentUser } from "@/features/account/services/account.service";
+import { IS_ASSISTANT_LOCKED } from "@/features/assistant/services/assistant-status.service";
 import { SignOutForm } from "@/features/auth/components/sign-out-form.component";
 import { DocumentHeaderForm } from "@/features/document-header/components/document-header-form.component";
 import { getDocumentHeader } from "@/features/document-header/services/document-header.service";
@@ -34,7 +35,11 @@ export async function AccountSettings() {
       </AccountSection>
       <AccountSection
         title="Preferences"
-        description="Used to group your lesson plans and to fill in the AI assistant."
+        description={
+          IS_ASSISTANT_LOCKED
+            ? "Used to group your lesson plans, and to fill in the AI assistant when it opens."
+            : "Used to group your lesson plans and to fill in the AI assistant."
+        }
       >
         <PreferencesForm preferences={preferences} />
       </AccountSection>
