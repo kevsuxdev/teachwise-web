@@ -36,8 +36,12 @@ export function formatDay(date: string): string {
   return dayFormat.format(new Date(date));
 }
 
+export function countDaysUntil(date: string, today: string): number {
+  return (Date.parse(date) - Date.parse(today)) / MS_PER_DAY;
+}
+
 export function formatNearbyDate(date: string, today: string): string {
-  const daysAway = (Date.parse(date) - Date.parse(today)) / MS_PER_DAY;
+  const daysAway = countDaysUntil(date, today);
   const isSameYear = date.slice(0, 4) === today.slice(0, 4);
 
   return (

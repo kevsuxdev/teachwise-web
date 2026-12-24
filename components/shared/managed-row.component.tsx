@@ -59,7 +59,7 @@ export function ManagedRow({
         {editor}
         {classCount === 0 && (
           <ConfirmButton
-            variant="quiet"
+            variant="quiet-danger"
             label={`Delete ${name}`}
             title={`Delete ${name}?`}
             description="No class uses it, so no records are lost. This can’t be undone."

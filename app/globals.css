@@ -5,10 +5,10 @@
 
 :root {
   color-scheme: light;
-  --background: #f9fafc;
+  --background: #f4f6fb;
   --foreground: #191f30;
   --card: #ffffff;
-  --surface: #edf0fc;
+  --surface: #e9eefb;
   --muted: #5c646f;
   --border: #e2e5e8;
   --field-border: #868f9d;
@@ -25,6 +25,8 @@
   --danger-surface: #fdf0ef;
   --success: #0f7a2a;
   --success-surface: #e8f6ec;
+  --warning: #855000;
+  --warning-surface: #fdf2dc;
   --subject-1: #1d5fc0;
   --subject-2: #ad430b;
   --subject-3: #0b7061;
@@ -55,6 +57,8 @@
     --danger-surface: #3a1614;
     --success: #8fd6ae;
     --success-surface: #13301f;
+    --warning: #f3c566;
+    --warning-surface: #352910;
     --subject-1: #8ab6ff;
     --subject-2: #ffb08a;
     --subject-3: #6fd6c2;
@@ -87,6 +91,8 @@
   --color-danger-surface: var(--danger-surface);
   --color-success: var(--success);
   --color-success-surface: var(--success-surface);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
   --color-subject-1: var(--subject-1);
   --color-subject-2: var(--subject-2);
   --color-subject-3: var(--subject-3);

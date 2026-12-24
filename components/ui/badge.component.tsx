@@ -2,10 +2,14 @@ import type { ReactNode } from "react";
 
 const TONES = {
   success: "bg-success-surface text-success",
+  warning: "bg-warning-surface text-warning",
+  danger: "bg-danger-surface text-danger",
   neutral: "bg-surface text-muted",
 };
 
-type BadgeProps = { tone?: keyof typeof TONES; children: ReactNode };
+export type BadgeTone = keyof typeof TONES;
+
+type BadgeProps = { tone?: BadgeTone; children: ReactNode };
 
 export function Badge({ tone = "success", children }: BadgeProps) {
   return (

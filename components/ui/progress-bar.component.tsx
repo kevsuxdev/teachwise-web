@@ -6,7 +6,7 @@ export function ProgressBar({ percent, className = "" }: ProgressBarProps) {
   return (
     <span
       aria-hidden
-      className={`block h-2 overflow-hidden rounded-full bg-surface ${className}`}
+      className={`block h-2 overflow-hidden rounded-full bg-border ${className}`}
     >
       <span
         style={{ "--progress": percent } as CSSProperties}

@@ -4,11 +4,14 @@ const VARIANTS = {
   primary:
     "justify-center gap-2 border border-transparent bg-primary px-4 text-primary-foreground hover:bg-primary-hover",
   secondary:
-    "justify-center gap-2 border border-field-border bg-card px-4 text-foreground hover:bg-surface",
+    "justify-center gap-2 border border-link/30 bg-card px-4 text-link hover:border-link/60 hover:bg-surface",
+  "secondary-danger":
+    "justify-center gap-2 border border-danger/30 bg-card px-4 text-danger hover:border-danger/60 hover:bg-danger-surface",
   danger:
     "justify-center gap-2 border border-transparent bg-danger px-4 text-danger-foreground hover:bg-danger-hover",
-  quiet:
-    "justify-center gap-2 px-3 text-muted hover:bg-surface hover:text-foreground",
+  quiet: "justify-center gap-2 px-3 text-link hover:bg-surface",
+  "quiet-danger":
+    "justify-center gap-2 px-3 text-muted hover:bg-danger-surface hover:text-danger",
   menu: "w-full justify-start gap-3 overflow-hidden px-3 text-muted hover:bg-surface/60 hover:text-foreground active:bg-surface",
 };
 
