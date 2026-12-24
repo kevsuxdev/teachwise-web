@@ -38,7 +38,12 @@ export function PrivacyNotice() {
               </li>
               <li>
                 Your teaching material: lesson plans and the files you attach to
-                them, templates, deadlines and saved AI drafts.
+                them, templates, quizzes, questions, deadlines and saved AI
+                drafts.
+              </li>
+              <li>
+                Your settings, such as when to send reminder emails and in which
+                time zone.
               </li>
               <li>
                 Technical records: how many AI drafts you made, short-lived
@@ -51,9 +56,9 @@ export function PrivacyNotice() {
           <Section title="Why we keep it">
             <p>
               Only to run Teachwise for you: to show your records, calculate
-              grades, sign you in, send account emails and keep the service
-              safe. We don’t sell your information, show ads or use student
-              records for anything else.
+              grades, sign you in, send account emails and the reminders you
+              turn on, and keep the service safe. We don’t sell your
+              information, show ads or use student records for anything else.
             </p>
           </Section>
           <Section title="Student records">
@@ -81,7 +86,10 @@ export function PrivacyNotice() {
               <li>Vercel runs the website and its server.</li>
               <li>Neon stores the database.</li>
               <li>Cloudflare stores the files you attach to lesson plans.</li>
-              <li>Google delivers account emails.</li>
+              <li>
+                Google delivers our emails. Reminders include the titles of your
+                events.
+              </li>
               <li>OpenAI writes AI drafts, only when you ask for one.</li>
             </List>
             <p>Their servers may be outside your country.</p>

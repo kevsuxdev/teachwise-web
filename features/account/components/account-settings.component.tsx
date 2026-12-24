@@ -10,11 +10,14 @@ import { getCurrentUser } from "@/features/account/services/account.service";
 import { SignOutForm } from "@/features/auth/components/sign-out-form.component";
 import { PreferencesForm } from "@/features/preferences/components/preferences-form.component";
 import { getPreferences } from "@/features/preferences/services/preferences.service";
+import { ReminderForm } from "@/features/reminders/components/reminder-form.component";
+import { getReminderSettings } from "@/features/reminders/services/reminder-settings.service";
 
 export async function AccountSettings() {
-  const [user, preferences] = await Promise.all([
+  const [user, preferences, reminders] = await Promise.all([
     getCurrentUser(),
     getPreferences(),
+    getReminderSettings(),
   ]);
 
   return (
@@ -31,6 +34,12 @@ export async function AccountSettings() {
         description="Used to group your lesson plans and to fill in the AI assistant."
       >
         <PreferencesForm preferences={preferences} />
+      </AccountSection>
+      <AccountSection
+        title="Email reminders"
+        description="At most one email a day, and only when something is coming up."
+      >
+        <ReminderForm settings={reminders} email={user.email} />
       </AccountSection>
       <AccountSection
         title="Password"
