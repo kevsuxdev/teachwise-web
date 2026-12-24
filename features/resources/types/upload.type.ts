@@ -14,8 +14,6 @@ export type UploadSummary = {
   fileCount: number;
   doneCount: number;
   failedCount: number;
-  uploadedBytes: number;
-  totalBytes: number;
   percent: number;
   isFinished: boolean;
 };

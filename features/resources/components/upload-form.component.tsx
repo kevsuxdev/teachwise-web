@@ -38,11 +38,6 @@ type UploadFormProps = {
 
 const NO_MESSAGES: UploadMessages = { problems: [] };
 
-const DONE_MESSAGES = {
-  "lesson-plan": "Attached to this lesson plan",
-  assessment: "Attached to this assessment",
-};
-
 export function UploadForm({
   target,
   folders,
@@ -55,8 +50,7 @@ export function UploadForm({
   const [messages, setMessages] = useState(NO_MESSAGES);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const formElement = useRef<HTMLFormElement>(null);
-  const { isUploading, upload, cancel, skipPause, ...progress } =
-    useUpload(target);
+  const { items, isUploading, isCanceling, upload, cancel } = useUpload(target);
 
   useEffect(() => {
     isOnPage.current = true;
@@ -65,11 +59,6 @@ export function UploadForm({
       isOnPage.current = false;
     };
   }, []);
-
-  function closeDialog() {
-    setIsDialogOpen(false);
-    skipPause();
-  }
 
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -194,7 +183,7 @@ export function UploadForm({
           >
             <SpinnerIcon className="size-4 motion-safe:animate-spin" />
             <span className="tabular-nums">
-              {describePosition(summarizeUpload(progress.items))}
+              {describePosition(summarizeUpload(items))}
             </span>
           </Button>
         ) : (
@@ -204,12 +193,10 @@ export function UploadForm({
         )}
       </form>
       <UploadDialog
-        {...progress}
+        items={items}
         isOpen={isDialogOpen}
-        doneMessage={
-          target ? DONE_MESSAGES[target.type] : "Opening your resources…"
-        }
-        onClose={closeDialog}
+        isCanceling={isCanceling}
+        onClose={() => setIsDialogOpen(false)}
         onCancel={cancel}
         onRetry={() => formElement.current?.requestSubmit()}
       />

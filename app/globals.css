@@ -97,11 +97,6 @@
   --radius-lg: 0.625rem;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --animate-dialog-in: dialog-in 250ms cubic-bezier(0.16, 1, 0.3, 1);
-  --animate-fade-in: fade-in 250ms ease-out;
-  --animate-lift: lift 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  --animate-draw: draw 700ms ease-out;
-  --animate-sheen: sheen 1.8s ease-in-out infinite;
 }
 
 @property --progress {
@@ -118,55 +113,6 @@
   &::before {
     counter-reset: progress calc(var(--progress));
     content: counter(progress) "%";
-  }
-}
-
-@keyframes dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.75rem) scale(0.98);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes lift {
-  0% {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  35%,
-  65% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dasharray: 46;
-    stroke-dashoffset: 46;
-  }
-  to {
-    stroke-dasharray: 46;
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes sheen {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
   }
 }
 

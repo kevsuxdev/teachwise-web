@@ -4,11 +4,8 @@ import type {
   UploadMessages,
   UploadSummary,
 } from "@/features/resources/types/upload.type";
-import { formatCount } from "@/lib/format-count";
 
 const LAST_PERCENT_BEFORE_DONE = 99;
-const SHOWN_SECONDS_STEP = 5;
-const SECONDS_PER_MINUTE = 60;
 
 export function summarizeUpload(items: UploadItem[]): UploadSummary {
   const countOf = (status: UploadItem["status"]) =>
@@ -28,11 +25,10 @@ export function summarizeUpload(items: UploadItem[]): UploadSummary {
     fileCount: items.length,
     doneCount,
     failedCount,
-    uploadedBytes,
-    totalBytes,
-    percent: isFinished
-      ? Math.floor((doneCount / Math.max(items.length, 1)) * 100)
-      : Math.min(percent, LAST_PERCENT_BEFORE_DONE),
+    percent:
+      doneCount === items.length
+        ? 100
+        : Math.min(percent, LAST_PERCENT_BEFORE_DONE),
     isFinished,
   };
 }
@@ -42,49 +38,17 @@ export function describeUpload({
   doneCount,
   isFinished,
 }: UploadSummary): string {
-  const files = formatCount(fileCount, "file");
-
   if (!isFinished) {
-    return `Uploading ${files}`;
+    return fileCount === 1 ? "Uploading file" : "Uploading files";
   }
 
   if (doneCount === fileCount) {
-    return `${files} uploaded`;
+    return "Upload complete";
   }
 
   return fileCount === 1
-    ? "The file wasn’t uploaded"
-    : `${doneCount} of ${files} uploaded`;
-}
-
-export function describeFailures({
-  fileCount,
-  failedCount,
-}: UploadSummary): string {
-  if (fileCount === 1) {
-    return "It’s still chosen in the form.";
-  }
-
-  return failedCount === 1
-    ? "1 file wasn’t uploaded"
-    : `${failedCount} files weren’t uploaded`;
-}
-
-export function describeTimeLeft(secondsLeft: number | undefined): string {
-  if (secondsLeft === undefined) {
-    return "Just started";
-  }
-
-  if (secondsLeft < SHOWN_SECONDS_STEP) {
-    return "A few seconds left";
-  }
-
-  const seconds =
-    Math.ceil(secondsLeft / SHOWN_SECONDS_STEP) * SHOWN_SECONDS_STEP;
-
-  return seconds < SECONDS_PER_MINUTE
-    ? `About ${seconds} seconds left`
-    : `About ${formatCount(Math.round(seconds / SECONDS_PER_MINUTE), "minute")} left`;
+    ? "File not uploaded"
+    : `${doneCount} of ${fileCount} files uploaded`;
 }
 
 export function describePosition({

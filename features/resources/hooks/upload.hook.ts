@@ -8,19 +8,16 @@ import type {
 } from "@/features/resources/types/upload.type";
 import type { NewFile } from "@/features/resources/validations/resource.validation";
 
-const SUCCESS_PAUSE_MS = 1_800;
-const MIN_MEASURED_MS = 1_000;
+const SUCCESS_PAUSE_MS = 900;
 
 type UploadDetails = Pick<NewFile, "folderId" | "tags">;
 
 export function useUpload(target?: ResourceTarget) {
   const [items, setItems] = useState<UploadItem[]>([]);
-  const [secondsLeft, setSecondsLeft] = useState<number>();
   const [phase, setPhase] = useState<"idle" | "uploading" | "canceling">(
     "idle",
   );
   const controller = useRef<AbortController>(null);
-  const endPause = useRef<() => void>(null);
   const isUploading = phase !== "idle";
 
   useEffect(() => {
@@ -39,11 +36,7 @@ export function useUpload(target?: ResourceTarget) {
   ): Promise<UnfinishedUpload[]> {
     const { signal } = (controller.current = new AbortController());
     const unfinished: UnfinishedUpload[] = [];
-    const startedAt = performance.now();
-    let sentBytes = 0;
-    let bytesLeft = files.reduce((total, { size }) => total + size, 0);
     setPhase("uploading");
-    setSecondsLeft(undefined);
     setItems(files.map(createItem));
 
     for (const [index, file] of files.entries()) {
@@ -53,17 +46,6 @@ export function useUpload(target?: ResourceTarget) {
             position === index ? { ...item, ...changes } : item,
           ),
         );
-      const showProgress = (percent: number) => {
-        const sentOfFile = (file.size * percent) / 100;
-        change({ percent });
-        setSecondsLeft(
-          estimateSecondsLeft(
-            sentBytes + sentOfFile,
-            bytesLeft - sentOfFile,
-            performance.now() - startedAt,
-          ),
-        );
-      };
 
       if (!signal.aborted) {
         change({ status: "uploading" });
@@ -74,12 +56,10 @@ export function useUpload(target?: ResourceTarget) {
         details,
         target,
         signal,
-        onProgress: showProgress,
+        onProgress: (percent) => change({ percent }),
       });
-      bytesLeft -= file.size;
 
       if (result.status === "success") {
-        sentBytes += file.size;
         change({ status: "done", percent: 100 });
         continue;
       }
@@ -96,11 +76,7 @@ export function useUpload(target?: ResourceTarget) {
     }
 
     if (unfinished.length === 0) {
-      await new Promise<void>((resolve) => {
-        endPause.current = resolve;
-        setTimeout(resolve, SUCCESS_PAUSE_MS);
-      });
-      endPause.current = null;
+      await new Promise((resolve) => setTimeout(resolve, SUCCESS_PAUSE_MS));
     }
 
     setPhase("idle");
@@ -114,12 +90,10 @@ export function useUpload(target?: ResourceTarget) {
 
   return {
     items,
-    secondsLeft,
     isUploading,
     isCanceling: phase === "canceling",
     upload,
     cancel,
-    skipPause: () => endPause.current?.(),
   };
 }
 
@@ -131,14 +105,4 @@ function createItem({ name, size }: File, index: number): UploadItem {
     percent: 0,
     status: "waiting",
   };
-}
-
-function estimateSecondsLeft(
-  sentBytes: number,
-  bytesLeft: number,
-  elapsedMs: number,
-): number | undefined {
-  return sentBytes > 0 && elapsedMs > MIN_MEASURED_MS
-    ? (bytesLeft * elapsedMs) / sentBytes / 1000
-    : undefined;
 }
