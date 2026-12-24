@@ -39,7 +39,10 @@ export async function Gradebook({ params, searchParams }: GradebookProps) {
     : 0;
 
   return (
-    <Card data-print="landscape" className="print:border-0">
+    <Card
+      data-print="landscape"
+      className="overflow-hidden print:overflow-visible print:border-0"
+    >
       <CardHeader title="Grades">
         <div className="flex flex-wrap gap-3 py-1 print:hidden">
           <ButtonLink href={`${path}/setup`} variant="secondary">
