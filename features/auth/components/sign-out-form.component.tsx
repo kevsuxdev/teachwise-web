@@ -1,6 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
+import { SignOutIcon } from "@/components/icons/sign-out.icon";
+import type { ButtonVariant } from "@/components/ui/button.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { INITIAL_FORM_STATE, type FormState } from "@/lib/form-state";
@@ -8,14 +10,17 @@ import { INITIAL_FORM_STATE, type FormState } from "@/lib/form-state";
 type SignOutFormProps = {
   label: string;
   signOut: () => Promise<FormState>;
+  variant?: ButtonVariant;
 };
 
-export function SignOutForm({ label, signOut }: SignOutFormProps) {
+export function SignOutForm({
+  label,
+  signOut,
+  variant = "secondary",
+}: SignOutFormProps) {
   const [state, action] = useActionState(async () => {
     const result = await signOut();
 
-    // Next.js keeps visited pages in the tab, so only a full page load removes
-    // this person's details before someone else signs in.
     if (result.status === "success") {
       window.location.replace("/login");
     }
@@ -24,9 +29,10 @@ export function SignOutForm({ label, signOut }: SignOutFormProps) {
   }, INITIAL_FORM_STATE);
 
   return (
-    <form action={action} className="flex flex-col items-start gap-5">
+    <form action={action} className="flex flex-col items-start gap-3">
       {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
-      <SubmitButton variant="secondary" pendingLabel="Signing out…">
+      <SubmitButton variant={variant} pendingLabel="Signing out…">
+        <SignOutIcon className="size-5 shrink-0" />
         {label}
       </SubmitButton>
     </form>
