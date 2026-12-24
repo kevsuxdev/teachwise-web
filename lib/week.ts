@@ -1,7 +1,7 @@
 import { formatDateRange } from "@/lib/format-date";
 
 const MS_PER_DAY = 86_400_000;
-const DAYS_PER_WEEK = 7;
+export const DAYS_PER_WEEK = 7;
 const DAY_NUMBERS = { sunday: 0, monday: 1 };
 const NEARBY_WEEKS: Record<number, string> = {
   [-1]: "Last week",
@@ -33,7 +33,7 @@ export function describeWeek(
   return nearby ? { title: nearby, note: range } : { title: range };
 }
 
-function addDays(date: string, days: number): string {
+export function addDays(date: string, days: number): string {
   return new Date(Date.parse(date) + days * MS_PER_DAY)
     .toISOString()
     .slice(0, 10);

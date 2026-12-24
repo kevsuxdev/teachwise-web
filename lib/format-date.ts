@@ -17,6 +17,13 @@ const dayFormat = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 
+export function formatWeekDay(date: string, length: "short" | "long"): string {
+  return new Intl.DateTimeFormat("en", {
+    weekday: length,
+    timeZone: "UTC",
+  }).format(new Date(date));
+}
+
 export function formatDateRange(startsOn: string, endsOn: string): string {
   return dateRangeFormat.formatRange(new Date(startsOn), new Date(endsOn));
 }
@@ -25,13 +32,16 @@ export function formatDate(date: string): string {
   return dateRangeFormat.format(new Date(date));
 }
 
+export function formatDay(date: string): string {
+  return dayFormat.format(new Date(date));
+}
+
 export function formatNearbyDate(date: string, today: string): string {
   const daysAway = (Date.parse(date) - Date.parse(today)) / MS_PER_DAY;
   const isSameYear = date.slice(0, 4) === today.slice(0, 4);
 
   return (
-    NEARBY_DAYS[daysAway] ??
-    (isSameYear ? dayFormat.format(new Date(date)) : formatDate(date))
+    NEARBY_DAYS[daysAway] ?? (isSameYear ? formatDay(date) : formatDate(date))
   );
 }
 

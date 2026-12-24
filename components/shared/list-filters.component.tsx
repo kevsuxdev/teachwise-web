@@ -29,7 +29,7 @@ type FilterSelect = {
 type ListFiltersProps = {
   path: string;
   label: string;
-  searchLabel: string;
+  searchLabel?: string;
   filters: FilterValues;
   isFiltered: boolean;
   summary: string;
@@ -101,8 +101,9 @@ export function ListFilters({
   function clearFilters() {
     if (searchRef.current) {
       searchRef.current.value = "";
-      searchRef.current.focus();
     }
+
+    (searchRef.current ?? formRef.current?.querySelector("select"))?.focus();
 
     showResults(Object.fromEntries(otherFilters));
   }
@@ -120,20 +121,22 @@ export function ListFilters({
       {otherFilters.map(([name, value]) => (
         <input key={name} type="hidden" name={name} value={value} />
       ))}
-      <div className="relative col-span-2 flex-1">
-        <SearchIcon className="pointer-events-none absolute inset-y-0 left-3 my-auto size-5 text-muted" />
-        <input
-          ref={searchRef}
-          type="search"
-          name="search"
-          aria-label={searchLabel}
-          placeholder={searchLabel}
-          autoComplete="off"
-          defaultValue={filters.search}
-          onChange={applyAfterTyping}
-          className={`${FIELD_CLASS_NAME} pl-10`}
-        />
-      </div>
+      {searchLabel && (
+        <div className="relative col-span-2 flex-1">
+          <SearchIcon className="pointer-events-none absolute inset-y-0 left-3 my-auto size-5 text-muted" />
+          <input
+            ref={searchRef}
+            type="search"
+            name="search"
+            aria-label={searchLabel}
+            placeholder={searchLabel}
+            autoComplete="off"
+            defaultValue={filters.search}
+            onChange={applyAfterTyping}
+            className={`${FIELD_CLASS_NAME} pl-10`}
+          />
+        </div>
+      )}
       {selects.map(({ name, label: selectLabel, allLabel, options }) => (
         <div
           key={name}
