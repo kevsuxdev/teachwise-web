@@ -5,6 +5,10 @@ const VARIANTS = {
     "justify-center gap-2 border border-transparent bg-primary px-4 text-primary-foreground hover:bg-primary-hover",
   secondary:
     "justify-center gap-2 border border-field-border bg-card px-4 text-foreground hover:bg-surface",
+  danger:
+    "justify-center gap-2 border border-transparent bg-danger px-4 text-danger-foreground hover:bg-danger-hover",
+  quiet:
+    "justify-center gap-2 px-3 text-muted hover:bg-surface hover:text-foreground",
   menu: "w-full justify-start gap-3 px-3 text-muted hover:bg-surface hover:text-foreground",
 };
 

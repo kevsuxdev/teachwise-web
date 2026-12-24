@@ -19,6 +19,8 @@
   --panel-foreground: #ffffff;
   --panel-muted: #c7d6ee;
   --danger: #a8231b;
+  --danger-hover: #861a13;
+  --danger-foreground: #ffffff;
   --danger-surface: #fdf0ef;
   --success: #0f7a2a;
   --success-surface: #e8f6ec;
@@ -44,6 +46,8 @@
   --primary-foreground: #0c1a33;
   --link: #a9c6f5;
   --danger: #ffb4ab;
+  --danger-hover: #ffc9c2;
+  --danger-foreground: #3a1614;
   --danger-surface: #3a1614;
   --success: #8fd6ae;
   --success-surface: #13301f;
@@ -71,6 +75,8 @@
   --color-panel-foreground: var(--panel-foreground);
   --color-panel-muted: var(--panel-muted);
   --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-foreground: var(--danger-foreground);
   --color-danger-surface: var(--danger-surface);
   --color-success: var(--success);
   --color-success-surface: var(--success-surface);
