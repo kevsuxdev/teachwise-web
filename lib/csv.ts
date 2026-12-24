@@ -57,7 +57,9 @@ export function parseCsv(text: string): string[][] {
   return rows;
 }
 
-export function createCsv(rows: (string | number | null)[][]): string {
+export type CsvRow = (string | number | null)[];
+
+export function createCsv(rows: CsvRow[]): string {
   const lines = rows.map((row) => row.map(formatCell).join(","));
 
   return `${BYTE_ORDER_MARK}${lines.join("\r\n")}\r\n`;

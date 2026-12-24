@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { Pagination } from "@/components/shared/pagination.component";
 import { SearchForm } from "@/components/shared/search-form.component";
+import { getButtonClassName } from "@/components/ui/button.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
@@ -41,9 +42,19 @@ export async function StudentRoster({
               : formatCount(total, "student")
           }
         >
-          <ButtonLink href={`${path}/import`} variant="secondary">
-            Import a class list
-          </ButtonLink>
+          <div className="flex flex-wrap gap-3">
+            {total > 0 && (
+              <a
+                href={`${path}/export`}
+                className={getButtonClassName("quiet")}
+              >
+                Download CSV
+              </a>
+            )}
+            <ButtonLink href={`${path}/import`} variant="secondary">
+              Import a class list
+            </ButtonLink>
+          </div>
         </CardHeader>
         <FreshOnVisit>
           <StudentForm classId={classId} />
