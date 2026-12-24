@@ -3,8 +3,8 @@
 import { useActionState, useRef } from "react";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
-import { TextField } from "@/components/ui/text-field.component";
 import { addStudent } from "@/features/students/actions/student.action";
+import { StudentFields } from "@/features/students/components/student-fields.component";
 import { INITIAL_FORM_STATE, type FormState } from "@/lib/form-state";
 import { submitWithoutReset } from "@/lib/submit-without-reset";
 
@@ -33,21 +33,10 @@ export function StudentForm({ classId }: { classId: string }) {
       noValidate
       className="flex flex-col gap-4 border-b border-border px-5 py-5 sm:px-6"
     >
-      <div className="grid gap-4 sm:grid-cols-2">
-        <TextField
-          ref={firstNameRef}
-          label="First name"
-          name="firstName"
-          autoComplete="off"
-          errors={state.fieldErrors?.firstName}
-        />
-        <TextField
-          label="Last name"
-          name="lastName"
-          autoComplete="off"
-          errors={state.fieldErrors?.lastName}
-        />
-      </div>
+      <StudentFields
+        firstNameRef={firstNameRef}
+        fieldErrors={state.fieldErrors}
+      />
       <SubmitButton
         variant="secondary"
         pendingLabel="Adding…"

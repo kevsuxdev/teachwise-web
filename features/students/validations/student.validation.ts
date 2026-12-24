@@ -1,9 +1,21 @@
 import { z } from "zod";
-import { createRequiredTextSchema } from "@/lib/text-schema";
+import {
+  createOptionalTextSchema,
+  createRequiredTextSchema,
+} from "@/lib/text-schema";
 
-export const newStudentSchema = z.object({
+const MAX_STUDENT_NUMBER_LENGTH = 50;
+export const MAX_IMPORTED_STUDENTS = 500;
+
+export const studentSchema = z.object({
   firstName: createRequiredTextSchema("Enter the first name."),
   lastName: createRequiredTextSchema("Enter the last name."),
+  studentNumber: createOptionalTextSchema(MAX_STUDENT_NUMBER_LENGTH),
 });
 
-export type NewStudent = z.infer<typeof newStudentSchema>;
+export const importedStudentsSchema = z
+  .array(studentSchema)
+  .min(1)
+  .max(MAX_IMPORTED_STUDENTS);
+
+export type StudentInput = z.infer<typeof studentSchema>;

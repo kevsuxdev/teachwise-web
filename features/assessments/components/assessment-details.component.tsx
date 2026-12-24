@@ -78,7 +78,7 @@ export async function AssessmentDetails({
             <p className="text-muted">
               Add the students of this class, then enter their scores here.
             </p>
-            <ButtonLink href={classPath} variant="secondary">
+            <ButtonLink href={`${classPath}/students`} variant="secondary">
               Add students
             </ButtonLink>
           </div>

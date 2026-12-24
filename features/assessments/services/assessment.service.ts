@@ -7,7 +7,7 @@ import type {
 } from "@/features/assessments/types/assessment.type";
 import type { NewAssessment } from "@/features/assessments/validations/assessment.validation";
 import { classSummarySchema } from "@/features/classes/services/class.service";
-import { studentSchema } from "@/features/students/services/student.service";
+import { studentRecordSchema } from "@/features/students/services/student.service";
 import {
   getAuthorized,
   postAuthorized,
@@ -26,7 +26,7 @@ const assessmentSchema: z.ZodType<Assessment> = z.object({
 });
 
 const studentScoreSchema: z.ZodType<StudentScore> = z.object({
-  student: studentSchema,
+  student: studentRecordSchema,
   status: z.enum(["ungraded", "scored", "missing", "exempt"]),
   score: z.number().nullable(),
 });

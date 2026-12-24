@@ -1,42 +1,77 @@
 import { redirect } from "next/navigation";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { Pagination } from "@/components/shared/pagination.component";
+import { SearchForm } from "@/components/shared/search-form.component";
+import { ButtonLink } from "@/components/ui/button-link.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
+import { RemovedStudents } from "@/features/students/components/removed-students.component";
 import { StudentForm } from "@/features/students/components/student-form.component";
 import { StudentList } from "@/features/students/components/student-list.component";
 import { getStudents } from "@/features/students/services/student.service";
 import { formatCount } from "@/lib/format-count";
+import { readTextFilter } from "@/lib/list-filters";
+import { parsePageNumber } from "@/lib/page";
+import { requireRecordId } from "@/lib/record-id";
 
-type StudentRosterProps = { classId: string; page: number };
+type StudentRosterProps = PageProps<"/classes/[classId]/students">;
 
-export async function StudentRoster({ classId, page }: StudentRosterProps) {
-  const path = `/classes/${classId}`;
-  const { items, total } = await getStudents(classId, page);
+export async function StudentRoster({
+  params,
+  searchParams,
+}: StudentRosterProps) {
+  const classId = requireRecordId((await params).classId);
+  const query = await searchParams;
+  const search = readTextFilter(query.search);
+  const page = parsePageNumber(query.page);
+  const path = `/classes/${classId}/students`;
+  const { items, total } = await getStudents(classId, { search, page });
 
   if (items.length === 0 && page > 1) {
     redirect(path);
   }
 
   return (
-    <Card>
-      <CardHeader title="Students">
-        {total > 0 && (
-          <p className="text-sm text-muted">{formatCount(total, "student")}</p>
+    <>
+      <Card className="max-w-3xl">
+        <CardHeader
+          title={
+            search
+              ? `${formatCount(total, "student")} found`
+              : formatCount(total, "student")
+          }
+        >
+          <ButtonLink href={`${path}/import`} variant="secondary">
+            Import a class list
+          </ButtonLink>
+        </CardHeader>
+        <FreshOnVisit>
+          <StudentForm classId={classId} />
+        </FreshOnVisit>
+        {(total > 0 || search) && (
+          <SearchForm
+            path={path}
+            label="Search by name or number"
+            search={search}
+          />
         )}
-      </CardHeader>
-      <FreshOnVisit>
-        <StudentForm classId={classId} />
-      </FreshOnVisit>
-      {total === 0 ? (
-        <p className="px-5 py-6 text-sm text-muted sm:px-6">
-          No students yet. Add everyone in this class so you can record their
-          scores.
-        </p>
-      ) : (
-        <StudentList classId={classId} students={items} />
-      )}
-      <Pagination path={path} page={page} total={total} />
-    </Card>
+        {total === 0 ? (
+          <p className="px-5 py-6 text-sm text-muted sm:px-6">
+            {search
+              ? "No student matches this search."
+              : "No students yet. Add them one by one, or import your class list from a CSV file."}
+          </p>
+        ) : (
+          <StudentList classId={classId} students={items} />
+        )}
+        <Pagination
+          path={path}
+          filters={{ search }}
+          page={page}
+          total={total}
+        />
+      </Card>
+      <RemovedStudents classId={classId} />
+    </>
   );
 }
