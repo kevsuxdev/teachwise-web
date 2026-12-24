@@ -8,15 +8,18 @@ import { ProfileForm } from "@/features/account/components/profile-form.componen
 import { ProfileIdentity } from "@/features/account/components/profile-identity.component";
 import { getCurrentUser } from "@/features/account/services/account.service";
 import { SignOutForm } from "@/features/auth/components/sign-out-form.component";
+import { DocumentHeaderForm } from "@/features/document-header/components/document-header-form.component";
+import { getDocumentHeader } from "@/features/document-header/services/document-header.service";
 import { PreferencesForm } from "@/features/preferences/components/preferences-form.component";
 import { getPreferences } from "@/features/preferences/services/preferences.service";
 import { ReminderForm } from "@/features/reminders/components/reminder-form.component";
 import { getReminderSettings } from "@/features/reminders/services/reminder-settings.service";
 
 export async function AccountSettings() {
-  const [user, preferences, reminders] = await Promise.all([
+  const [user, preferences, documentHeader, reminders] = await Promise.all([
     getCurrentUser(),
     getPreferences(),
+    getDocumentHeader(),
     getReminderSettings(),
   ]);
 
@@ -34,6 +37,13 @@ export async function AccountSettings() {
         description="Used to group your lesson plans and to fill in the AI assistant."
       >
         <PreferencesForm preferences={preferences} />
+      </AccountSection>
+      <AccountSection
+        id="document-header"
+        title="Document header"
+        description="Shown at the top of everything you print, save as PDF or download for Word."
+      >
+        <DocumentHeaderForm header={documentHeader} />
       </AccountSection>
       <AccountSection
         title="Email reminders"

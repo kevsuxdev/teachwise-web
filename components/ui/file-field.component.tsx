@@ -3,7 +3,6 @@ import { FormField } from "@/components/ui/form-field.component";
 
 type FileFieldProps = Omit<ComponentProps<"input">, "id" | "type"> & {
   label: string;
-  name: string;
   hint?: string;
   errors?: string[];
 };
