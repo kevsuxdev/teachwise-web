@@ -37,9 +37,8 @@ export function PrivacyNotice() {
                 changes.
               </li>
               <li>
-                Your teaching material: lesson plans and the files you attach to
-                them, templates, quizzes, questions, deadlines and saved AI
-                drafts.
+                Your teaching material: lesson plans, the files you upload,
+                templates, quizzes, questions, deadlines and saved AI drafts.
               </li>
               <li>
                 Your settings, such as when to send reminder emails and in which
@@ -85,7 +84,7 @@ export function PrivacyNotice() {
             <List>
               <li>Vercel runs the website and its server.</li>
               <li>Neon stores the database.</li>
-              <li>Cloudflare stores the files you attach to lesson plans.</li>
+              <li>Cloudflare stores the files you upload.</li>
               <li>
                 Google delivers our emails. Reminders include the titles of your
                 events.
