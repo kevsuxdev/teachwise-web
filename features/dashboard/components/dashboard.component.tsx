@@ -1,7 +1,9 @@
 import { SlidersIcon } from "@/components/icons/sliders.icon";
+import { PageActions } from "@/components/shared/page-actions.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { getCurrentUser } from "@/features/account/services/account.service";
+import { CreateClassLink } from "@/features/classes/components/create-class-link.component";
 import { getClasses } from "@/features/classes/services/class.service";
 import { NoClasses } from "@/features/dashboard/components/no-classes.component";
 import { QuickActions } from "@/features/dashboard/components/quick-actions.component";
@@ -40,10 +42,13 @@ export async function Dashboard() {
           new Set(activeClasses.map(({ subject }) => subject.id)).size,
         )}`}
         action={
-          <ButtonLink href="/dashboard/customize" variant="quiet">
-            <SlidersIcon className="size-5 shrink-0" />
-            Customize
-          </ButtonLink>
+          <PageActions>
+            <ButtonLink href="/dashboard/customize" variant="secondary">
+              <SlidersIcon className="size-5 shrink-0 text-muted" />
+              Customize
+            </ButtonLink>
+            <CreateClassLink />
+          </PageActions>
         }
       />
       <QuickActions />

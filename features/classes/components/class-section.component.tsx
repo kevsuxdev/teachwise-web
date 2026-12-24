@@ -1,10 +1,7 @@
 import { ListSection } from "@/components/shared/list-section.component";
-import { Badge } from "@/components/ui/badge.component";
+import { PeriodBadge } from "@/features/academic-periods/components/period-badge.component";
 import { ClassListRow } from "@/features/classes/components/class-list-row.component";
-import {
-  getPeriodStatus,
-  type ClassesInPeriod,
-} from "@/features/classes/services/class-group.service";
+import type { ClassesInPeriod } from "@/features/classes/services/class-group.service";
 import { formatDateRange } from "@/lib/format-date";
 
 type ClassSectionProps = ClassesInPeriod & {
@@ -18,16 +15,10 @@ export function ClassSection({
   subjectTones,
   today,
 }: ClassSectionProps) {
-  const status = getPeriodStatus(academicPeriod, today);
-
   return (
     <ListSection
       title={academicPeriod.name}
-      badge={
-        <Badge tone={status === "Current" ? "success" : "neutral"}>
-          {status}
-        </Badge>
-      }
+      badge={<PeriodBadge academicPeriod={academicPeriod} today={today} />}
       note={formatDateRange(academicPeriod.startsOn, academicPeriod.endsOn)}
     >
       {classes.map((classDetails) => (

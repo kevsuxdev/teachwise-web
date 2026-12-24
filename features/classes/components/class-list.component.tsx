@@ -1,19 +1,16 @@
 import { redirect } from "next/navigation";
 import { ListCard } from "@/components/shared/list-card.component";
-import { ListColumns } from "@/components/shared/list-columns.component";
 import { ListFilters } from "@/components/shared/list-filters.component";
 import { ListTabs } from "@/components/shared/list-tabs.component";
 import { NoMatches } from "@/components/shared/no-matches.component";
 import { Pagination } from "@/components/shared/pagination.component";
 import { getAcademicPeriods } from "@/features/academic-periods/services/academic-period.service";
-import { CLASS_COLUMNS } from "@/features/classes/components/class-list-row.component";
-import { ClassSection } from "@/features/classes/components/class-section.component";
+import { ClassTable } from "@/features/classes/components/class-table.component";
 import { EmptyClassList } from "@/features/classes/components/empty-class-list.component";
 import {
   readClassFilters,
   toClassQuery,
 } from "@/features/classes/services/class-filters.service";
-import { groupByAcademicPeriod } from "@/features/classes/services/class-group.service";
 import {
   findClasses,
   getClasses,
@@ -95,24 +92,11 @@ export async function ClassList({ searchParams }: ClassListProps) {
         {total === 0 && isFiltered && <NoMatches title="No classes match" />}
         {total === 0 && !isFiltered && <EmptyClassList status={status} />}
         {total > 0 && (
-          <>
-            <ListColumns className={CLASS_COLUMNS}>
-              <span className="pl-14">Class</span>
-              <span>Subject</span>
-              <span>Schedule</span>
-              <span className="justify-self-end pr-3">Students</span>
-            </ListColumns>
-            <div>
-              {groupByAcademicPeriod(items).map((group) => (
-                <ClassSection
-                  key={group.academicPeriod.id}
-                  {...group}
-                  subjectTones={subjectTones}
-                  today={today}
-                />
-              ))}
-            </div>
-          </>
+          <ClassTable
+            classes={items}
+            subjectTones={subjectTones}
+            today={today}
+          />
         )}
         <Pagination
           path="/classes"

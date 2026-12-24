@@ -1,6 +1,11 @@
-import { ClassGroup } from "@/features/classes/components/class-group.component";
+import { ListCard } from "@/components/shared/list-card.component";
+import { ListRow } from "@/components/shared/list-row.component";
+import { ListSection } from "@/components/shared/list-section.component";
+import { CardHeader } from "@/components/ui/card-header.component";
+import { SubjectTile } from "@/features/classes/components/subject-tile.component";
 import { getSubjectTones } from "@/features/classes/services/subject-tone.service";
 import type { Class } from "@/features/classes/types/class.type";
+import { formatDateRange } from "@/lib/format-date";
 
 const ACADEMIC_PERIOD = {
   id: "sample-period",
@@ -45,16 +50,45 @@ const SAMPLE_CLASSES: Class[] = [
   },
 ];
 
+const SUBJECT_TONES = getSubjectTones(SAMPLE_CLASSES);
+
 export function ClassPreview() {
   return (
     <figure>
       <div aria-hidden>
-        <ClassGroup
-          academicPeriod={ACADEMIC_PERIOD}
-          classes={SAMPLE_CLASSES}
-          subjectTones={getSubjectTones(SAMPLE_CLASSES)}
-          isSample
-        />
+        <ListCard toolbar={<CardHeader title="Classes" />}>
+          <ListSection
+            title={ACADEMIC_PERIOD.name}
+            note={formatDateRange(
+              ACADEMIC_PERIOD.startsOn,
+              ACADEMIC_PERIOD.endsOn,
+            )}
+          >
+            {SAMPLE_CLASSES.map(
+              ({ id, name, section, subject, scheduleNotes }) => (
+                <ListRow
+                  key={id}
+                  className="@md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+                >
+                  <div className="flex min-w-0 items-center gap-4">
+                    <SubjectTile
+                      name={subject.name}
+                      toneClassName={SUBJECT_TONES.get(subject.id)}
+                    />
+                    <div className="min-w-0">
+                      <h3 className="text-base font-medium">{name}</h3>
+                      <p className="text-muted">{section}</p>
+                    </div>
+                  </div>
+                  <div className="hidden min-w-0 @md:block">
+                    <p>{subject.name}</p>
+                    <p className="text-muted">{scheduleNotes}</p>
+                  </div>
+                </ListRow>
+              ),
+            )}
+          </ListSection>
+        </ListCard>
       </div>
       <figcaption className="mt-4 text-sm text-panel-muted">
         A dashboard with sample classes.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { ListRow } from "@/components/shared/list-row.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { setDeadlineDone } from "@/features/deadlines/actions/deadline.action";
 
@@ -31,26 +32,24 @@ export function DeadlineRow({
   const buttonLabel = isDone ? "Undo" : "Mark done";
 
   return (
-    <li className="flex items-center justify-between gap-4 py-3 pr-3 pl-5 sm:pl-6">
+    <ListRow className="grid-cols-[minmax(0,1fr)_auto]">
       <div className="min-w-0">
-        <p
-          className={`font-medium break-words ${isDone ? "text-muted line-through" : ""}`}
+        <h3
+          className={`text-base font-medium break-words ${isDone ? "text-muted line-through" : ""}`}
         >
           {title}
-        </p>
-        <p
-          className={`text-sm ${isOverdue && !isDone ? "text-danger" : "text-muted"}`}
-        >
+        </h3>
+        <p className={isOverdue && !isDone ? "text-danger" : "text-muted"}>
           {isOverdue && !isDone
             ? `Overdue since ${dateLabel}`
             : `Due ${dateLabel}`}
         </p>
-        <p role="status" className="text-sm text-danger">
+        <p role="status" className="text-danger">
           {message}
           {isDone && <span className="sr-only">{title} is done.</span>}
         </p>
       </div>
-      <form action={action}>
+      <form action={action} className="-my-1 -mr-3">
         <SubmitButton
           variant="quiet"
           pendingLabel="Saving…"
@@ -59,6 +58,6 @@ export function DeadlineRow({
           {buttonLabel}
         </SubmitButton>
       </form>
-    </li>
+    </ListRow>
   );
 }

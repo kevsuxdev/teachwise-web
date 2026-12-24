@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { ListRow } from "@/components/shared/list-row.component";
+import { RowLink } from "@/components/ui/row-link.component";
 import { LessonStatus } from "@/features/lesson-plans/components/lesson-status.component";
 import type { LessonPlanSummary } from "@/features/lesson-plans/types/lesson-plan.type";
 
@@ -13,17 +14,17 @@ export function LessonPlanRow({
   details,
 }: LessonPlanRowProps) {
   return (
-    <li className="relative flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-surface/60 sm:px-6">
+    <ListRow className="grid-cols-[minmax(0,1fr)_auto]">
       <div className="min-w-0">
-        <Link
-          href={`/lesson-plans/${id}`}
-          className="font-medium break-words after:absolute after:inset-0"
-        >
-          {title}
-        </Link>
-        <p className="text-sm break-words text-muted">{details}</p>
+        <h3 className="text-base font-medium break-words">
+          <RowLink href={`/lesson-plans/${id}`}>{title}</RowLink>
+        </h3>
+        <p className="break-words text-muted">{details}</p>
       </div>
-      {status === "draft" && <LessonStatus status={status} />}
-    </li>
+      <p>
+        <span className="sr-only">Status: </span>
+        <LessonStatus status={status} />
+      </p>
+    </ListRow>
   );
 }

@@ -1,4 +1,5 @@
 import { getClassLabel } from "@/features/classes/services/class-label.service";
+import { ViewAllLink } from "@/features/dashboard/components/view-all-link.component";
 import { WidgetCard } from "@/features/dashboard/components/widget-card.component";
 import { LessonPlanRow } from "@/features/lesson-plans/components/lesson-plan-row.component";
 import { getLessonPlans } from "@/features/lesson-plans/services/lesson-plan.service";
@@ -20,6 +21,7 @@ export async function LessonPlansWidget() {
       emptyMessage="No lesson plans yet. The ones you edited last will show here."
       shownCount={items.length}
       total={total}
+      link={<ViewAllLink href="/lesson-plans" subject="lesson plans" />}
     >
       {items.map(({ id, title, status, updatedAt, class: plannedClass }) => {
         const editedOn = toCalendarDate(new Date(updatedAt), timeZone);

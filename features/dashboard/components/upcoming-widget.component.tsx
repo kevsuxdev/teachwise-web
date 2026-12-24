@@ -1,5 +1,5 @@
+import { AssessmentRow } from "@/features/assessments/components/assessment-row.component";
 import { getClassLabel } from "@/features/classes/services/class-label.service";
-import { AssessmentRow } from "@/features/dashboard/components/assessment-row.component";
 import { WidgetCard } from "@/features/dashboard/components/widget-card.component";
 import { getUpcoming } from "@/features/dashboard/services/upcoming.service";
 import { DeadlineRow } from "@/features/deadlines/components/deadline-row.component";
@@ -27,9 +27,12 @@ export async function UpcomingWidget() {
             isOverdue={date < today}
           />
         ) : (
-          <AssessmentRow key={record.id} id={record.id} title={record.title}>
-            {formatNearbyDate(date, today)}, {getClassLabel(record.class)}
-          </AssessmentRow>
+          <AssessmentRow
+            key={record.id}
+            id={record.id}
+            title={record.title}
+            details={`${formatNearbyDate(date, today)}, ${getClassLabel(record.class)}`}
+          />
         ),
       )}
     </WidgetCard>
