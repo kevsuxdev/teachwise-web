@@ -5,6 +5,7 @@ import { ExampleList } from "@/features/assistant/components/example-list.compon
 import { getAiUsage } from "@/features/assistant/services/ai-draft.service";
 import { findDraftStart } from "@/features/assistant/services/draft-start.service";
 import { getClasses } from "@/features/classes/services/class.service";
+import { getPreferences } from "@/features/preferences/services/preferences.service";
 import { formatDate } from "@/lib/format-date";
 import { findRecordId } from "@/lib/record-id";
 
@@ -13,10 +14,11 @@ type AssistantWorkbenchProps = Pick<PageProps<"/assistant">, "searchParams">;
 export async function AssistantWorkbench({
   searchParams,
 }: AssistantWorkbenchProps) {
-  const [params, usage, { items: classes }] = await Promise.all([
+  const [params, usage, { items: classes }, preferences] = await Promise.all([
     searchParams,
     getAiUsage(),
     getClasses(),
+    getPreferences(),
   ]);
   const { isAvailable, usedCount, monthlyLimit, resetsOn } = usage;
   const resetDate = formatDate(resetsOn);
@@ -51,6 +53,7 @@ export async function AssistantWorkbench({
             key={JSON.stringify(params)}
             start={findDraftStart(params)}
             classes={classes}
+            preferences={preferences}
             defaultClassId={findRecordId(params.classId)}
           />
         </Card>
@@ -60,13 +63,7 @@ export async function AssistantWorkbench({
   );
 }
 
-function Notice({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+function Notice({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Card className="flex max-w-2xl flex-col gap-2 p-5 sm:p-6">
       <h2 className="font-semibold">{title}</h2>

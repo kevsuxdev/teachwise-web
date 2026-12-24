@@ -5,6 +5,7 @@ import { LessonPlanFilters } from "@/features/lesson-plans/components/lesson-pla
 import { LessonWeek } from "@/features/lesson-plans/components/lesson-week.component";
 import { readLessonPlanFilters } from "@/features/lesson-plans/services/lesson-plan-filters.service";
 import { getLessonPlans } from "@/features/lesson-plans/services/lesson-plan.service";
+import { getPreferences } from "@/features/preferences/services/preferences.service";
 import { getSubjects } from "@/features/subjects/services/subject.service";
 import { parsePageNumber } from "@/lib/page";
 import { getToday } from "@/lib/today";
@@ -19,19 +20,24 @@ export async function LessonPlanList({ searchParams }: LessonPlanListProps) {
   const filters = readLessonPlanFilters(params);
   const page = parsePageNumber(params.page);
   const isFiltered = Object.values(filters).some(Boolean);
-  const [{ items, total }, classes, subjects, today] = await Promise.all([
-    getLessonPlans({ ...filters, page, sort: "-taughtOn" }),
-    getClasses(),
-    getSubjects(),
-    getToday(),
-  ]);
+  const [{ items, total }, classes, subjects, today, { weekStartsOn }] =
+    await Promise.all([
+      getLessonPlans({ ...filters, page, sort: "-taughtOn" }),
+      getClasses(),
+      getSubjects(),
+      getToday(),
+      getPreferences(),
+    ]);
 
   if (items.length === 0 && page > 1) {
     redirect("/lesson-plans");
   }
 
+  const thisWeekStart = getWeekStart(today, weekStartsOn);
   const weeks = Map.groupBy(items, ({ taughtOn }) =>
-    taughtOn ? describeWeek(getWeekStart(taughtOn), today) : NO_DATE,
+    taughtOn
+      ? describeWeek(getWeekStart(taughtOn, weekStartsOn), thisWeekStart)
+      : NO_DATE,
   );
 
   return (

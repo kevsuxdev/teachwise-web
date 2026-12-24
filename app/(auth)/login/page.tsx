@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { TextLink } from "@/components/ui/text-link.component";
 import { AuthPage } from "@/features/auth/components/auth-page.component";
 import { SignInForm } from "@/features/auth/components/sign-in-form.component";
+import { SignInNotice } from "@/features/auth/components/sign-in-notice.component";
 
 export const metadata: Metadata = { title: "Sign in" };
 
-export default function LoginPage() {
+export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <AuthPage
       title="Sign in to Teachwise"
@@ -22,6 +24,9 @@ export default function LoginPage() {
         </>
       }
     >
+      <Suspense>
+        <SignInNotice searchParams={searchParams} />
+      </Suspense>
       <SignInForm />
     </AuthPage>
   );

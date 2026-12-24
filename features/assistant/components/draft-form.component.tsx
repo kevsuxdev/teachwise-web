@@ -18,6 +18,7 @@ import {
 } from "@/features/assistant/types/assistant.type";
 import { ClassSelect } from "@/features/classes/components/class-select.component";
 import type { ClassSummary } from "@/features/classes/types/class.type";
+import type { Preferences } from "@/features/preferences/types/preferences.type";
 import { INITIAL_FORM_STATE } from "@/lib/form-state";
 import { submitWithoutReset } from "@/lib/submit-without-reset";
 
@@ -26,23 +27,30 @@ const TASKS = Object.keys(TASK_LABELS) as AssistantTask[];
 type DraftFormProps = {
   start: DraftStart;
   classes: ClassSummary[];
+  preferences: Preferences;
   defaultClassId?: string;
 };
 
 export function DraftForm(props: DraftFormProps) {
   return (
-    <FreshOnVisit>
+    <FreshOnVisit savedVersion={JSON.stringify(props.preferences)}>
       <DraftFields {...props} />
     </FreshOnVisit>
   );
 }
 
-function DraftFields({ start, classes, defaultClassId }: DraftFormProps) {
+function DraftFields({
+  start,
+  classes,
+  preferences,
+  defaultClassId,
+}: DraftFormProps) {
   const [task, setTask] = useState(start.task);
   const [{ status, message, fieldErrors }, action] = useActionState(
     createDraft,
     INITIAL_FORM_STATE,
   );
+  const isRewrite = task === "rewrite";
   const isClassMissing = task === "lesson" && classes.length === 0;
 
   return (
@@ -90,13 +98,16 @@ function DraftFields({ start, classes, defaultClassId }: DraftFormProps) {
               name="level"
               autoComplete="off"
               placeholder="Grade 8"
+              defaultValue={preferences.level}
               errors={fieldErrors?.level}
             />
             <TextField
+              key={isRewrite ? "rewrite" : "draft"}
               label="Language (optional)"
               name="language"
               autoComplete="off"
-              placeholder={task === "rewrite" ? "Same as the text" : "English"}
+              placeholder={isRewrite ? "Same as the text" : "English"}
+              defaultValue={isRewrite ? "" : preferences.language}
               errors={fieldErrors?.language}
             />
           </div>

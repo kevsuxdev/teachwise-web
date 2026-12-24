@@ -24,5 +24,10 @@ export const changePasswordSchema = z.object({
   newPassword: newPasswordSchema,
 });
 
+export const deleteAccountSchema = changePasswordSchema.pick({
+  currentPassword: true,
+});
+
 export type ProfileInput = z.infer<typeof profileSchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+export type DeleteAccountInput = z.infer<typeof deleteAccountSchema>;

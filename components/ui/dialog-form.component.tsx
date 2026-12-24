@@ -12,6 +12,8 @@ import { submitWithoutReset } from "@/lib/submit-without-reset";
 type FieldsProps = {
   action: (formData: FormData) => Promise<FormState>;
   submitLabel: string;
+  pendingLabel?: string;
+  submitVariant?: ButtonVariant;
   children: (fieldErrors: FormState["fieldErrors"]) => ReactNode;
 };
 
@@ -44,6 +46,8 @@ export function DialogForm({
 function FormFields({
   action,
   submitLabel,
+  pendingLabel = "Saving…",
+  submitVariant,
   children,
   onClose,
 }: FieldsProps & { onClose: () => void }) {
@@ -70,7 +74,9 @@ function FormFields({
       {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
       {children(state.fieldErrors)}
       <DialogActions onCancel={onClose}>
-        <SubmitButton pendingLabel="Saving…">{submitLabel}</SubmitButton>
+        <SubmitButton variant={submitVariant} pendingLabel={pendingLabel}>
+          {submitLabel}
+        </SubmitButton>
       </DialogActions>
     </form>
   );

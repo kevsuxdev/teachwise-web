@@ -1,13 +1,21 @@
+import { getButtonClassName } from "@/components/ui/button.component";
+import { TextLink } from "@/components/ui/text-link.component";
 import { signOutEverywhere } from "@/features/account/actions/account.action";
 import { AccountSection } from "@/features/account/components/account-section.component";
+import { DeleteAccountButton } from "@/features/account/components/delete-account-button.component";
 import { PasswordForm } from "@/features/account/components/password-form.component";
 import { ProfileForm } from "@/features/account/components/profile-form.component";
 import { ProfileIdentity } from "@/features/account/components/profile-identity.component";
 import { getCurrentUser } from "@/features/account/services/account.service";
 import { SignOutForm } from "@/features/auth/components/sign-out-form.component";
+import { PreferencesForm } from "@/features/preferences/components/preferences-form.component";
+import { getPreferences } from "@/features/preferences/services/preferences.service";
 
 export async function AccountSettings() {
-  const user = await getCurrentUser();
+  const [user, preferences] = await Promise.all([
+    getCurrentUser(),
+    getPreferences(),
+  ]);
 
   return (
     <div key={user.id} className="flex flex-col gap-10">
@@ -17,6 +25,12 @@ export async function AccountSettings() {
       >
         <ProfileIdentity user={user} />
         <ProfileForm user={user} />
+      </AccountSection>
+      <AccountSection
+        title="Preferences"
+        description="Used to group your lesson plans and to fill in the AI assistant."
+      >
+        <PreferencesForm preferences={preferences} />
       </AccountSection>
       <AccountSection
         title="Password"
@@ -32,6 +46,23 @@ export async function AccountSettings() {
           label="Sign out on all devices"
           signOut={signOutEverywhere}
         />
+      </AccountSection>
+      <AccountSection
+        title="Your data"
+        description="Take a copy with you, or delete your account and everything in it."
+      >
+        <p className="mb-5 text-sm text-pretty text-muted">
+          The download is one JSON file with all your records. For spreadsheets,
+          use the CSV downloads in each class. Our{" "}
+          <TextLink href="/privacy">privacy notice</TextLink> explains what we
+          keep and why.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a href="/account/export" className={getButtonClassName("secondary")}>
+            Download your data
+          </a>
+          <DeleteAccountButton />
+        </div>
       </AccountSection>
     </div>
   );

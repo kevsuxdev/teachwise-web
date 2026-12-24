@@ -4,15 +4,18 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import {
   deleteAllSessions,
+  removeAccount,
   savePassword,
   saveProfile,
 } from "@/features/account/services/account.service";
 import {
   changePasswordSchema,
+  deleteAccountSchema,
   profileSchema,
 } from "@/features/account/validations/account.validation";
 import { isApiError } from "@/lib/api";
 import {
+  createAuthorizedFailedState,
   createFailedState,
   createInvalidState,
   getFormValues,
@@ -73,6 +76,25 @@ export async function changePassword(
     status: "success",
     message: "Password changed. Your other devices were signed out.",
   };
+}
+
+export async function deleteAccount(formData: FormData): Promise<FormState> {
+  const result = deleteAccountSchema.safeParse(Object.fromEntries(formData));
+
+  if (!result.success) {
+    return createInvalidState(result.error);
+  }
+
+  try {
+    await removeAccount(result.data);
+  } catch (error) {
+    return createAuthorizedFailedState(error, {
+      400: "This password is incorrect. Nothing was deleted.",
+    });
+  }
+
+  await clearSession();
+  return { status: "success" };
 }
 
 export async function signOutEverywhere(): Promise<FormState> {
