@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  startTransition,
-  useActionState,
-  useLayoutEffect,
-  useState,
-  type SubmitEvent,
-} from "react";
+import { useActionState, useState } from "react";
+import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
@@ -19,6 +14,7 @@ import { SubjectChoice } from "@/features/classes/components/subject-choice.comp
 import { NEW_RECORD } from "@/features/classes/types/class.type";
 import type { Subject } from "@/features/subjects/types/subject.type";
 import { INITIAL_FORM_STATE, type FormState } from "@/lib/form-state";
+import { submitWithoutReset } from "@/lib/submit-without-reset";
 
 type ClassFormProps = {
   subjects: Subject[];
@@ -26,11 +22,11 @@ type ClassFormProps = {
 };
 
 export function ClassForm(props: ClassFormProps) {
-  const [visit, setVisit] = useState(0);
-
-  useLayoutEffect(() => () => setVisit((current) => current + 1), []);
-
-  return <ClassFields key={visit} {...props} />;
+  return (
+    <FreshOnVisit>
+      <ClassFields {...props} />
+    </FreshOnVisit>
+  );
 }
 
 function ClassFields({ subjects, academicPeriods }: ClassFormProps) {
@@ -53,16 +49,10 @@ function ClassFields({ subjects, academicPeriods }: ClassFormProps) {
     INITIAL_FORM_STATE,
   );
 
-  function submitWithoutReset(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    startTransition(() => action(formData));
-  }
-
   return (
     <form
       action={action}
-      onSubmit={submitWithoutReset}
+      onSubmit={submitWithoutReset(action)}
       noValidate
       className="flex flex-col gap-5"
     >

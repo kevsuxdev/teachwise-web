@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FormSkeleton } from "@/components/shared/form-skeleton.component";
 import { PageHeader } from "@/components/shared/page-header.component";
+import { PageMain } from "@/components/shared/page-main.component";
 import { Card } from "@/components/ui/card.component";
 import { NewClass } from "@/features/classes/components/new-class.component";
 
@@ -9,13 +10,13 @@ export const metadata: Metadata = { title: "Create a class" };
 
 export default function NewClassPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
+    <PageMain>
       <PageHeader title="Create a class" />
       <Card className="max-w-2xl p-5 sm:p-6">
         <Suspense fallback={<FormSkeleton label="Loading the class form" />}>
           <NewClass />
         </Suspense>
       </Card>
-    </main>
+    </PageMain>
   );
 }
