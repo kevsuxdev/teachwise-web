@@ -12,9 +12,9 @@ export function ChoiceField({
   options,
 }: ChoiceFieldProps) {
   return (
-    <fieldset>
+    <fieldset className="@container min-w-0">
       <legend className="mb-2 text-sm font-medium">{legend}</legend>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 @lg:grid-cols-2">
         {options.map(({ value, label, description }) => (
           <label
             key={value}

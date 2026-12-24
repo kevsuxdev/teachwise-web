@@ -15,6 +15,7 @@ export function TextAreaField({
   label,
   hint,
   errors,
+  rows = 5,
   ...props
 }: TextAreaFieldProps) {
   const id = useId();
@@ -24,10 +25,11 @@ export function TextAreaField({
     <FormField id={id} label={label} hint={hint} error={error}>
       <textarea
         id={id}
-        rows={5}
+        rows={rows}
+        style={{ minHeight: `calc(${rows}lh + 1.375rem)` }}
         aria-describedby={error || hint ? `${id}-description` : undefined}
         aria-invalid={error ? true : undefined}
-        className={`${FIELD_CLASS_NAME} field-sizing-content resize-y py-2.5 leading-relaxed`}
+        className={`${FIELD_CLASS_NAME} field-sizing-content grow resize-y py-2.5 leading-relaxed`}
         {...props}
       />
     </FormField>
