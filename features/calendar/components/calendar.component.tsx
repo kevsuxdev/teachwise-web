@@ -63,40 +63,38 @@ export async function Calendar({ searchParams }: CalendarProps) {
   return (
     <ListCard
       toolbar={
-        <>
-          <CardHeader title={formatMonth(month)}>
-            <div className="flex items-center gap-4">
-              <p className="text-sm text-muted tabular-nums">{summary}</p>
-              <MonthNav month={month} filters={filters} />
-            </div>
-          </CardHeader>
-          <ListFilters
-            path="/calendar"
-            label="Calendar"
-            filters={filters}
-            isFiltered={Boolean(subjectId ?? classId)}
-            summary={`${summary} in ${formatMonth(month)}`}
-            selects={[
-              {
-                name: "subjectId",
-                label: "Subject",
-                allLabel: "All subjects",
-                options: createOptions(subjects.items),
-              },
-              {
-                name: "classId",
-                label: "Class",
-                allLabel: "All classes",
-                options: classes.items.map((option) => ({
-                  value: option.id,
-                  label: getClassLabel(option),
-                })),
-              },
-            ]}
-          />
-        </>
+        <ListFilters
+          path="/calendar"
+          label="Calendar"
+          filters={filters}
+          isFiltered={Boolean(subjectId ?? classId)}
+          summary={`${summary} in ${formatMonth(month)}`}
+          selects={[
+            {
+              name: "subjectId",
+              label: "Subject",
+              allLabel: "All subjects",
+              options: createOptions(subjects.items),
+            },
+            {
+              name: "classId",
+              label: "Class",
+              allLabel: "All classes",
+              options: classes.items.map((option) => ({
+                value: option.id,
+                label: getClassLabel(option),
+              })),
+            },
+          ]}
+        />
       }
     >
+      <CardHeader title={formatMonth(month)}>
+        <div className="flex items-center gap-4">
+          <p className="text-sm text-muted tabular-nums">{summary}</p>
+          <MonthNav month={month} filters={filters} />
+        </div>
+      </CardHeader>
       <MonthGrid
         month={month}
         weeks={weeks}

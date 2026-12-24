@@ -40,7 +40,20 @@ export async function StudentRoster({
 
   return (
     <>
-      <ListCard>
+      <ListCard
+        toolbar={
+          (total > 0 || isFiltered) && (
+            <ListFilters
+              path={path}
+              label="Students"
+              searchLabel="Search by name or number"
+              filters={{ search }}
+              isFiltered={isFiltered}
+              summary={summary}
+            />
+          )
+        }
+      >
         <CardHeader title={summary}>
           <div className="flex flex-wrap gap-3">
             {total > 0 && (
@@ -62,16 +75,6 @@ export async function StudentRoster({
             hasStudents={total > 0 || isFiltered}
           />
         </FreshOnVisit>
-        {(total > 0 || isFiltered) && (
-          <ListFilters
-            path={path}
-            label="Students"
-            searchLabel="Search by name or number"
-            filters={{ search }}
-            isFiltered={isFiltered}
-            summary={summary}
-          />
-        )}
         {total === 0 && isFiltered && <NoMatches title="No students match" />}
         {total === 0 && !isFiltered && (
           <EmptyMessage

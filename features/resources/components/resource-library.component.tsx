@@ -68,7 +68,7 @@ export async function ResourceLibrary({ searchParams }: ResourceLibraryProps) {
       <div className="group flex flex-col gap-6">
         <StorageMeter {...storage} />
         {(total > 0 || hasFilesInFolders || isFiltered) && (
-          <Card className="@container *:border-b-0">
+          <div className="@container">
             <ListFilters
               path={PATH}
               label="Resources"
@@ -78,7 +78,7 @@ export async function ResourceLibrary({ searchParams }: ResourceLibraryProps) {
               summary={summary}
               selects={createFileSelects(tags)}
             />
-          </Card>
+          </div>
         )}
         <div className="flex flex-col gap-8 transition-opacity group-has-data-pending:opacity-60">
           {shownFolders.length > 0 && <FolderGrid folders={shownFolders} />}

@@ -60,30 +60,28 @@ export async function MaterialList({ searchParams }: MaterialListProps) {
   return (
     <ListCard
       toolbar={
-        <>
-          <CardHeader title={summary} />
-          <ListFilters
-            path="/assistant/materials"
-            label="Materials"
-            searchLabel="Search by title"
-            filters={filters}
-            isFiltered={isFiltered}
-            summary={summary}
-            selects={[
-              {
-                name: "type",
-                label: "Type",
-                allLabel: "All types",
-                options: MATERIAL_TYPES.map((type) => ({
-                  value: type,
-                  label: MATERIAL_LABELS[type],
-                })),
-              },
-            ]}
-          />
-        </>
+        <ListFilters
+          path="/assistant/materials"
+          label="Materials"
+          searchLabel="Search by title"
+          filters={filters}
+          isFiltered={isFiltered}
+          summary={summary}
+          selects={[
+            {
+              name: "type",
+              label: "Type",
+              allLabel: "All types",
+              options: MATERIAL_TYPES.map((type) => ({
+                value: type,
+                label: MATERIAL_LABELS[type],
+              })),
+            },
+          ]}
+        />
       }
     >
+      <CardHeader title={summary} />
       {total === 0 ? (
         <NoMatches title="No materials match" />
       ) : (

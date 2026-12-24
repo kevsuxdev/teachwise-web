@@ -116,7 +116,7 @@ export function ListFilters({
       aria-label={label}
       data-pending={isPending || undefined}
       onSubmit={handleSubmit}
-      className={`grid grid-cols-2 gap-3 border-b border-border px-5 py-4 sm:px-6 ${isWide ? "@4xl:flex" : "@2xl:flex"}`}
+      className={`grid grid-cols-2 gap-3 ${isWide ? "@4xl:flex" : "@2xl:flex"}`}
     >
       {otherFilters.map(([name, value]) => (
         <input key={name} type="hidden" name={name} value={value} />

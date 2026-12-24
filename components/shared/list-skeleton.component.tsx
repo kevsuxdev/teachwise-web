@@ -14,10 +14,8 @@ export function ListSkeleton({ label, hasTabs = false }: ListSkeletonProps) {
           <Skeleton className="h-5 w-48" />
         </div>
       )}
+      <Skeleton className="mb-4 h-11 w-full pointer-fine:h-10" />
       <Card>
-        <div className="border-b border-border px-5 py-4 sm:px-6">
-          <Skeleton className="h-11 w-full pointer-fine:h-10" />
-        </div>
         <div className="divide-y divide-border">
           {PLACEHOLDER_ROWS.map((row) => (
             <div key={row} className="flex h-17 items-center px-5 sm:px-6">
