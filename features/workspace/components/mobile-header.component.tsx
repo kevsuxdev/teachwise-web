@@ -8,7 +8,7 @@ import { WorkspaceNav } from "@/features/workspace/components/workspace-nav.comp
 
 export function MobileHeader() {
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-border bg-card px-4 sm:px-6 lg:hidden">
+    <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-border bg-card px-4 sm:px-6 lg:hidden print:hidden">
       <Link href="/dashboard" className="rounded-sm">
         <Logo className="h-6 w-auto" />
       </Link>
