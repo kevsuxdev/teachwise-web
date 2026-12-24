@@ -1,5 +1,6 @@
 "use client";
 
+import { PencilIcon } from "@/components/icons/pencil.icon";
 import { DialogForm } from "@/components/ui/dialog-form.component";
 import { TextField } from "@/components/ui/text-field.component";
 import { updateAssessment } from "@/features/assessments/actions/assessment.action";
@@ -20,7 +21,12 @@ export function AssessmentEditor({
   return (
     <DialogForm
       title="Edit assessment"
-      trigger="Edit"
+      trigger={
+        <>
+          <PencilIcon className="size-5 shrink-0" />
+          Edit
+        </>
+      }
       submitLabel="Save assessment"
       action={updateAssessment.bind(null, assessment.id)}
     >

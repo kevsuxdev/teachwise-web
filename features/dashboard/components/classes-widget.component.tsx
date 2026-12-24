@@ -6,6 +6,7 @@ import { isActive } from "@/features/classes/services/class-group.service";
 import { getClasses } from "@/features/classes/services/class.service";
 import { getSubjectTones } from "@/features/classes/services/subject-tone.service";
 import { ViewAllLink } from "@/features/dashboard/components/view-all-link.component";
+import { WidgetIcon } from "@/features/dashboard/components/widget-icon.component";
 import { WIDGET_TITLES } from "@/features/dashboard/types/widget.type";
 import { formatCount } from "@/lib/format-count";
 import { getToday } from "@/lib/today";
@@ -21,8 +22,11 @@ export async function ClassesWidget() {
 
   return (
     <ListCard
-      toolbar={
-        <CardHeader title={WIDGET_TITLES.classes}>
+      header={
+        <CardHeader
+          title={WIDGET_TITLES.classes}
+          icon={<WidgetIcon name="classes" />}
+        >
           <ViewAllLink href="/classes" subject="classes" />
         </CardHeader>
       }

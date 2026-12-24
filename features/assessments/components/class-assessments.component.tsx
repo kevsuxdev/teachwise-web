@@ -1,4 +1,5 @@
 import { ClipboardIcon } from "@/components/icons/clipboard.icon";
+import { PlusIcon } from "@/components/icons/plus.icon";
 import { EmptyMessage } from "@/components/shared/empty-message.component";
 import { ListCard } from "@/components/shared/list-card.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
@@ -6,6 +7,7 @@ import { CardHeader } from "@/components/ui/card-header.component";
 import { AssessmentProgress } from "@/features/assessments/components/assessment-progress.component";
 import { AssessmentRow } from "@/features/assessments/components/assessment-row.component";
 import { getAssessments } from "@/features/assessments/services/assessment.service";
+import { EventIcon } from "@/features/calendar/components/event-icon.component";
 import { createRecordPath } from "@/lib/create-record-path";
 import { formatDate } from "@/lib/format-date";
 
@@ -14,12 +16,13 @@ export async function ClassAssessments({ classId }: { classId: string }) {
 
   return (
     <ListCard
-      toolbar={
-        <CardHeader title="Assessments">
+      header={
+        <CardHeader title="Assessments" icon={<EventIcon type="assessment" />}>
           <ButtonLink
             href={createRecordPath("/assessments/new", classId)}
             variant="secondary"
           >
+            <PlusIcon className="size-5 shrink-0" />
             Add an assessment
           </ButtonLink>
         </CardHeader>

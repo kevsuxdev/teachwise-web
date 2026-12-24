@@ -44,7 +44,7 @@ export async function Dashboard() {
         action={
           <PageActions>
             <ButtonLink href="/dashboard/customize" variant="secondary">
-              <SlidersIcon className="size-5 shrink-0 text-muted" />
+              <SlidersIcon className="size-5 shrink-0" />
               Customize
             </ButtonLink>
             <CreateClassLink />

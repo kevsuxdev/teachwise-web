@@ -5,6 +5,7 @@ import { CardHeader } from "@/components/ui/card-header.component";
 import { SubjectTile } from "@/features/classes/components/subject-tile.component";
 import { getSubjectTones } from "@/features/classes/services/subject-tone.service";
 import type { Class } from "@/features/classes/types/class.type";
+import { WidgetIcon } from "@/features/dashboard/components/widget-icon.component";
 import { formatDateRange } from "@/lib/format-date";
 
 const ACADEMIC_PERIOD = {
@@ -56,7 +57,11 @@ export function ClassPreview() {
   return (
     <figure>
       <div aria-hidden>
-        <ListCard toolbar={<CardHeader title="Classes" />}>
+        <ListCard
+          header={
+            <CardHeader title="Classes" icon={<WidgetIcon name="classes" />} />
+          }
+        >
           <ListSection
             title={ACADEMIC_PERIOD.name}
             note={formatDateRange(

@@ -1,12 +1,11 @@
-import { BookIcon } from "@/components/icons/book.icon";
-import { CalendarIcon } from "@/components/icons/calendar.icon";
-import { ClipboardIcon } from "@/components/icons/clipboard.icon";
 import { ButtonLink } from "@/components/ui/button-link.component";
+import { EventIcon } from "@/features/calendar/components/event-icon.component";
+import type { CalendarEventType } from "@/features/calendar/types/calendar-event.type";
 
-const ACTIONS = [
-  { href: "/lesson-plans/new", label: "Plan a lesson", Icon: BookIcon },
-  { href: "/assessments/new", label: "Add an assessment", Icon: ClipboardIcon },
-  { href: "/deadlines/new", label: "Add a deadline", Icon: CalendarIcon },
+const ACTIONS: { type: CalendarEventType; href: string; label: string }[] = [
+  { type: "lesson", href: "/lesson-plans/new", label: "Plan a lesson" },
+  { type: "assessment", href: "/assessments/new", label: "Add an assessment" },
+  { type: "deadline", href: "/deadlines/new", label: "Add a deadline" },
 ];
 
 export function QuickActions() {
@@ -15,9 +14,9 @@ export function QuickActions() {
       aria-label="Quick actions"
       className="mb-8 flex flex-wrap gap-3 *:grow sm:*:grow-0"
     >
-      {ACTIONS.map(({ href, label, Icon }) => (
+      {ACTIONS.map(({ type, href, label }) => (
         <ButtonLink key={href} href={href} variant="secondary">
-          <Icon className="size-5 shrink-0 text-muted" />
+          <EventIcon type={type} className="size-5" />
           {label}
         </ButtonLink>
       ))}

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
+import { WidgetIcon } from "@/features/dashboard/components/widget-icon.component";
 import {
   WIDGET_TITLES,
   type WidgetName,
@@ -25,7 +26,7 @@ export function WidgetCard({
 }: WidgetCardProps) {
   return (
     <Card className="@container flex h-full flex-col overflow-hidden">
-      <CardHeader title={WIDGET_TITLES[name]}>
+      <CardHeader title={WIDGET_TITLES[name]} icon={<WidgetIcon name={name} />}>
         <div className="flex items-center gap-4">
           {total > shownCount && (
             <p className="text-sm text-muted tabular-nums">

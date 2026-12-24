@@ -1,7 +1,13 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { CalendarIcon } from "@/components/icons/calendar.icon";
+import { ClassesIcon } from "@/components/icons/classes.icon";
+import { ClipboardIcon } from "@/components/icons/clipboard.icon";
+import { ListIcon } from "@/components/icons/list.icon";
+import { PlusIcon } from "@/components/icons/plus.icon";
+import { TrashIcon } from "@/components/icons/trash.icon";
 import { CardSkeleton } from "@/components/shared/card-skeleton.component";
+import { DetailList } from "@/components/shared/detail-list.component";
 import { PageColumns } from "@/components/shared/page-columns.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { Pagination } from "@/components/shared/pagination.component";
@@ -9,6 +15,7 @@ import { ButtonLink } from "@/components/ui/button-link.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
+import { TextLink } from "@/components/ui/text-link.component";
 import { removeAssessment } from "@/features/assessments/actions/assessment.action";
 import { AssessmentEditor } from "@/features/assessments/components/assessment-editor.component";
 import { AssessmentProgress } from "@/features/assessments/components/assessment-progress.component";
@@ -51,28 +58,48 @@ export async function AssessmentDetails({
       <PageHeader
         title={title}
         description={
-          <>
-            <Link
-              href={classPath}
-              className="rounded-sm font-medium text-link underline decoration-link/35 underline-offset-4 hover:decoration-current"
-            >
-              {getClassLabel(assessedClass)}
-            </Link>
-            {category && `, ${category.name}`}, {formatDate(heldOn)}, out of{" "}
-            {maxScore}
-          </>
+          <DetailList
+            details={[
+              {
+                label: "Class",
+                icon: <ClassesIcon />,
+                value: (
+                  <TextLink href={classPath}>
+                    {getClassLabel(assessedClass)}
+                  </TextLink>
+                ),
+              },
+              {
+                label: "Category",
+                icon: <ListIcon />,
+                value: category?.name,
+              },
+              {
+                label: "Date",
+                icon: <CalendarIcon />,
+                value: formatDate(heldOn),
+              },
+              {
+                label: "Maximum score",
+                icon: <ClipboardIcon />,
+                value: `Out of ${maxScore}`,
+              },
+            ]}
+          />
         }
         action={
           <div className="flex flex-wrap gap-3">
             <AssessmentEditor assessment={assessment} categories={categories} />
             {assessment.recordedCount === 0 && (
               <ConfirmButton
+                variant="secondary-danger"
                 title={`Delete ${title}?`}
                 description="This assessment has no scores yet. Deleting it can’t be undone."
                 confirmLabel="Delete assessment"
                 pendingLabel="Deleting…"
                 action={removeAssessment.bind(null, id, assessedClass.id)}
               >
+                <TrashIcon className="size-5 shrink-0" />
                 Delete
               </ConfirmButton>
             )}
@@ -90,7 +117,7 @@ export async function AssessmentDetails({
       >
         <Card>
           <CardHeader title="Scores">
-            <p className="text-sm text-muted">
+            <p className="text-sm text-muted tabular-nums">
               <AssessmentProgress {...assessment} />
             </p>
           </CardHeader>
@@ -100,6 +127,7 @@ export async function AssessmentDetails({
                 Add the students of this class, then enter their scores here.
               </p>
               <ButtonLink href={`${classPath}/students`} variant="secondary">
+                <PlusIcon className="size-5 shrink-0" />
                 Add students
               </ButtonLink>
             </div>

@@ -9,7 +9,9 @@ const ICONS = {
   deadline: { Icon: ClockIcon, className: "text-subject-2" },
 };
 
-export function EventIcon({ type }: { type: CalendarEventType }) {
-  const { Icon, className } = ICONS[type];
-  return <Icon className={`size-4 shrink-0 ${className}`} />;
+type EventIconProps = { type: CalendarEventType; className?: string };
+
+export function EventIcon({ type, className = "size-4" }: EventIconProps) {
+  const { Icon, className: toneClassName } = ICONS[type];
+  return <Icon className={`shrink-0 ${toneClassName} ${className}`} />;
 }
