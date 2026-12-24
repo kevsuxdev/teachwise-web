@@ -7,9 +7,13 @@ const VARIANTS = {
     "border-field-border bg-background text-foreground hover:bg-surface",
 };
 
-type ButtonProps = ComponentProps<"button"> & {
-  variant?: keyof typeof VARIANTS;
-};
+export type ButtonVariant = keyof typeof VARIANTS;
+
+type ButtonProps = ComponentProps<"button"> & { variant?: ButtonVariant };
+
+export function getButtonClassName(variant: ButtonVariant): string {
+  return `inline-flex min-h-11 items-center justify-center rounded-lg border px-4 text-base font-medium whitespace-nowrap transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 ${VARIANTS[variant]}`;
+}
 
 export function Button({
   variant = "primary",
@@ -20,7 +24,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex min-h-11 items-center justify-center rounded-lg border px-4 text-base font-medium transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 ${VARIANTS[variant]} ${className}`}
+      className={`${getButtonClassName(variant)} ${className}`}
       {...props}
     />
   );
