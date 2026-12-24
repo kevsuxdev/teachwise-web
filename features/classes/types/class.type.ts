@@ -1,0 +1,13 @@
+import type { AcademicPeriod } from "@/features/academic-periods/types/academic-period.type";
+import type { Subject } from "@/features/subjects/types/subject.type";
+
+export const NEW_RECORD = "new";
+
+export type Class = {
+  id: string;
+  name: string;
+  section: string | null;
+  scheduleNotes: string | null;
+  subject: Subject;
+  academicPeriod: AcademicPeriod;
+};
