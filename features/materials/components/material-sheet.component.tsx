@@ -1,8 +1,8 @@
 import { PageHeader } from "@/components/shared/page-header.component";
-import { PrintButton } from "@/components/shared/print-button.component";
-import { PrintSheet } from "@/components/shared/print-sheet.component";
-import { ButtonLink } from "@/components/ui/button-link.component";
+import { SheetActions } from "@/components/shared/sheet-actions.component";
 import { MarkdownText } from "@/components/ui/markdown-text.component";
+import { DocumentSheet } from "@/features/document-header/components/document-sheet.component";
+import { PrintedHeader } from "@/features/document-header/components/printed-header.component";
 import { getMaterial } from "@/features/materials/services/material.service";
 import { requireRecordId } from "@/lib/record-id";
 
@@ -17,24 +17,24 @@ export async function MaterialSheet({ params }: MaterialSheetProps) {
 
   return (
     <>
+      <PrintedHeader />
       <PageHeader
         title={title}
         action={
-          <div className="flex flex-wrap gap-3 print:hidden">
-            <PrintButton>Print or save as PDF</PrintButton>
-            <ButtonLink href={`/assistant/materials/${id}`} variant="secondary">
-              Back to editing
-            </ButtonLink>
-          </div>
+          <SheetActions
+            wordPath={`/assistant/materials/${id}/export`}
+            backPath={`/assistant/materials/${id}`}
+            backLabel="Back to editing"
+          />
         }
       />
-      <PrintSheet>
+      <DocumentSheet>
         <MarkdownText
           text={content}
           headingLevel={2}
           className="leading-relaxed"
         />
-      </PrintSheet>
+      </DocumentSheet>
     </>
   );
 }

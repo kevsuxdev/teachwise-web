@@ -1,16 +1,13 @@
 import { PageHeader } from "@/components/shared/page-header.component";
-import { PrintButton } from "@/components/shared/print-button.component";
-import { PrintSheet } from "@/components/shared/print-sheet.component";
+import { SheetActions } from "@/components/shared/sheet-actions.component";
 import { TabBar } from "@/components/shared/tab-bar.component";
-import { ButtonLink } from "@/components/ui/button-link.component";
 import { TabLink } from "@/components/ui/tab-link.component";
+import { DocumentSheet } from "@/features/document-header/components/document-sheet.component";
+import { PrintedHeader } from "@/features/document-header/components/printed-header.component";
 import { AnswerKey } from "@/features/quizzes/components/answer-key.component";
 import { StudentCopy } from "@/features/quizzes/components/student-copy.component";
 import { VersionLinks } from "@/features/quizzes/components/version-links.component";
-import {
-  readQuizVersion,
-  shuffleQuestions,
-} from "@/features/quizzes/services/quiz-version.service";
+import { createQuizSheet } from "@/features/quizzes/services/quiz-sheet.service";
 import { getQuiz } from "@/features/quizzes/services/quiz.service";
 import { createFilteredPath } from "@/lib/list-filters";
 import { requireRecordId } from "@/lib/record-id";
@@ -19,30 +16,30 @@ type QuizSheetProps = PageProps<"/quizzes/[quizId]/print">;
 
 export async function QuizSheet({ params, searchParams }: QuizSheetProps) {
   const id = requireRecordId((await params).quizId);
-  const query = await searchParams;
-  const version = readQuizVersion(query.version);
-  const isAnswerKey = query.view === "answers";
-  const quiz = await getQuiz(id);
-  const questions = version
-    ? shuffleQuestions(quiz.questions, id, version)
-    : quiz.questions;
+  const { version: versionName, view: viewName } = await searchParams;
+  const { title, details, quiz, questions, version, isAnswerKey } =
+    createQuizSheet(await getQuiz(id), {
+      version: versionName,
+      view: viewName,
+    });
   const path = `/quizzes/${id}/print`;
-  const details = [quiz.subject?.name, version && `Version ${version}`]
-    .filter(Boolean)
-    .join(", ");
+  const view = isAnswerKey ? "answers" : undefined;
 
   return (
     <>
+      <PrintedHeader />
       <PageHeader
-        title={isAnswerKey ? `${quiz.title}: answer key` : quiz.title}
+        title={title}
         description={details}
         action={
-          <div className="flex flex-wrap gap-3 print:hidden">
-            <PrintButton>Print or save as PDF</PrintButton>
-            <ButtonLink href={`/quizzes/${id}`} variant="secondary">
-              Back to the quiz
-            </ButtonLink>
-          </div>
+          <SheetActions
+            wordPath={createFilteredPath(`/quizzes/${id}/export`, {
+              version,
+              view,
+            })}
+            backPath={`/quizzes/${id}`}
+            backLabel="Back to the quiz"
+          />
         }
       />
       <TabBar label="Copy">
@@ -59,18 +56,14 @@ export async function QuizSheet({ params, searchParams }: QuizSheetProps) {
           Answer key
         </TabLink>
       </TabBar>
-      <VersionLinks
-        path={path}
-        view={isAnswerKey ? "answers" : undefined}
-        version={version}
-      />
-      <PrintSheet>
+      <VersionLinks path={path} view={view} version={version} />
+      <DocumentSheet>
         {isAnswerKey ? (
           <AnswerKey questions={questions} />
         ) : (
           <StudentCopy quiz={quiz} questions={questions} />
         )}
-      </PrintSheet>
+      </DocumentSheet>
     </>
   );
 }
