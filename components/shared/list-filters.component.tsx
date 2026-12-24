@@ -15,6 +15,7 @@ import { SelectField } from "@/components/ui/select-field.component";
 import { createFilteredPath } from "@/lib/list-filters";
 
 const TYPING_PAUSE_MS = 300;
+const MAX_SELECTS_IN_NARROW_ROW = 2;
 
 type FilterValues = Record<string, string | undefined>;
 
@@ -50,6 +51,7 @@ export function ListFilters({
   const formRef = useRef<HTMLFormElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const typingTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const isWide = selects.length > MAX_SELECTS_IN_NARROW_ROW;
   const fieldNames = ["search", ...selects.map(({ name }) => name)];
   const otherFilters = Object.entries(filters).filter(
     ([name, value]) => value && !fieldNames.includes(name),
@@ -113,7 +115,7 @@ export function ListFilters({
       aria-label={label}
       data-pending={isPending || undefined}
       onSubmit={handleSubmit}
-      className="grid grid-cols-2 gap-3 border-b border-border px-5 py-4 sm:px-6 @2xl:flex"
+      className={`grid grid-cols-2 gap-3 border-b border-border px-5 py-4 sm:px-6 ${isWide ? "@4xl:flex" : "@2xl:flex"}`}
     >
       {otherFilters.map(([name, value]) => (
         <input key={name} type="hidden" name={name} value={value} />
@@ -135,7 +137,7 @@ export function ListFilters({
       {selects.map(({ name, label: selectLabel, allLabel, options }) => (
         <div
           key={name}
-          className={`@2xl:w-44 ${selects.length === 1 ? "col-span-2" : ""}`}
+          className={`${isWide ? "@4xl:w-38" : "@2xl:w-44"} ${selects.length === 1 ? "col-span-2" : ""}`}
         >
           <SelectField
             label={selectLabel}

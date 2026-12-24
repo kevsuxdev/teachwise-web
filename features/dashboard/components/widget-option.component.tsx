@@ -1,5 +1,4 @@
-import { ChevronDownIcon } from "@/components/icons/chevron-down.icon";
-import { Button } from "@/components/ui/button.component";
+import { MoveButtons } from "@/components/ui/move-buttons.component";
 import {
   WIDGET_TITLES,
   type Widget,
@@ -39,24 +38,13 @@ export function WidgetOption({
         {title}
       </label>
       <div className="flex">
-        <Button
-          variant="quiet"
-          aria-label={`Move ${title} up`}
-          aria-disabled={isFirst}
-          className="aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
-          onClick={(event) => onMoveUp(event.currentTarget)}
-        >
-          <ChevronDownIcon className="size-5 rotate-180" />
-        </Button>
-        <Button
-          variant="quiet"
-          aria-label={`Move ${title} down`}
-          aria-disabled={isLast}
-          className="aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
-          onClick={(event) => onMoveDown(event.currentTarget)}
-        >
-          <ChevronDownIcon className="size-5" />
-        </Button>
+        <MoveButtons
+          title={title}
+          isFirst={isFirst}
+          isLast={isLast}
+          onMoveUp={onMoveUp}
+          onMoveDown={onMoveDown}
+        />
       </div>
     </li>
   );
