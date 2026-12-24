@@ -14,11 +14,12 @@ export function SubmitButton({
   children,
   ...props
 }: SubmitButtonProps) {
-  const { pending: isPending } = useFormStatus();
+  const { pending: isPending, data } = useFormStatus();
+  const isPressed = !props.name || data?.get(props.name) === props.value;
 
   return (
     <Button type="submit" disabled={isPending} {...props}>
-      {isPending ? (
+      {isPending && isPressed ? (
         <>
           <SpinnerIcon className="size-4 motion-safe:animate-spin" />
           {pendingLabel}
