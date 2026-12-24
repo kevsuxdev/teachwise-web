@@ -18,7 +18,10 @@ export function getWeekStart(date: string, weekStartsOn: WeekDay): string {
   return addDays(date, -daysSinceStart);
 }
 
-export function describeWeek(weekStart: string, thisWeekStart: string): string {
+export function describeWeek(
+  weekStart: string,
+  thisWeekStart: string,
+): { title: string; note?: string } {
   const daysAway =
     (Date.parse(weekStart) - Date.parse(thisWeekStart)) / MS_PER_DAY;
   const range = formatDateRange(
@@ -27,7 +30,7 @@ export function describeWeek(weekStart: string, thisWeekStart: string): string {
   );
   const nearby = NEARBY_WEEKS[daysAway / DAYS_PER_WEEK];
 
-  return nearby ? `${nearby}, ${range}` : range;
+  return nearby ? { title: nearby, note: range } : { title: range };
 }
 
 function addDays(date: string, days: number): string {

@@ -16,3 +16,9 @@ export function createFilteredPath(
 
   return entries.length > 0 ? `${path}?${new URLSearchParams(entries)}` : path;
 }
+
+export function createOptions(
+  records: { id: string; name: string }[],
+): { value: string; label: string }[] {
+  return records.map(({ id, name }) => ({ value: id, label: name }));
+}

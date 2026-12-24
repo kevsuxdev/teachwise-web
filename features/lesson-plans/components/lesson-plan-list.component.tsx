@@ -1,25 +1,44 @@
 import { redirect } from "next/navigation";
+import { BookIcon } from "@/components/icons/book.icon";
+import { EmptyMessage } from "@/components/shared/empty-message.component";
+import { ListCard } from "@/components/shared/list-card.component";
+import { ListColumns } from "@/components/shared/list-columns.component";
+import { ListFilters } from "@/components/shared/list-filters.component";
+import { ListSection } from "@/components/shared/list-section.component";
+import { ListTabs } from "@/components/shared/list-tabs.component";
+import { NoMatches } from "@/components/shared/no-matches.component";
 import { Pagination } from "@/components/shared/pagination.component";
+import { getClassLabel } from "@/features/classes/services/class-label.service";
 import { getClasses } from "@/features/classes/services/class.service";
-import { LessonPlanFilters } from "@/features/lesson-plans/components/lesson-plan-filters.component";
-import { LessonWeek } from "@/features/lesson-plans/components/lesson-week.component";
+import {
+  LESSON_COLUMNS,
+  LessonListRow,
+} from "@/features/lesson-plans/components/lesson-list-row.component";
+import { PlanLessonLink } from "@/features/lesson-plans/components/plan-lesson-link.component";
 import { readLessonPlanFilters } from "@/features/lesson-plans/services/lesson-plan-filters.service";
 import { getLessonPlans } from "@/features/lesson-plans/services/lesson-plan.service";
 import { getPreferences } from "@/features/preferences/services/preferences.service";
 import { getSubjects } from "@/features/subjects/services/subject.service";
+import { describeResults } from "@/lib/format-count";
+import { createOptions } from "@/lib/list-filters";
 import { parsePageNumber } from "@/lib/page";
 import { getToday } from "@/lib/today";
 import { describeWeek, getWeekStart } from "@/lib/week";
 
-const NO_DATE = "No date yet";
+const TABS = [
+  { label: "All" },
+  { label: "Drafts", status: "draft" },
+  { label: "Ready", status: "ready" },
+];
 
 type LessonPlanListProps = Pick<PageProps<"/lesson-plans">, "searchParams">;
 
 export async function LessonPlanList({ searchParams }: LessonPlanListProps) {
   const params = await searchParams;
   const filters = readLessonPlanFilters(params);
+  const { status, ...fieldFilters } = filters;
   const page = parsePageNumber(params.page);
-  const isFiltered = Object.values(filters).some(Boolean);
+  const isFiltered = Object.values(fieldFilters).some(Boolean);
   const [{ items, total }, classes, subjects, today, { weekStartsOn }] =
     await Promise.all([
       getLessonPlans({ ...filters, page, sort: "-taughtOn" }),
@@ -34,44 +53,99 @@ export async function LessonPlanList({ searchParams }: LessonPlanListProps) {
   }
 
   const thisWeekStart = getWeekStart(today, weekStartsOn);
-  const weeks = Map.groupBy(items, ({ taughtOn }) =>
-    taughtOn
-      ? describeWeek(getWeekStart(taughtOn, weekStartsOn), thisWeekStart)
-      : NO_DATE,
+  const weeks = Map.groupBy(
+    items,
+    ({ taughtOn }) => taughtOn && getWeekStart(taughtOn, weekStartsOn),
   );
+  const summary = describeResults(total, isFiltered, "lesson plan");
 
   return (
     <>
-      <LessonPlanFilters
-        filters={filters}
-        isFiltered={isFiltered}
-        classes={classes.items}
-        subjects={subjects.items}
-      />
-      {items.length === 0 ? (
-        <p className="text-muted">
-          {isFiltered
-            ? "No lesson plans match these filters."
-            : "No lesson plans yet. Plan a lesson to keep its objectives, content and materials together."}
-        </p>
-      ) : (
-        <div className="flex flex-col gap-6">
-          {[...weeks].map(([title, lessonPlans]) => (
-            <LessonWeek
-              key={title}
-              title={title}
-              lessonPlans={lessonPlans}
-              today={today}
-            />
-          ))}
-        </div>
-      )}
-      <Pagination
+      <ListTabs
         path="/lesson-plans"
+        label="Lesson plan status"
         filters={filters}
-        page={page}
-        total={total}
+        tabs={TABS}
+        summary={summary}
       />
+      <ListCard
+        toolbar={
+          (total > 0 || isFiltered) && (
+            <ListFilters
+              path="/lesson-plans"
+              label="Lesson plans"
+              searchLabel="Search by title or topic"
+              filters={filters}
+              isFiltered={isFiltered}
+              summary={summary}
+              selects={[
+                {
+                  name: "subjectId",
+                  label: "Subject",
+                  allLabel: "All subjects",
+                  options: createOptions(subjects.items),
+                },
+                {
+                  name: "classId",
+                  label: "Class",
+                  allLabel: "All classes",
+                  options: classes.items.map((option) => ({
+                    value: option.id,
+                    label: getClassLabel(option),
+                  })),
+                },
+              ]}
+            />
+          )
+        }
+      >
+        {total === 0 && isFiltered && (
+          <NoMatches title="No lesson plans match" />
+        )}
+        {total === 0 && !isFiltered && (
+          <EmptyMessage
+            icon={<BookIcon />}
+            title={status ? `No ${status} lesson plans` : "No lesson plans yet"}
+            text="Plan a lesson to keep its objectives, content and materials together."
+          >
+            <PlanLessonLink />
+          </EmptyMessage>
+        )}
+        {total > 0 && (
+          <>
+            <ListColumns className={LESSON_COLUMNS}>
+              <span>Lesson</span>
+              <span>Class</span>
+              <span>Date</span>
+              <span className="justify-self-end">Status</span>
+            </ListColumns>
+            <div>
+              {[...weeks].map(([weekStart, lessonPlans]) => (
+                <ListSection
+                  key={weekStart}
+                  {...(weekStart
+                    ? describeWeek(weekStart, thisWeekStart)
+                    : { title: "No date yet" })}
+                >
+                  {lessonPlans.map((lessonPlan) => (
+                    <LessonListRow
+                      key={lessonPlan.id}
+                      {...lessonPlan}
+                      today={today}
+                    />
+                  ))}
+                </ListSection>
+              ))}
+            </div>
+          </>
+        )}
+        <Pagination
+          path="/lesson-plans"
+          filters={filters}
+          page={page}
+          total={total}
+        />
+      </ListCard>
     </>
   );
 }

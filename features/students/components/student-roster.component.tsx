@@ -1,16 +1,19 @@
 import { redirect } from "next/navigation";
+import { AccountIcon } from "@/components/icons/account.icon";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
+import { EmptyMessage } from "@/components/shared/empty-message.component";
+import { ListCard } from "@/components/shared/list-card.component";
+import { ListFilters } from "@/components/shared/list-filters.component";
+import { NoMatches } from "@/components/shared/no-matches.component";
 import { Pagination } from "@/components/shared/pagination.component";
-import { SearchForm } from "@/components/shared/search-form.component";
 import { getButtonClassName } from "@/components/ui/button.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
-import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { RemovedStudents } from "@/features/students/components/removed-students.component";
 import { StudentForm } from "@/features/students/components/student-form.component";
 import { StudentList } from "@/features/students/components/student-list.component";
 import { getStudents } from "@/features/students/services/student.service";
-import { formatCount } from "@/lib/format-count";
+import { describeResults } from "@/lib/format-count";
 import { readTextFilter } from "@/lib/list-filters";
 import { parsePageNumber } from "@/lib/page";
 import { requireRecordId } from "@/lib/record-id";
@@ -32,16 +35,13 @@ export async function StudentRoster({
     redirect(path);
   }
 
+  const isFiltered = Boolean(search);
+  const summary = describeResults(total, isFiltered, "student");
+
   return (
     <>
-      <Card className="max-w-3xl">
-        <CardHeader
-          title={
-            search
-              ? `${formatCount(total, "student")} found`
-              : formatCount(total, "student")
-          }
-        >
+      <ListCard>
+        <CardHeader title={summary}>
           <div className="flex flex-wrap gap-3">
             {total > 0 && (
               <a
@@ -57,31 +57,37 @@ export async function StudentRoster({
           </div>
         </CardHeader>
         <FreshOnVisit>
-          <StudentForm classId={classId} />
+          <StudentForm
+            classId={classId}
+            hasStudents={total > 0 || isFiltered}
+          />
         </FreshOnVisit>
-        {(total > 0 || search) && (
-          <SearchForm
+        {(total > 0 || isFiltered) && (
+          <ListFilters
             path={path}
-            label="Search by name or number"
-            search={search}
+            label="Students"
+            searchLabel="Search by name or number"
+            filters={{ search }}
+            isFiltered={isFiltered}
+            summary={summary}
           />
         )}
-        {total === 0 ? (
-          <p className="px-5 py-6 text-sm text-muted sm:px-6">
-            {search
-              ? "No student matches this search."
-              : "No students yet. Add them one by one, or import your class list from an Excel or CSV file."}
-          </p>
-        ) : (
-          <StudentList classId={classId} students={items} />
+        {total === 0 && isFiltered && <NoMatches title="No students match" />}
+        {total === 0 && !isFiltered && (
+          <EmptyMessage
+            icon={<AccountIcon />}
+            title="No students yet"
+            text="Add them one by one, or import your class list from an Excel or CSV file."
+          />
         )}
+        {total > 0 && <StudentList classId={classId} students={items} />}
         <Pagination
           path={path}
           filters={{ search }}
           page={page}
           total={total}
         />
-      </Card>
+      </ListCard>
       <RemovedStudents classId={classId} />
     </>
   );

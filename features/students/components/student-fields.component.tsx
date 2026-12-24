@@ -15,7 +15,7 @@ export function StudentFields({
   fieldErrors,
 }: StudentFieldsProps) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
+    <div className="grid gap-4 sm:grid-cols-2 @3xl:grid-cols-4">
       <TextField
         ref={firstNameRef}
         label="First name"

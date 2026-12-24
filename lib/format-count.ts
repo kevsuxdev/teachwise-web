@@ -5,3 +5,13 @@ export function formatCount(
 ): string {
   return `${count} ${count === 1 ? singular : plural}`;
 }
+
+export function describeResults(
+  total: number,
+  isFiltered: boolean,
+  singular: string,
+  plural?: string,
+): string {
+  const count = formatCount(total, singular, plural);
+  return isFiltered ? `${count} found` : count;
+}

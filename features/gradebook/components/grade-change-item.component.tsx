@@ -1,6 +1,10 @@
+import { ListRow } from "@/components/shared/list-row.component";
 import { describeGradeChange } from "@/features/gradebook/services/grade-change-text.service";
 import type { GradeChange } from "@/features/gradebook/types/gradebook.type";
 import { formatMoment } from "@/lib/format-date";
+
+export const GRADE_CHANGE_COLUMNS =
+  "@3xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_11rem]";
 
 type GradeChangeItemProps = GradeChange & { timeZone: string };
 
@@ -12,19 +16,19 @@ export function GradeChangeItem({
   const { title, changes } = describeGradeChange(details);
 
   return (
-    <li className="px-5 py-3.5 sm:px-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6">
-        <p className="min-w-0 font-medium break-words">{title}</p>
-        <time dateTime={createdAt} className="text-sm text-muted">
-          {formatMoment(createdAt, timeZone)}
-        </time>
+    <ListRow className={`@3xl:items-baseline ${GRADE_CHANGE_COLUMNS}`}>
+      <p className="min-w-0 text-base font-medium break-words">{title}</p>
+      <div className="min-w-0">
+        {changes.map(({ label, before, after }) => (
+          <p key={label} className="break-words text-muted">
+            {label}: from {before} to{" "}
+            <span className="text-foreground">{after}</span>
+          </p>
+        ))}
       </div>
-      {changes.map(({ label, before, after }) => (
-        <p key={label} className="text-sm break-words text-muted">
-          {label}: from {before} to{" "}
-          <span className="text-foreground">{after}</span>
-        </p>
-      ))}
-    </li>
+      <time dateTime={createdAt} className="text-muted @3xl:text-right">
+        {formatMoment(createdAt, timeZone)}
+      </time>
+    </ListRow>
   );
 }

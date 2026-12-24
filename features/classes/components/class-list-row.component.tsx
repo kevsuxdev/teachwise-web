@@ -1,11 +1,12 @@
-import Link from "next/link";
+import { ListRow } from "@/components/shared/list-row.component";
 import { Badge } from "@/components/ui/badge.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
+import { RowLink } from "@/components/ui/row-link.component";
 import { SubjectTile } from "@/features/classes/components/subject-tile.component";
 import type { Class } from "@/features/classes/types/class.type";
 
 export const CLASS_COLUMNS =
-  "@3xl:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,4fr)_5.5rem_6.5rem] @3xl:gap-x-6";
+  "@3xl:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,4fr)_5.5rem_6.5rem]";
 
 type ClassListRowProps = Class & { toneClassName?: string };
 
@@ -22,20 +23,13 @@ export function ClassListRow({
   const path = `/classes/${id}`;
 
   return (
-    <li
-      className={`relative grid items-center gap-x-4 gap-y-1 px-5 py-4 text-sm transition-colors hover:bg-surface/60 sm:px-6 @lg:grid-cols-[minmax(0,1fr)_auto] @3xl:py-3 ${CLASS_COLUMNS}`}
-    >
+    <ListRow className={`@lg:grid-cols-[minmax(0,1fr)_auto] ${CLASS_COLUMNS}`}>
       <div className="flex min-w-0 items-center gap-4">
         <SubjectTile name={subject.name} toneClassName={toneClassName} />
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <h3 className="min-w-0 text-base font-medium break-words">
-              <Link
-                href={path}
-                className="after:absolute after:inset-0 focus-visible:outline-none! focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-link"
-              >
-                {name}
-              </Link>
+              <RowLink href={path}>{name}</RowLink>
             </h3>
             {archivedAt && <Badge tone="neutral">Archived</Badge>}
           </div>
@@ -79,6 +73,6 @@ export function ClassListRow({
           </span>
         </ButtonLink>
       </div>
-    </li>
+    </ListRow>
   );
 }

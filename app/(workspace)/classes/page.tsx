@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { ListSkeleton } from "@/components/shared/list-skeleton.component";
+import { PageActions } from "@/components/shared/page-actions.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { PageMain } from "@/components/shared/page-main.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { ClassList } from "@/features/classes/components/class-list.component";
-import { ClassListSkeleton } from "@/features/classes/components/class-list-skeleton.component";
 import { CreateClassLink } from "@/features/classes/components/create-class-link.component";
 
 export const metadata: Metadata = { title: "Classes" };
@@ -15,15 +16,17 @@ export default function ClassesPage({ searchParams }: PageProps<"/classes">) {
       <PageHeader
         title="Classes"
         action={
-          <div className="flex w-full flex-wrap gap-3 *:flex-1 sm:w-auto sm:*:flex-none">
+          <PageActions>
             <ButtonLink href="/classes/setup" variant="secondary">
               Subjects and periods
             </ButtonLink>
             <CreateClassLink />
-          </div>
+          </PageActions>
         }
       />
-      <Suspense fallback={<ClassListSkeleton />}>
+      <Suspense
+        fallback={<ListSkeleton label="Loading your classes" hasTabs />}
+      >
         <ClassList searchParams={searchParams} />
       </Suspense>
     </PageMain>

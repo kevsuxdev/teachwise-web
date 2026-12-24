@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { CardSkeleton } from "@/components/shared/card-skeleton.component";
+import { ListSkeleton } from "@/components/shared/list-skeleton.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { PageMain } from "@/components/shared/page-main.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
@@ -17,7 +17,7 @@ export default function MaterialsPage({
         title="Saved materials"
         action={<ButtonLink href="/assistant">Write a draft</ButtonLink>}
       />
-      <Suspense fallback={<CardSkeleton label="Loading your materials" />}>
+      <Suspense fallback={<ListSkeleton label="Loading your materials" />}>
         <MaterialList searchParams={searchParams} />
       </Suspense>
     </PageMain>

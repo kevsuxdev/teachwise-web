@@ -1,9 +1,15 @@
 import { redirect } from "next/navigation";
+import { ClockIcon } from "@/components/icons/clock.icon";
+import { EmptyMessage } from "@/components/shared/empty-message.component";
+import { ListCard } from "@/components/shared/list-card.component";
+import { ListColumns } from "@/components/shared/list-columns.component";
 import { Pagination } from "@/components/shared/pagination.component";
-import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { TextLink } from "@/components/ui/text-link.component";
-import { GradeChangeItem } from "@/features/gradebook/components/grade-change-item.component";
+import {
+  GRADE_CHANGE_COLUMNS,
+  GradeChangeItem,
+} from "@/features/gradebook/components/grade-change-item.component";
 import { getGradeChanges } from "@/features/gradebook/services/gradebook.service";
 import { getListedName } from "@/features/students/services/student-name.service";
 import { getStudent } from "@/features/students/services/student.service";
@@ -33,7 +39,7 @@ export async function GradeHistory({
   }
 
   return (
-    <Card className="max-w-3xl">
+    <ListCard>
       <CardHeader
         title={
           student
@@ -52,16 +58,28 @@ export async function GradeHistory({
         )}
       </CardHeader>
       {total === 0 ? (
-        <p className="px-5 py-6 text-sm text-muted sm:px-6">
-          No changes yet. Every change to a score, an assessment or the grading
-          setup is kept here.
-        </p>
+        <EmptyMessage
+          icon={<ClockIcon />}
+          title="No changes yet"
+          text="Every change to a score, an assessment or the grading setup is kept here."
+        />
       ) : (
-        <ul className="divide-y divide-border">
-          {items.map((change) => (
-            <GradeChangeItem key={change.id} {...change} timeZone={timeZone} />
-          ))}
-        </ul>
+        <>
+          <ListColumns className={GRADE_CHANGE_COLUMNS}>
+            <span>Changed</span>
+            <span>Details</span>
+            <span className="text-right">When</span>
+          </ListColumns>
+          <ul className="divide-y divide-border">
+            {items.map((change) => (
+              <GradeChangeItem
+                key={change.id}
+                {...change}
+                timeZone={timeZone}
+              />
+            ))}
+          </ul>
+        </>
       )}
       <Pagination
         path={path}
@@ -69,6 +87,6 @@ export async function GradeHistory({
         page={page}
         total={total}
       />
-    </Card>
+    </ListCard>
   );
 }
