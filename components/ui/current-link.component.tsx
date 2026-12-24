@@ -37,5 +37,21 @@ function MarkedLink({
     (pathname === props.href ||
       (includesSubpages && pathname.startsWith(`${props.href}/`)));
 
-  return <Link aria-current={isMarked ? "page" : undefined} {...props} />;
+  return (
+    <Link
+      ref={isMarked ? scrollIntoRow : undefined}
+      aria-current={isMarked ? "page" : undefined}
+      {...props}
+    />
+  );
+}
+
+function scrollIntoRow(link: HTMLAnchorElement | null): void {
+  const row = link?.parentElement;
+
+  if (link && row) {
+    const hiddenWidth =
+      link.getBoundingClientRect().right - row.getBoundingClientRect().right;
+    row.scrollLeft += Math.max(hiddenWidth, 0);
+  }
 }
