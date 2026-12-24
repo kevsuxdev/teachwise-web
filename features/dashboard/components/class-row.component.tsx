@@ -1,0 +1,39 @@
+import { ClockIcon } from "@/components/icons/clock.icon";
+import type { Class } from "@/features/classes/types/class.type";
+import { SubjectTile } from "@/features/dashboard/components/subject-tile.component";
+
+type ClassRowProps = Pick<
+  Class,
+  "name" | "section" | "scheduleNotes" | "subject"
+> & { toneClassName?: string };
+
+export function ClassRow({
+  name,
+  section,
+  scheduleNotes,
+  subject,
+  toneClassName,
+}: ClassRowProps) {
+  return (
+    <li className="flex gap-4 px-5 py-4 sm:px-6">
+      <SubjectTile name={subject.name} toneClassName={toneClassName} />
+      <div className="grid min-w-0 flex-1 items-center gap-x-6 gap-y-1.5 text-sm @md:grid-cols-[2fr_3fr] @2xl:grid-cols-[1fr_2fr]">
+        <div className="min-w-0">
+          <h3 className="text-base font-medium break-words">{name}</h3>
+          {section && <p className="break-words text-muted">{section}</p>}
+        </div>
+        <div className="grid min-w-0 items-center gap-x-6 gap-y-1.5 @2xl:grid-cols-[2fr_3fr]">
+          <p className="min-w-0 break-words">
+            {subject.code ? `${subject.name} (${subject.code})` : subject.name}
+          </p>
+          {scheduleNotes && (
+            <p className="flex min-w-0 gap-2 text-muted">
+              <ClockIcon className="mt-0.5 size-4 shrink-0" />
+              <span className="min-w-0 break-words">{scheduleNotes}</span>
+            </p>
+          )}
+        </div>
+      </div>
+    </li>
+  );
+}

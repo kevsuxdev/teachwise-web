@@ -1,45 +1,36 @@
+import { CalendarIcon } from "@/components/icons/calendar.icon";
+import { Card } from "@/components/ui/card.component";
+import { ClassRow } from "@/features/dashboard/components/class-row.component";
 import type { ClassesInPeriod } from "@/features/dashboard/services/class-group.service";
 import { formatDateRange } from "@/lib/format-date";
 
-export function ClassGroup({ academicPeriod, classes }: ClassesInPeriod) {
-  const headingId = `period-${academicPeriod.id}`;
+type ClassGroupProps = ClassesInPeriod & { subjectTones: Map<string, string> };
 
+export function ClassGroup({
+  academicPeriod,
+  classes,
+  subjectTones,
+}: ClassGroupProps) {
   return (
-    <section
-      aria-labelledby={headingId}
-      className="grid gap-4 border-t border-border py-8 md:grid-cols-[1fr_2fr] md:gap-12"
-    >
-      <div>
-        <h2 id={headingId} className="text-lg font-semibold break-words">
+    <Card className="@container">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-border px-5 py-4 sm:px-6">
+        <h2 className="min-w-0 font-semibold break-words">
           {academicPeriod.name}
         </h2>
-        <p className="mt-1 text-muted">
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <CalendarIcon className="size-4 shrink-0" />
           {formatDateRange(academicPeriod.startsOn, academicPeriod.endsOn)}
         </p>
       </div>
       <ul className="divide-y divide-border">
-        {classes.map(({ id, name, section, scheduleNotes, subject }) => (
-          <li
+        {classes.map(({ id, ...classDetails }) => (
+          <ClassRow
             key={id}
-            className="grid gap-x-6 gap-y-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-2"
-          >
-            <div className="min-w-0">
-              <h3 className="font-medium break-words">{name}</h3>
-              {section && <p className="text-muted break-words">{section}</p>}
-            </div>
-            <div className="min-w-0">
-              <p className="break-words">
-                {subject.code
-                  ? `${subject.name} (${subject.code})`
-                  : subject.name}
-              </p>
-              {scheduleNotes && (
-                <p className="text-muted break-words">{scheduleNotes}</p>
-              )}
-            </div>
-          </li>
+            {...classDetails}
+            toneClassName={subjectTones.get(classDetails.subject.id)}
+          />
         ))}
       </ul>
-    </section>
+    </Card>
   );
 }
