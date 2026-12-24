@@ -1,14 +1,10 @@
 "use client";
 
 import { CalendarIcon } from "@/components/icons/calendar.icon";
-import { CheckIcon } from "@/components/icons/check.icon";
-import { ActionButton } from "@/components/ui/action-button.component";
 import { DialogForm } from "@/components/ui/dialog-form.component";
-import {
-  takeAttendance,
-  takeAttendanceOn,
-} from "@/features/attendance/actions/attendance.action";
+import { takeAttendanceOn } from "@/features/attendance/actions/attendance.action";
 import { DateField } from "@/features/attendance/components/date-field.component";
+import { TakeAttendanceButton } from "@/features/attendance/components/take-attendance-button.component";
 
 type TakeAttendanceProps = { classId: string; today: string };
 
@@ -31,13 +27,7 @@ export function TakeAttendance({ classId, today }: TakeAttendanceProps) {
           <DateField latest={today} errors={fieldErrors?.heldOn} />
         )}
       </DialogForm>
-      <ActionButton
-        pendingLabel="Opening…"
-        action={takeAttendance.bind(null, classId)}
-      >
-        <CheckIcon className="size-5 shrink-0" />
-        Take attendance
-      </ActionButton>
+      <TakeAttendanceButton classId={classId} />
     </>
   );
 }

@@ -16,6 +16,7 @@ export function ChangeDateForm({ target, heldOn, today }: ChangeDateFormProps) {
   return (
     <DialogForm
       title="Change the date"
+      variant="option"
       trigger={
         <>
           <CalendarIcon className="size-5 shrink-0" />

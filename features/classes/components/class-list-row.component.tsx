@@ -4,9 +4,10 @@ import { ButtonLink } from "@/components/ui/button-link.component";
 import { RowLink } from "@/components/ui/row-link.component";
 import { SubjectTile } from "@/features/classes/components/subject-tile.component";
 import type { Class } from "@/features/classes/types/class.type";
+import { formatCount } from "@/lib/format-count";
 
 export const CLASS_COLUMNS =
-  "@3xl:grid-cols-[minmax(0,5fr)_minmax(0,3fr)_minmax(0,4fr)_5.5rem_6.5rem]";
+  "@3xl:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_5rem_13.5rem]";
 
 type ClassListRowProps = Class & { toneClassName?: string };
 
@@ -21,6 +22,7 @@ export function ClassListRow({
   toneClassName,
 }: ClassListRowProps) {
   const path = `/classes/${id}`;
+  const subjectName = subject.name === name ? null : subject.name;
 
   return (
     <ListRow className={`@lg:grid-cols-[minmax(0,1fr)_auto] ${CLASS_COLUMNS}`}>
@@ -33,14 +35,24 @@ export function ClassListRow({
             </h3>
             {archivedAt && <Badge tone="neutral">Archived</Badge>}
           </div>
-          {section && <p className="break-words text-muted">{section}</p>}
+          <p className="break-words text-muted">
+            {section && (
+              <span className="font-medium text-foreground">{section}</span>
+            )}
+            {(subjectName || subject.code) && (
+              <>
+                {section && ", "}
+                <span className="sr-only">Subject: </span>
+                {[subjectName, subject.code].filter(Boolean).join(", ")}
+              </>
+            )}
+            <span className="@3xl:hidden">
+              {(section || subjectName || subject.code) && ", "}
+              {formatCount(studentCount, "student")}
+            </span>
+          </p>
         </div>
       </div>
-      <p className="min-w-0 pl-14 break-words text-muted @3xl:pl-0">
-        <span className="sr-only">Subject: </span>
-        <span className="@3xl:text-foreground">{subject.name}</span>{" "}
-        {subject.code && <span className="@3xl:block">{subject.code}</span>}
-      </p>
       <p className="min-w-0 pl-14 break-words text-muted empty:hidden @3xl:pl-0 @3xl:empty:block">
         {scheduleNotes && (
           <>
@@ -49,24 +61,32 @@ export function ClassListRow({
           </>
         )}
       </p>
-      <div className="-mb-2 flex gap-1 pl-11 @lg:col-start-2 @lg:row-span-3 @lg:row-start-1 @lg:mb-0 @3xl:contents">
+      <ButtonLink
+        href={`${path}/students`}
+        variant="quiet"
+        className="relative justify-self-end tabular-nums @max-3xl:hidden"
+      >
+        <span>
+          {studentCount}
+          <span className="sr-only">
+            {studentCount === 1 ? " student" : " students"} in {name}
+          </span>
+        </span>
+      </ButtonLink>
+      <div className="-mb-2 flex gap-x-1 pl-11 @lg:col-start-2 @lg:row-span-2 @lg:row-start-1 @lg:-mr-3 @lg:mb-0 @lg:pl-0 @3xl:col-start-auto @3xl:row-span-1 @3xl:row-start-auto @3xl:justify-self-end">
         <ButtonLink
-          href={`${path}/students`}
+          href={`${path}/attendance`}
           variant="quiet"
-          className="relative tabular-nums @3xl:justify-self-end"
+          className="relative"
         >
           <span>
-            {studentCount}
-            <span className="@3xl:sr-only">
-              {studentCount === 1 ? " student" : " students"}
-            </span>
-            <span className="sr-only"> in {name}</span>
+            Attendance<span className="sr-only"> of {name}</span>
           </span>
         </ButtonLink>
         <ButtonLink
           href={`${path}/gradebook`}
           variant="quiet"
-          className="relative @lg:-mr-3 @3xl:justify-self-end"
+          className="relative"
         >
           <span>
             Gradebook<span className="sr-only"> of {name}</span>

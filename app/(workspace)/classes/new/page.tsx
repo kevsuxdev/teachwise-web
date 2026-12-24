@@ -13,7 +13,10 @@ export default function NewClassPage({
 }: PageProps<"/classes/new">) {
   return (
     <PageMain>
-      <PageHeader title="Create a class" />
+      <PageHeader
+        back={{ href: "/classes", label: "Classes" }}
+        title="Create a class"
+      />
       <Card className="p-5 sm:p-6">
         <Suspense fallback={<FormSkeleton label="Loading the class form" />}>
           <NewClass searchParams={searchParams} />

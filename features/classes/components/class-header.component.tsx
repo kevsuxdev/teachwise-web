@@ -4,8 +4,9 @@ import { CalendarIcon } from "@/components/icons/calendar.icon";
 import { ClockIcon } from "@/components/icons/clock.icon";
 import { CopyIcon } from "@/components/icons/copy.icon";
 import { PencilIcon } from "@/components/icons/pencil.icon";
-import { PeopleIcon } from "@/components/icons/people.icon";
+import { BackLink } from "@/components/shared/back-link.component";
 import { DetailList } from "@/components/shared/detail-list.component";
+import { OptionsMenu } from "@/components/shared/options-menu.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { ActionButton } from "@/components/ui/action-button.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
@@ -13,43 +14,43 @@ import { ConfirmButton } from "@/components/ui/confirm-button.component";
 import { TabLink } from "@/components/ui/tab-link.component";
 import { setClassArchived } from "@/features/classes/actions/class.action";
 import { SubjectTile } from "@/features/classes/components/subject-tile.component";
-import {
-  getClass,
-  getClasses,
-} from "@/features/classes/services/class.service";
-import { getSubjectTones } from "@/features/classes/services/subject-tone.service";
+import { getClassTones } from "@/features/classes/services/class-tone.service";
+import { getClass } from "@/features/classes/services/class.service";
 import { requireRecordId } from "@/lib/record-id";
 
 type ClassHeaderProps = Pick<LayoutProps<"/classes/[classId]">, "params">;
 
 export async function ClassHeader({ params }: ClassHeaderProps) {
   const id = requireRecordId((await params).classId);
-  const [openClass, activeClasses] = await Promise.all([
+  const [openClass, classTones] = await Promise.all([
     getClass(id),
-    getClasses(),
+    getClassTones(),
   ]);
   const { name, section, scheduleNotes, subject, academicPeriod, archivedAt } =
     openClass;
-  const subjectTones = getSubjectTones([openClass, ...activeClasses.items]);
-  const subjectName = subject.code
-    ? `${subject.name} (${subject.code})`
-    : subject.name;
+  const subjectName =
+    subject.code && subject.name !== name
+      ? `${subject.name} (${subject.code})`
+      : (subject.code ?? subject.name);
 
   return (
     <>
+      <div className="lg:hidden">
+        <BackLink href="/classes">Classes</BackLink>
+      </div>
       <PageHeader
         title={name}
+        titleNote={section}
         icon={
           <SubjectTile
             name={subject.name}
-            toneClassName={subjectTones.get(subject.id)}
-            className="size-12 self-start text-base max-sm:hidden"
+            toneClassName={classTones.get(id)}
+            className="size-14 self-start rounded-xl text-lg max-sm:hidden"
           />
         }
         description={
           <DetailList
             details={[
-              { label: "Section", icon: <PeopleIcon />, value: section },
               { label: "Subject", icon: <BookIcon />, value: subjectName },
               {
                 label: "Academic period",
@@ -65,17 +66,18 @@ export async function ClassHeader({ params }: ClassHeaderProps) {
           />
         }
         action={
-          <div className="flex flex-wrap gap-3 max-sm:[&>*>svg]:hidden print:hidden">
-            <ButtonLink href={`/classes/${id}/edit`} variant="secondary">
+          <OptionsMenu label="Class options">
+            <ButtonLink href={`/classes/${id}/edit`} variant="option">
               <PencilIcon className="size-5 shrink-0" />
-              Edit
+              Edit class
             </ButtonLink>
-            <ButtonLink href={`/classes/new?from=${id}`} variant="secondary">
+            <ButtonLink href={`/classes/new?from=${id}`} variant="option">
               <CopyIcon className="size-5 shrink-0" />
               Copy to a new term
             </ButtonLink>
             {!archivedAt && (
               <ConfirmButton
+                variant="option"
                 title={`Archive ${name}?`}
                 description="It will be hidden from your dashboard and class list. Nothing is deleted, and you can restore it at any time."
                 confirmLabel="Archive class"
@@ -87,7 +89,7 @@ export async function ClassHeader({ params }: ClassHeaderProps) {
                 Archive
               </ConfirmButton>
             )}
-          </div>
+          </OptionsMenu>
         }
       />
       {archivedAt && (
@@ -104,7 +106,7 @@ export async function ClassHeader({ params }: ClassHeaderProps) {
       )}
       <nav
         aria-label="Class"
-        className="mb-6 flex gap-6 overflow-x-auto border-b border-border print:hidden"
+        className="mb-6 flex gap-2 overflow-x-auto border-b border-border max-sm:justify-between max-sm:*:text-[0.8125rem] sm:gap-6 print:hidden"
       >
         <TabLink href={`/classes/${id}`}>Overview</TabLink>
         <TabLink href={`/classes/${id}/gradebook`} includesSubpages>

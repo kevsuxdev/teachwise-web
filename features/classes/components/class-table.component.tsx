@@ -15,7 +15,6 @@ export function ClassTable({ classes, subjectTones, today }: ClassTableProps) {
     <>
       <ListColumns className={CLASS_COLUMNS}>
         <span className="pl-14">Class</span>
-        <span>Subject</span>
         <span>Schedule</span>
         <span className="justify-self-end pr-3">Students</span>
       </ListColumns>

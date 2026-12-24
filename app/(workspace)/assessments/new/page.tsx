@@ -12,7 +12,10 @@ export default function NewAssessmentPage({
 }: PageProps<"/assessments/new">) {
   return (
     <PageMain>
-      <PageHeader title="Add an assessment" />
+      <PageHeader
+        back={{ href: "/classes", label: "Classes" }}
+        title="Add an assessment"
+      />
       <Suspense fallback={<CardSkeleton label="Loading the assessment form" />}>
         <NewAssessment searchParams={searchParams} />
       </Suspense>

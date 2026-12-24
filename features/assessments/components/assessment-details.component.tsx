@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { CalendarIcon } from "@/components/icons/calendar.icon";
-import { ClassesIcon } from "@/components/icons/classes.icon";
 import { ClipboardIcon } from "@/components/icons/clipboard.icon";
 import { ListIcon } from "@/components/icons/list.icon";
 import { PlusIcon } from "@/components/icons/plus.icon";
@@ -15,7 +14,6 @@ import { ButtonLink } from "@/components/ui/button-link.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
-import { TextLink } from "@/components/ui/text-link.component";
 import { removeAssessment } from "@/features/assessments/actions/assessment.action";
 import { AssessmentEditor } from "@/features/assessments/components/assessment-editor.component";
 import { AssessmentProgress } from "@/features/assessments/components/assessment-progress.component";
@@ -24,7 +22,7 @@ import {
   getAssessment,
   getScores,
 } from "@/features/assessments/services/assessment.service";
-import { getClassLabel } from "@/features/classes/services/class-label.service";
+import { ClassTag } from "@/features/classes/components/class-tag.component";
 import { getGradingSetup } from "@/features/gradebook/services/gradebook.service";
 import { AttachedResources } from "@/features/resources/components/attached-resources.component";
 import { formatDate } from "@/lib/format-date";
@@ -56,19 +54,11 @@ export async function AssessmentDetails({
   return (
     <>
       <PageHeader
+        back={{ href: classPath, label: <ClassTag {...assessedClass} /> }}
         title={title}
         description={
           <DetailList
             details={[
-              {
-                label: "Class",
-                icon: <ClassesIcon />,
-                value: (
-                  <TextLink href={classPath}>
-                    {getClassLabel(assessedClass)}
-                  </TextLink>
-                ),
-              },
               {
                 label: "Category",
                 icon: <ListIcon />,

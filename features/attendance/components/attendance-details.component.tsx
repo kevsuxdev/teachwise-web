@@ -5,6 +5,7 @@ import { QrCodeIcon } from "@/components/icons/qr-code.icon";
 import { TrashIcon } from "@/components/icons/trash.icon";
 import { BackLink } from "@/components/shared/back-link.component";
 import { EmptyMessage } from "@/components/shared/empty-message.component";
+import { OptionsMenu } from "@/components/shared/options-menu.component";
 import { Pagination } from "@/components/shared/pagination.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { Card } from "@/components/ui/card.component";
@@ -76,18 +77,20 @@ export async function AttendanceDetails({
                 QR check-in
               </OpenCheckInForm>
             ))}
-          <ChangeDateForm target={target} heldOn={heldOn} today={today} />
-          <ConfirmButton
-            variant="secondary-danger"
-            title={`Delete attendance for ${date}?`}
-            description="Every mark and note for this date will be deleted for good. This can’t be undone."
-            confirmLabel="Delete attendance"
-            pendingLabel="Deleting…"
-            action={removeAttendance.bind(null, target)}
-          >
-            <TrashIcon className="size-5 shrink-0" />
-            Delete
-          </ConfirmButton>
+          <OptionsMenu>
+            <ChangeDateForm target={target} heldOn={heldOn} today={today} />
+            <ConfirmButton
+              variant="option-danger"
+              title={`Delete attendance for ${date}?`}
+              description="Every mark and note for this date will be deleted for good. This can’t be undone."
+              confirmLabel="Delete attendance"
+              pendingLabel="Deleting…"
+              action={removeAttendance.bind(null, target)}
+            >
+              <TrashIcon className="size-5 shrink-0" />
+              Delete
+            </ConfirmButton>
+          </OptionsMenu>
         </div>
       </div>
       <Card>
