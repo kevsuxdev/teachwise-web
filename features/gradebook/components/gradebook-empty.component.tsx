@@ -1,3 +1,4 @@
+import { PlusIcon } from "@/components/icons/plus.icon";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { createRecordPath } from "@/lib/create-record-path";
 
@@ -16,10 +17,12 @@ export function GradebookEmpty({ classId, hasStudents }: GradebookEmptyProps) {
           href={createRecordPath("/assessments/new", classId)}
           variant="secondary"
         >
+          <PlusIcon className="size-5 shrink-0" />
           Add an assessment
         </ButtonLink>
       ) : (
         <ButtonLink href={`/classes/${classId}/students`} variant="secondary">
+          <PlusIcon className="size-5 shrink-0" />
           Add students
         </ButtonLink>
       )}

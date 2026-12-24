@@ -6,7 +6,7 @@ import {
 
 const CHOSEN_CLASS_NAMES: Record<AttendanceStatus, string> = {
   present: "has-checked:bg-success-surface has-checked:text-success",
-  late: "has-checked:bg-surface has-checked:text-link",
+  late: "has-checked:bg-warning-surface has-checked:text-warning",
   absent: "has-checked:bg-danger-surface has-checked:text-danger",
   excused: "has-checked:bg-surface has-checked:text-link",
 };

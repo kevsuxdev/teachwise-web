@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { SlidersIcon } from "@/components/icons/sliders.icon";
 import { ListSkeleton } from "@/components/shared/list-skeleton.component";
 import { PageActions } from "@/components/shared/page-actions.component";
 import { PageHeader } from "@/components/shared/page-header.component";
@@ -18,6 +19,7 @@ export default function ClassesPage({ searchParams }: PageProps<"/classes">) {
         action={
           <PageActions>
             <ButtonLink href="/classes/setup" variant="secondary">
+              <SlidersIcon className="size-5 shrink-0" />
               Subjects and periods
             </ButtonLink>
             <CreateClassLink />

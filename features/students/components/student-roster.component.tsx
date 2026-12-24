@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 import { AccountIcon } from "@/components/icons/account.icon";
+import { DownloadIcon } from "@/components/icons/download.icon";
+import { UploadIcon } from "@/components/icons/upload.icon";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { EmptyMessage } from "@/components/shared/empty-message.component";
 import { ListCard } from "@/components/shared/list-card.component";
@@ -61,10 +63,12 @@ export async function StudentRoster({
                 href={`${path}/export`}
                 className={getButtonClassName("quiet")}
               >
+                <DownloadIcon className="size-5 shrink-0" />
                 Download CSV
               </a>
             )}
             <ButtonLink href={`${path}/import`} variant="secondary">
+              <UploadIcon className="size-5 shrink-0" />
               Import a class list
             </ButtonLink>
           </div>

@@ -44,7 +44,7 @@ export function StudentList({ classId, students }: StudentListProps) {
               </div>
               <div className="relative -mr-3 justify-self-end">
                 <ConfirmButton
-                  variant="quiet"
+                  variant="quiet-danger"
                   label={`Remove ${firstName} ${lastName}`}
                   title={`Remove ${firstName} ${lastName}?`}
                   description="They will leave this class list. If they have scores or attendance, those are kept and you can put them back later."

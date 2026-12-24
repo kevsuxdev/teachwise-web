@@ -1,5 +1,6 @@
 "use client";
 
+import { CalendarIcon } from "@/components/icons/calendar.icon";
 import { DialogForm } from "@/components/ui/dialog-form.component";
 import { changeDate } from "@/features/attendance/actions/attendance.action";
 import { DateField } from "@/features/attendance/components/date-field.component";
@@ -15,7 +16,12 @@ export function ChangeDateForm({ target, heldOn, today }: ChangeDateFormProps) {
   return (
     <DialogForm
       title="Change the date"
-      trigger="Change date"
+      trigger={
+        <>
+          <CalendarIcon className="size-5 shrink-0" />
+          Change date
+        </>
+      }
       submitLabel="Save date"
       action={changeDate.bind(null, target)}
     >

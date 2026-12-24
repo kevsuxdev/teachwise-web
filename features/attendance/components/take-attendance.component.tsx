@@ -1,5 +1,7 @@
 "use client";
 
+import { CalendarIcon } from "@/components/icons/calendar.icon";
+import { CheckIcon } from "@/components/icons/check.icon";
 import { ActionButton } from "@/components/ui/action-button.component";
 import { DialogForm } from "@/components/ui/dialog-form.component";
 import {
@@ -15,7 +17,12 @@ export function TakeAttendance({ classId, today }: TakeAttendanceProps) {
     <>
       <DialogForm
         title="Attendance for another date"
-        trigger="Another date"
+        trigger={
+          <>
+            <CalendarIcon className="size-5 shrink-0" />
+            Another date
+          </>
+        }
         submitLabel="Take attendance"
         pendingLabel="Opening…"
         action={takeAttendanceOn.bind(null, classId)}
@@ -28,6 +35,7 @@ export function TakeAttendance({ classId, today }: TakeAttendanceProps) {
         pendingLabel="Opening…"
         action={takeAttendance.bind(null, classId)}
       >
+        <CheckIcon className="size-5 shrink-0" />
         Take attendance
       </ActionButton>
     </>

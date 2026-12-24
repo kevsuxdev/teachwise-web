@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 import { CalendarIcon } from "@/components/icons/calendar.icon";
+import { DownloadIcon } from "@/components/icons/download.icon";
+import { PlusIcon } from "@/components/icons/plus.icon";
 import { EmptyMessage } from "@/components/shared/empty-message.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { getButtonClassName } from "@/components/ui/button.component";
@@ -46,6 +48,7 @@ export async function ClassAttendance({
           text="Add the students of this class, then take their attendance here."
         >
           <ButtonLink href={`/classes/${classId}/students`} variant="secondary">
+            <PlusIcon className="size-5 shrink-0" />
             Add students
           </ButtonLink>
         </EmptyMessage>
@@ -76,6 +79,7 @@ export async function ClassAttendance({
           href={`${getAttendancePath(classId)}/export`}
           className={getButtonClassName("secondary")}
         >
+          <DownloadIcon className="size-5 shrink-0" />
           Download CSV
         </a>
         <TakeAttendance classId={classId} today={today} />

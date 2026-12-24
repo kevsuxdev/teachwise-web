@@ -1,3 +1,4 @@
+import { AlertIcon } from "@/components/icons/alert.icon";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { getStudentGradebook } from "@/features/gradebook/services/gradebook.service";
@@ -28,9 +29,12 @@ export async function StudentResults({
     <Card className="print:break-inside-avoid print:border-0">
       <CardHeader title="Results over time" />
       {studentReport && studentReport.signals.length > 0 && (
-        <div className="border-b border-border bg-surface px-5 py-3.5 text-sm sm:px-6">
-          <h3 className="mb-0.5 font-medium">Worth a check</h3>
-          <SignalList report={studentReport} rules={report.rules} />
+        <div className="flex gap-2.5 border-b border-border bg-warning-surface px-5 py-3.5 text-sm sm:px-6">
+          <AlertIcon className="size-5 shrink-0 text-warning" />
+          <div className="min-w-0">
+            <h3 className="mb-0.5 font-medium">Worth a check</h3>
+            <SignalList report={studentReport} rules={report.rules} />
+          </div>
         </div>
       )}
       {resultCount < MIN_RESULT_COUNT ? (

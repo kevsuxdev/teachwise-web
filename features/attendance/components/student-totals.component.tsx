@@ -11,7 +11,7 @@ type StudentTotalsProps = { classId: string; students: StudentAttendance[] };
 
 export function StudentTotals({ classId, students }: StudentTotalsProps) {
   return (
-    <ListCard toolbar={<CardHeader title="By student" />}>
+    <ListCard header={<CardHeader title="By student" />}>
       <ul className="divide-y divide-border">
         {students.map(({ student, rate, ...counts }) => (
           <ListRow key={student.id} className="grid-cols-[minmax(0,1fr)_auto]">

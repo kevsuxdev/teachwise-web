@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ScoreStatus } from "@/features/assessments/types/assessment.type";
 import { GradeValue } from "@/features/gradebook/components/grade-value.component";
 import type { AssessmentGroup } from "@/features/gradebook/services/assessment-group.service";
 import { describeScore } from "@/features/gradebook/services/score-description.service";
@@ -7,6 +8,13 @@ import type {
   StudentGrades,
 } from "@/features/gradebook/types/gradebook.type";
 import { formatDate } from "@/lib/format-date";
+
+const SCORE_CLASS_NAMES: Record<ScoreStatus, string> = {
+  scored: "font-medium",
+  missing: "text-warning",
+  exempt: "text-muted",
+  ungraded: "text-muted",
+};
 
 type StudentScoreGroupProps = {
   group: AssessmentGroup;
@@ -69,7 +77,9 @@ export function StudentScoreGroup({
                     {formatDate(heldOn)}
                   </span>
                 </p>
-                <p className="shrink-0 text-right text-sm tabular-nums">
+                <p
+                  className={`shrink-0 text-right text-sm tabular-nums ${SCORE_CLASS_NAMES[recorded?.status ?? "ungraded"]}`}
+                >
                   {describeScore(recorded, maxScore, setup.missingScoreRule)}
                 </p>
               </li>

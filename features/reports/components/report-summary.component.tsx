@@ -1,3 +1,4 @@
+import { DownloadIcon } from "@/components/icons/download.icon";
 import { PrintButton } from "@/components/shared/print-button.component";
 import { getButtonClassName } from "@/components/ui/button.component";
 import { Card } from "@/components/ui/card.component";
@@ -27,6 +28,7 @@ export function ReportSummary({
             aria-label="Download CSV of student results"
             className={getButtonClassName("secondary")}
           >
+            <DownloadIcon className="size-5 shrink-0" />
             Download CSV
           </a>
           <PrintButton />
@@ -55,7 +57,11 @@ export function ReportSummary({
         >
           <GradeValue grade={highest} />
         </StatTile>
-        <StatTile label="Students to check" note="Based on your rules">
+        <StatTile
+          label="Students to check"
+          note="Based on your rules"
+          needsAttention={checkCount > 0}
+        >
           {checkCount}
         </StatTile>
       </dl>

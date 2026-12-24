@@ -17,7 +17,9 @@ export function ScoreValue({
   return status === "scored" ? (
     score
   ) : (
-    <span className="text-xs text-muted">
+    <span
+      className={`text-xs ${status === "missing" ? "font-medium text-warning" : "text-muted"}`}
+    >
       {getScoreText({ status, score })}
     </span>
   );

@@ -1,4 +1,5 @@
 import { CalendarIcon } from "@/components/icons/calendar.icon";
+import { PlusIcon } from "@/components/icons/plus.icon";
 import { EmptyMessage } from "@/components/shared/empty-message.component";
 import { ListCard } from "@/components/shared/list-card.component";
 import { ListColumns } from "@/components/shared/list-columns.component";
@@ -22,9 +23,12 @@ export async function AcademicPeriodList() {
 
   return (
     <ListCard
-      toolbar={
+      header={
         <CardHeader title="Academic periods">
-          <AcademicPeriodForm>Add a period</AcademicPeriodForm>
+          <AcademicPeriodForm>
+            <PlusIcon className="size-5 shrink-0" />
+            Add a period
+          </AcademicPeriodForm>
         </CardHeader>
       }
     >

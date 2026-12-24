@@ -1,10 +1,10 @@
 import { Suspense } from "react";
+import { BackLink } from "@/components/shared/back-link.component";
 import { CardSkeleton } from "@/components/shared/card-skeleton.component";
 import { PageColumns } from "@/components/shared/page-columns.component";
 import { ActionButton } from "@/components/ui/action-button.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
-import { TextLink } from "@/components/ui/text-link.component";
 import { StudentHistoryCard } from "@/features/attendance/components/student-history-card.component";
 import { StudentGrade } from "@/features/gradebook/components/student-grade.component";
 import { StudentResults } from "@/features/reports/components/student-results.component";
@@ -28,9 +28,7 @@ export async function StudentProfile({ params }: StudentProfileProps) {
 
   return (
     <>
-      <p className="mb-4 text-sm print:hidden">
-        <TextLink href={`/classes/${classId}/students`}>All students</TextLink>
-      </p>
+      <BackLink href={`/classes/${classId}/students`}>All students</BackLink>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h2 className="min-w-0 text-xl font-semibold tracking-tight break-words">
           {getListedName(student)}

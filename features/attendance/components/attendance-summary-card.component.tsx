@@ -21,7 +21,7 @@ export function AttendanceSummaryCard({
   return (
     <Card className="overflow-hidden">
       <CardHeader title="Attendance">
-        <div className="flex flex-wrap gap-3 py-1">{children}</div>
+        <div className="flex flex-wrap gap-2 py-1 sm:gap-3">{children}</div>
       </CardHeader>
       <dl className="grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
         <StatTile label="Attendance rate" note="Late counts as present">

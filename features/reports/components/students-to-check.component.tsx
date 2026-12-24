@@ -31,7 +31,7 @@ export function StudentsToCheck({
 
   return (
     <ListCard
-      toolbar={
+      header={
         <>
           <CardHeader title="Students to check">
             <div className="py-1 print:hidden">
@@ -71,7 +71,9 @@ export function StudentsToCheck({
                 <div className="col-span-2 row-start-2 min-w-0 text-muted @3xl:col-span-1 @3xl:row-start-auto">
                   <SignalList report={report} rules={rules} />
                 </div>
-                <p className="text-right font-medium tabular-nums">
+                <p
+                  className={`text-right font-medium tabular-nums ${report.grade !== null && report.grade < rules.passingGrade ? "text-danger" : ""}`}
+                >
                   <GradeValue
                     grade={report.grade}
                     isComplete={report.isComplete}

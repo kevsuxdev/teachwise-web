@@ -1,6 +1,7 @@
 import { ListCard } from "@/components/shared/list-card.component";
 import { ListRow } from "@/components/shared/list-row.component";
 import { Pagination } from "@/components/shared/pagination.component";
+import { Badge } from "@/components/ui/badge.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { RowLink } from "@/components/ui/row-link.component";
 import {
@@ -26,7 +27,7 @@ export function SessionList({
   pageSize,
 }: SessionListProps) {
   return (
-    <ListCard toolbar={<CardHeader title="By date" />}>
+    <ListCard header={<CardHeader title="By date" />}>
       <ul className="divide-y divide-border">
         {items.map((session) => {
           const unmarkedCount = countUnmarked(session);
@@ -47,9 +48,11 @@ export function SessionList({
                 </p>
               </div>
               <p className="text-right text-muted tabular-nums">
-                {unmarkedCount > 0
-                  ? `${unmarkedCount} not marked`
-                  : "All marked"}
+                {unmarkedCount > 0 ? (
+                  <Badge tone="warning">{unmarkedCount} not marked</Badge>
+                ) : (
+                  "All marked"
+                )}
               </p>
             </ListRow>
           );

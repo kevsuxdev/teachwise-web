@@ -1,5 +1,6 @@
 import { ListCard } from "@/components/shared/list-card.component";
 import { ListRow } from "@/components/shared/list-row.component";
+import { Badge } from "@/components/ui/badge.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { RowLink } from "@/components/ui/row-link.component";
 import { AttendanceRate } from "@/features/attendance/components/attendance-rate.component";
@@ -12,6 +13,11 @@ import { getStudentHistory } from "@/features/attendance/services/attendance.ser
 import { STATUS_LABELS } from "@/features/attendance/types/attendance.type";
 
 const SHOWN_DAYS = 10;
+const STATUS_TONES = {
+  late: "warning",
+  absent: "danger",
+  excused: "neutral",
+} as const;
 
 type StudentHistoryCardProps = { classId: string; studentId: string };
 
@@ -27,7 +33,7 @@ export async function StudentHistoryCard({
 
   return (
     <ListCard
-      toolbar={
+      header={
         <CardHeader title="Attendance">
           <p className="text-lg font-semibold tabular-nums">
             <AttendanceRate rate={totals.rate} />
@@ -59,14 +65,14 @@ export async function StudentHistoryCard({
                   </h3>
                   {note && <p className="break-words text-muted">{note}</p>}
                 </div>
-                <p
-                  className={
-                    status === "absent"
-                      ? "font-medium text-danger"
-                      : "text-muted"
-                  }
-                >
-                  {STATUS_LABELS[status]}
+                <p className="text-muted">
+                  {status === "present" ? (
+                    STATUS_LABELS[status]
+                  ) : (
+                    <Badge tone={STATUS_TONES[status]}>
+                      {STATUS_LABELS[status]}
+                    </Badge>
+                  )}
                 </p>
               </ListRow>
             ))}

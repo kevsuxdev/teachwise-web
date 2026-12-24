@@ -1,5 +1,6 @@
 "use client";
 
+import { SlidersIcon } from "@/components/icons/sliders.icon";
 import { DialogForm } from "@/components/ui/dialog-form.component";
 import { TextField } from "@/components/ui/text-field.component";
 import { saveReportRules } from "@/features/reports/actions/report-rules.action";
@@ -11,7 +12,12 @@ export function ReportRulesForm({ classId, rules }: ReportRulesFormProps) {
   return (
     <DialogForm
       title="Rules for this class"
-      trigger="Change rules"
+      trigger={
+        <>
+          <SlidersIcon className="size-5 shrink-0" />
+          Change rules
+        </>
+      }
       variant="secondary"
       submitLabel="Save rules"
       action={saveReportRules.bind(null, classId)}

@@ -31,8 +31,8 @@ export function StudentForm({ classId, hasStudents }: StudentFormProps) {
 
   return (
     <details open={isOpenAtFirst} className="group/add border-b border-border">
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-5 py-3 text-sm font-medium transition-colors hover:bg-surface/60 focus-visible:-outline-offset-2! sm:px-6 [&::-webkit-details-marker]:hidden">
-        <ChevronDownIcon className="size-5 -rotate-90 text-muted transition-transform group-open/add:rotate-0" />
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-5 py-3 text-sm font-medium text-link transition-colors hover:bg-surface/60 focus-visible:-outline-offset-2! sm:px-6 [&::-webkit-details-marker]:hidden">
+        <ChevronDownIcon className="size-5 -rotate-90 transition-transform group-open/add:rotate-0" />
         Add a student
       </summary>
       <form

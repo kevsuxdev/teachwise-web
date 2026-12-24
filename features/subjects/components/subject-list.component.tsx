@@ -1,4 +1,5 @@
 import { BookIcon } from "@/components/icons/book.icon";
+import { PlusIcon } from "@/components/icons/plus.icon";
 import { EmptyMessage } from "@/components/shared/empty-message.component";
 import { ListCard } from "@/components/shared/list-card.component";
 import { ListColumns } from "@/components/shared/list-columns.component";
@@ -16,9 +17,12 @@ export async function SubjectList() {
 
   return (
     <ListCard
-      toolbar={
+      header={
         <CardHeader title="Subjects">
-          <SubjectForm>Add a subject</SubjectForm>
+          <SubjectForm>
+            <PlusIcon className="size-5 shrink-0" />
+            Add a subject
+          </SubjectForm>
         </CardHeader>
       }
     >

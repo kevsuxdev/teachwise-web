@@ -1,4 +1,7 @@
 import { redirect } from "next/navigation";
+import { AlertIcon } from "@/components/icons/alert.icon";
+import { DownloadIcon } from "@/components/icons/download.icon";
+import { SlidersIcon } from "@/components/icons/sliders.icon";
 import { Pagination } from "@/components/shared/pagination.component";
 import { PrintButton } from "@/components/shared/print-button.component";
 import { getButtonClassName } from "@/components/ui/button.component";
@@ -46,6 +49,7 @@ export async function Gradebook({ params, searchParams }: GradebookProps) {
       <CardHeader title="Grades">
         <div className="flex flex-wrap gap-3 py-1 print:hidden">
           <ButtonLink href={`${path}/setup`} variant="secondary">
+            <SlidersIcon className="size-5 shrink-0" />
             Grading setup
           </ButtonLink>
           {!isEmpty && (
@@ -54,6 +58,7 @@ export async function Gradebook({ params, searchParams }: GradebookProps) {
                 href={`${path}/export`}
                 className={getButtonClassName("secondary")}
               >
+                <DownloadIcon className="size-5 shrink-0" />
                 Download CSV
               </a>
               <PrintButton />
@@ -71,11 +76,15 @@ export async function Gradebook({ params, searchParams }: GradebookProps) {
         </TextLink>
       </p>
       {uncountedCount > 0 && (
-        <p className="border-b border-border bg-surface px-5 py-3 text-sm sm:px-6">
-          {formatCount(uncountedCount, "assessment has", "assessments have")} no
-          category, so {uncountedCount === 1 ? "it doesn’t" : "they don’t"}{" "}
-          count in these grades. Open the assessment and choose Edit to add one.
-        </p>
+        <div className="flex gap-2.5 border-b border-border bg-warning-surface px-5 py-3 text-sm sm:px-6">
+          <AlertIcon className="size-5 shrink-0 text-warning" />
+          <p>
+            {formatCount(uncountedCount, "assessment has", "assessments have")}{" "}
+            no category, so {uncountedCount === 1 ? "it doesn’t" : "they don’t"}{" "}
+            count in these grades. Open the assessment and choose Edit to add
+            one.
+          </p>
+        </div>
       )}
       {isEmpty ? (
         <GradebookEmpty classId={classId} hasStudents={total > 0} />

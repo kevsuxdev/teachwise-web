@@ -1,3 +1,4 @@
+import { DownloadIcon } from "@/components/icons/download.icon";
 import { ListCard } from "@/components/shared/list-card.component";
 import { ListColumns } from "@/components/shared/list-columns.component";
 import { getButtonClassName } from "@/components/ui/button.component";
@@ -26,7 +27,7 @@ export function AssessmentResults({
 }: AssessmentResultsProps) {
   return (
     <ListCard
-      toolbar={
+      header={
         <>
           <CardHeader title="Assessments">
             <a
@@ -34,6 +35,7 @@ export function AssessmentResults({
               aria-label="Download CSV of assessment results"
               className={`${getButtonClassName("secondary")} my-1 print:hidden`}
             >
+              <DownloadIcon className="size-5 shrink-0" />
               Download CSV
             </a>
           </CardHeader>

@@ -1,18 +1,36 @@
+import { ArchiveIcon } from "@/components/icons/archive.icon";
+import { BookIcon } from "@/components/icons/book.icon";
+import { CalendarIcon } from "@/components/icons/calendar.icon";
+import { ClockIcon } from "@/components/icons/clock.icon";
+import { CopyIcon } from "@/components/icons/copy.icon";
+import { PencilIcon } from "@/components/icons/pencil.icon";
+import { PeopleIcon } from "@/components/icons/people.icon";
+import { DetailList } from "@/components/shared/detail-list.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { ActionButton } from "@/components/ui/action-button.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
 import { TabLink } from "@/components/ui/tab-link.component";
 import { setClassArchived } from "@/features/classes/actions/class.action";
-import { getClass } from "@/features/classes/services/class.service";
+import { SubjectTile } from "@/features/classes/components/subject-tile.component";
+import {
+  getClass,
+  getClasses,
+} from "@/features/classes/services/class.service";
+import { getSubjectTones } from "@/features/classes/services/subject-tone.service";
 import { requireRecordId } from "@/lib/record-id";
 
 type ClassHeaderProps = Pick<LayoutProps<"/classes/[classId]">, "params">;
 
 export async function ClassHeader({ params }: ClassHeaderProps) {
   const id = requireRecordId((await params).classId);
+  const [openClass, activeClasses] = await Promise.all([
+    getClass(id),
+    getClasses(),
+  ]);
   const { name, section, scheduleNotes, subject, academicPeriod, archivedAt } =
-    await getClass(id);
+    openClass;
+  const subjectTones = getSubjectTones([openClass, ...activeClasses.items]);
   const subjectName = subject.code
     ? `${subject.name} (${subject.code})`
     : subject.name;
@@ -21,15 +39,39 @@ export async function ClassHeader({ params }: ClassHeaderProps) {
     <>
       <PageHeader
         title={name}
-        description={[section, subjectName, academicPeriod.name, scheduleNotes]
-          .filter(Boolean)
-          .join(", ")}
+        icon={
+          <SubjectTile
+            name={subject.name}
+            toneClassName={subjectTones.get(subject.id)}
+            className="size-12 self-start text-base max-sm:hidden"
+          />
+        }
+        description={
+          <DetailList
+            details={[
+              { label: "Section", icon: <PeopleIcon />, value: section },
+              { label: "Subject", icon: <BookIcon />, value: subjectName },
+              {
+                label: "Academic period",
+                icon: <CalendarIcon />,
+                value: academicPeriod.name,
+              },
+              {
+                label: "Schedule",
+                icon: <ClockIcon />,
+                value: scheduleNotes,
+              },
+            ]}
+          />
+        }
         action={
-          <div className="flex flex-wrap gap-3 print:hidden">
+          <div className="flex flex-wrap gap-3 max-sm:[&>*>svg]:hidden print:hidden">
             <ButtonLink href={`/classes/${id}/edit`} variant="secondary">
+              <PencilIcon className="size-5 shrink-0" />
               Edit
             </ButtonLink>
             <ButtonLink href={`/classes/new?from=${id}`} variant="secondary">
+              <CopyIcon className="size-5 shrink-0" />
               Copy to a new term
             </ButtonLink>
             {!archivedAt && (
@@ -41,6 +83,7 @@ export async function ClassHeader({ params }: ClassHeaderProps) {
                 pendingLabel="Archiving…"
                 action={setClassArchived.bind(null, id, true)}
               >
+                <ArchiveIcon className="size-5 shrink-0" />
                 Archive
               </ConfirmButton>
             )}

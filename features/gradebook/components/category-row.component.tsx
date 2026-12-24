@@ -59,7 +59,7 @@ export function CategoryRow({
           </span>
         </div>
         <Button
-          variant="quiet"
+          variant="quiet-danger"
           aria-label={`Remove ${name || `category ${position}`}`}
           onClick={onRemove}
         >
