@@ -1,6 +1,6 @@
 import { BookIcon } from "@/components/icons/book.icon";
 import { Card } from "@/components/ui/card.component";
-import { CreateClassLink } from "@/features/dashboard/components/create-class-link.component";
+import { CreateClassLink } from "@/features/classes/components/create-class-link.component";
 
 export function NoClasses({ firstName }: { firstName: string }) {
   return (

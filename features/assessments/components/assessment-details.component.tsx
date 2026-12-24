@@ -1,0 +1,96 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { PageHeader } from "@/components/shared/page-header.component";
+import { Pagination } from "@/components/shared/pagination.component";
+import { ButtonLink } from "@/components/ui/button-link.component";
+import { Card } from "@/components/ui/card.component";
+import { CardHeader } from "@/components/ui/card-header.component";
+import { ConfirmButton } from "@/components/ui/confirm-button.component";
+import { removeAssessment } from "@/features/assessments/actions/assessment.action";
+import { AssessmentProgress } from "@/features/assessments/components/assessment-progress.component";
+import { ScoreForm } from "@/features/assessments/components/score-form.component";
+import {
+  getAssessment,
+  getScores,
+} from "@/features/assessments/services/assessment.service";
+import { getClassLabel } from "@/features/classes/services/class-label.service";
+import { formatDate } from "@/lib/format-date";
+import { parsePageNumber } from "@/lib/page";
+import { requireRecordId } from "@/lib/record-id";
+
+type AssessmentDetailsProps = PageProps<"/assessments/[assessmentId]">;
+
+export async function AssessmentDetails({
+  params,
+  searchParams,
+}: AssessmentDetailsProps) {
+  const id = requireRecordId((await params).assessmentId);
+  const page = parsePageNumber((await searchParams).page);
+  const [assessment, scores] = await Promise.all([
+    getAssessment(id),
+    getScores(id, page),
+  ]);
+
+  if (scores.items.length === 0 && page > 1) {
+    redirect(`/assessments/${id}`);
+  }
+
+  const { title, heldOn, maxScore, class: assessedClass } = assessment;
+  const classPath = `/classes/${assessedClass.id}`;
+
+  return (
+    <>
+      <PageHeader
+        title={title}
+        description={
+          <>
+            <Link
+              href={classPath}
+              className="rounded-sm font-medium text-link underline decoration-link/35 underline-offset-4 hover:decoration-current"
+            >
+              {getClassLabel(assessedClass)}
+            </Link>
+            , {formatDate(heldOn)}, out of {maxScore}
+          </>
+        }
+        action={
+          assessment.recordedCount === 0 && (
+            <ConfirmButton
+              title={`Delete ${title}?`}
+              description="This assessment has no scores yet. Deleting it can’t be undone."
+              confirmLabel="Delete assessment"
+              pendingLabel="Deleting…"
+              action={removeAssessment.bind(null, id, assessedClass.id)}
+            >
+              Delete
+            </ConfirmButton>
+          )
+        }
+      />
+      <Card className="max-w-3xl">
+        <CardHeader title="Scores">
+          <p className="text-sm text-muted">
+            <AssessmentProgress {...assessment} />
+          </p>
+        </CardHeader>
+        {scores.items.length === 0 ? (
+          <div className="flex flex-col items-start gap-4 px-5 py-6 sm:px-6">
+            <p className="text-muted">
+              Add the students of this class, then enter their scores here.
+            </p>
+            <ButtonLink href={classPath} variant="secondary">
+              Add students
+            </ButtonLink>
+          </div>
+        ) : (
+          <ScoreForm key={page} assessmentId={id} scores={scores.items} />
+        )}
+        <Pagination
+          path={`/assessments/${id}`}
+          page={page}
+          total={scores.total}
+        />
+      </Card>
+    </>
+  );
+}

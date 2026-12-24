@@ -3,6 +3,8 @@ import type { Subject } from "@/features/subjects/types/subject.type";
 
 export const NEW_RECORD = "new";
 
+export type ClassSummary = Pick<Class, "id" | "name" | "section">;
+
 export type Class = {
   id: string;
   name: string;
