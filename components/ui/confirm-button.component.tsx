@@ -1,23 +1,23 @@
 "use client";
 
-import {
-  useActionState,
-  useId,
-  useLayoutEffect,
-  useRef,
-  type ReactNode,
-} from "react";
-import { Button, type ButtonVariant } from "@/components/ui/button.component";
+import { useActionState, type ReactNode } from "react";
+import type { ButtonVariant } from "@/components/ui/button.component";
+import { DialogActions } from "@/components/ui/dialog-actions.component";
+import { DialogButton } from "@/components/ui/dialog-button.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { INITIAL_FORM_STATE, type FormState } from "@/lib/form-state";
 
-type ConfirmButtonProps = {
-  title: string;
+type ConfirmFormProps = {
   description: string;
   confirmLabel: string;
   pendingLabel: string;
+  confirmVariant?: ButtonVariant;
   action: () => Promise<FormState>;
+};
+
+type ConfirmButtonProps = ConfirmFormProps & {
+  title: string;
   variant?: ButtonVariant;
   label?: string;
   children: ReactNode;
@@ -25,60 +25,50 @@ type ConfirmButtonProps = {
 
 export function ConfirmButton({
   title,
+  variant,
+  label,
+  children,
+  ...formProps
+}: ConfirmButtonProps) {
+  return (
+    <DialogButton
+      title={title}
+      variant={variant}
+      label={label}
+      trigger={children}
+    >
+      {(close) => <ConfirmForm {...formProps} onClose={close} />}
+    </DialogButton>
+  );
+}
+
+function ConfirmForm({
   description,
   confirmLabel,
   pendingLabel,
+  confirmVariant = "danger",
   action,
-  variant = "secondary",
-  label,
-  children,
-}: ConfirmButtonProps) {
-  const titleId = useId();
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [state, formAction] = useActionState(action, INITIAL_FORM_STATE);
+  onClose,
+}: ConfirmFormProps & { onClose: () => void }) {
+  const [state, formAction] = useActionState(async () => {
+    const next = await action();
 
-  useLayoutEffect(() => {
-    const dialog = dialogRef.current;
-    return () => dialog?.close();
-  }, []);
+    if (next.status === "success") {
+      onClose();
+    }
+
+    return next;
+  }, INITIAL_FORM_STATE);
 
   return (
-    <>
-      <Button
-        variant={variant}
-        aria-label={label}
-        onClick={() => dialogRef.current?.showModal()}
-      >
-        {children}
-      </Button>
-      <dialog
-        ref={dialogRef}
-        aria-labelledby={titleId}
-        className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl border border-border bg-card p-6 text-left text-foreground backdrop:bg-black/50"
-      >
-        <h2 id={titleId} className="text-lg font-semibold break-words">
-          {title}
-        </h2>
-        <p className="mt-2 text-pretty whitespace-normal text-muted">
-          {description}
-        </p>
-        <form action={formAction} className="mt-6 flex flex-col gap-4">
-          {state.message && (
-            <FormMessage tone="error">{state.message}</FormMessage>
-          )}
-          <div className="flex flex-wrap justify-end gap-3">
-            <Button
-              variant="secondary"
-              onClick={() => dialogRef.current?.close()}
-            >
-              Cancel
-            </Button>
-            <SubmitButton variant="danger" pendingLabel={pendingLabel}>
-              {confirmLabel}
-            </SubmitButton>
-          </div>
-        </form>
-      </dialog>
-    </>
+    <form action={formAction} className="flex flex-col gap-5">
+      <p className="text-pretty whitespace-normal text-muted">{description}</p>
+      {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
+      <DialogActions onCancel={onClose}>
+        <SubmitButton variant={confirmVariant} pendingLabel={pendingLabel}>
+          {confirmLabel}
+        </SubmitButton>
+      </DialogActions>
+    </form>
   );
 }
