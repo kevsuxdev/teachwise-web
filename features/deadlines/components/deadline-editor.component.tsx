@@ -36,6 +36,7 @@ export async function DeadlineEditor({ params }: DeadlineEditorProps) {
   return (
     <>
       <PageHeader
+        back={{ href: `/calendar?month=${month}`, label: "Calendar" }}
         title="Edit deadline"
         description={
           isDone ? (

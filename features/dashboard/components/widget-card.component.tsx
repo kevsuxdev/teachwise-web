@@ -29,7 +29,7 @@ export function WidgetCard({
       <CardHeader title={WIDGET_TITLES[name]} icon={<WidgetIcon name={name} />}>
         <div className="flex items-center gap-4">
           {total > shownCount && (
-            <p className="text-sm text-muted tabular-nums">
+            <p className="text-sm text-muted tabular-nums @max-sm:hidden">
               {shownCount} of {total}
             </p>
           )}

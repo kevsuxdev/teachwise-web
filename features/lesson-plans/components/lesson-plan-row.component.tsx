@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import { ListRow } from "@/components/shared/list-row.component";
 import { RowLink } from "@/components/ui/row-link.component";
 import { LessonStatus } from "@/features/lesson-plans/components/lesson-status.component";
 import type { LessonPlanSummary } from "@/features/lesson-plans/types/lesson-plan.type";
 
 type LessonPlanRowProps = Pick<LessonPlanSummary, "id" | "title" | "status"> & {
-  details: string;
+  details: ReactNode;
 };
 
 export function LessonPlanRow({
@@ -19,7 +20,7 @@ export function LessonPlanRow({
         <h3 className="text-base font-medium break-words">
           <RowLink href={`/lesson-plans/${id}`}>{title}</RowLink>
         </h3>
-        <p className="break-words text-muted">{details}</p>
+        <div className="mt-0.5 break-words text-muted">{details}</div>
       </div>
       <p>
         <span className="sr-only">Status: </span>

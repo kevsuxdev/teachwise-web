@@ -18,6 +18,7 @@ import {
   EVENT_LABELS,
   type CalendarEventType,
 } from "@/features/calendar/types/calendar-event.type";
+import { SubjectTag } from "@/features/classes/components/subject-tag.component";
 import { getClassLabel } from "@/features/classes/services/class-label.service";
 import { getClasses } from "@/features/classes/services/class.service";
 import { getPreferences } from "@/features/preferences/services/preferences.service";
@@ -59,6 +60,16 @@ export async function Calendar({ searchParams }: CalendarProps) {
     0,
   );
   const summary = formatCount(eventCount, "event");
+  const shownClassIds = new Set(
+    monthDays.flatMap(([, dayEvents]) =>
+      dayEvents.map((event) => event.class?.id),
+    ),
+  );
+  const shownSubjects = new Map(
+    classes.items
+      .filter(({ id }) => shownClassIds.has(id))
+      .map(({ subject }) => [subject.id, subject]),
+  );
 
   return (
     <ListCard
@@ -111,14 +122,23 @@ export async function Calendar({ searchParams }: CalendarProps) {
           />
         </div>
       )}
-      <ul className="hidden flex-wrap gap-x-6 gap-y-2 border-t border-border px-5 py-3 text-sm text-muted sm:px-6 @3xl:flex">
-        {Object.entries(EVENT_LABELS).map(([type, label]) => (
-          <li key={type} className="flex items-center gap-2">
-            <EventIcon type={type as CalendarEventType} />
-            {label}
-          </li>
-        ))}
-      </ul>
+      <div className="hidden flex-wrap justify-between gap-x-10 gap-y-2 border-t border-border px-6 py-3 text-sm text-muted @3xl:flex">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1">
+          {Object.entries(EVENT_LABELS).map(([type, label]) => (
+            <li key={type} className="flex items-center gap-2">
+              <EventIcon type={type as CalendarEventType} />
+              {label}
+            </li>
+          ))}
+        </ul>
+        <ul className="flex flex-wrap gap-x-5 gap-y-1">
+          {[...shownSubjects.values()].map(({ id, name }) => (
+            <li key={id}>
+              <SubjectTag id={id} name={name} />
+            </li>
+          ))}
+        </ul>
+      </div>
     </ListCard>
   );
 }

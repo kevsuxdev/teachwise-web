@@ -12,7 +12,10 @@ export default function NewDeadlinePage({
 }: PageProps<"/deadlines/new">) {
   return (
     <PageMain>
-      <PageHeader title="Add a deadline" />
+      <PageHeader
+        back={{ href: "/calendar", label: "Calendar" }}
+        title="Add a deadline"
+      />
       <Suspense fallback={<CardSkeleton label="Loading the deadline form" />}>
         <NewDeadline searchParams={searchParams} />
       </Suspense>

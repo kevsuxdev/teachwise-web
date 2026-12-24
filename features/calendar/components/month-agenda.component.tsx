@@ -1,16 +1,14 @@
 import { ListRow } from "@/components/shared/list-row.component";
 import { ListSection } from "@/components/shared/list-section.component";
+import { Badge } from "@/components/ui/badge.component";
 import { RowLink } from "@/components/ui/row-link.component";
-import { EventIcon } from "@/features/calendar/components/event-icon.component";
+import { EventSummary } from "@/features/calendar/components/event-summary.component";
 import {
   getEventPath,
   isOverdue,
 } from "@/features/calendar/services/calendar-event-text.service";
-import {
-  EVENT_LABELS,
-  type CalendarEvent,
-} from "@/features/calendar/types/calendar-event.type";
-import { getClassLabel } from "@/features/classes/services/class-label.service";
+import type { CalendarEvent } from "@/features/calendar/types/calendar-event.type";
+import { ClassTag } from "@/features/classes/components/class-tag.component";
 import { formatDay } from "@/lib/format-date";
 
 type MonthAgendaProps = {
@@ -48,26 +46,24 @@ function AgendaRow({
   isLate: boolean;
 }) {
   const { type, title, isDone } = event;
-  const details = [
-    EVENT_LABELS[type],
-    event.class && getClassLabel(event.class),
-    isDone && "Done",
-  ].filter(Boolean);
 
   return (
-    <ListRow className="grid-cols-[1rem_minmax(0,1fr)]">
-      <EventIcon type={type} />
+    <ListRow className="grid-cols-[minmax(0,1fr)_auto]">
       <div className="min-w-0">
         <h3
           className={`text-base font-medium break-words ${isDone ? "text-muted line-through" : ""}`}
         >
           <RowLink href={getEventPath(event)}>{title}</RowLink>
         </h3>
-        <p className="text-muted">
-          {details.join(", ")}
-          {isLate && <span className="text-danger">, overdue</span>}
-        </p>
+        <div className="mt-0.5 text-muted">
+          <EventSummary
+            type={type}
+            classTag={event.class && <ClassTag {...event.class} />}
+          />
+        </div>
       </div>
+      {isDone && <Badge>Done</Badge>}
+      {isLate && <Badge tone="danger">Overdue</Badge>}
     </ListRow>
   );
 }

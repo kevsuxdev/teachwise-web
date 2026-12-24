@@ -1,4 +1,4 @@
-import { getClassLabel } from "@/features/classes/services/class-label.service";
+import { ClassTag } from "@/features/classes/components/class-tag.component";
 import { ViewAllLink } from "@/features/dashboard/components/view-all-link.component";
 import { WidgetCard } from "@/features/dashboard/components/widget-card.component";
 import { LessonPlanRow } from "@/features/lesson-plans/components/lesson-plan-row.component";
@@ -32,7 +32,14 @@ export async function LessonPlansWidget() {
             id={id}
             title={title}
             status={status}
-            details={`Edited ${formatNearbyDate(editedOn, today)}, ${getClassLabel(plannedClass)}`}
+            details={
+              <>
+                <ClassTag {...plannedClass} />
+                <span className="block">
+                  Edited {formatNearbyDate(editedOn, today)}
+                </span>
+              </>
+            }
           />
         );
       })}

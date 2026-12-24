@@ -7,6 +7,7 @@ import { UpcomingWidget } from "@/features/dashboard/components/upcoming-widget.
 import {
   WIDGET_TITLES,
   type Widget,
+  type WidgetName,
 } from "@/features/dashboard/types/widget.type";
 
 const WIDGET_COMPONENTS = {
@@ -16,27 +17,43 @@ const WIDGET_COMPONENTS = {
   "lesson-plans": LessonPlansWidget,
 };
 
-export function WidgetList({ widgets }: { widgets: Widget[] }) {
-  return (
-    <div className="flex flex-wrap gap-6">
-      {widgets.map(({ name }) => {
-        const Component = WIDGET_COMPONENTS[name];
+const COLUMNS: WidgetName[][] = [
+  ["upcoming", "classes"],
+  ["pending-grading", "lesson-plans"],
+];
 
-        return (
-          <div
-            key={name}
-            className={`min-w-0 ${name === "classes" ? "grow-2 basis-full 2xl:basis-7/12" : "grow basis-88 2xl:basis-1/4"}`}
-          >
-            <Suspense
-              fallback={
-                <CardSkeleton label={`Loading: ${WIDGET_TITLES[name]}`} />
-              }
-            >
-              <Component />
-            </Suspense>
-          </div>
-        );
-      })}
+export function WidgetList({ widgets }: { widgets: Widget[] }) {
+  const placedWidgets = widgets.map(({ name }, order) => ({ name, order }));
+  const columns = COLUMNS.map((names) =>
+    placedWidgets.filter(({ name }) => names.includes(name)),
+  ).filter((column) => column.length > 0);
+
+  return (
+    <div
+      className={`flex flex-col gap-6 [reading-flow:flex-visual] ${columns.length > 1 ? "xl:grid xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:items-start" : ""}`}
+    >
+      {columns.map((column) => (
+        <div
+          key={column[0].name}
+          className="contents xl:flex xl:min-w-0 xl:flex-col xl:gap-6"
+        >
+          {column.map(({ name, order }) => {
+            const Component = WIDGET_COMPONENTS[name];
+
+            return (
+              <div key={name} style={{ order }} className="min-w-0">
+                <Suspense
+                  fallback={
+                    <CardSkeleton label={`Loading: ${WIDGET_TITLES[name]}`} />
+                  }
+                >
+                  <Component />
+                </Suspense>
+              </div>
+            );
+          })}
+        </div>
+      ))}
     </div>
   );
 }

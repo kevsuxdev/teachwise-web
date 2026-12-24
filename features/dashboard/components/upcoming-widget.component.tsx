@@ -1,7 +1,7 @@
-import { NearbyDate } from "@/components/shared/nearby-date.component";
+import { DateBlock } from "@/components/shared/date-block.component";
 import { AssessmentRow } from "@/features/assessments/components/assessment-row.component";
-import { EventIcon } from "@/features/calendar/components/event-icon.component";
-import { getClassLabel } from "@/features/classes/services/class-label.service";
+import { EventSummary } from "@/features/calendar/components/event-summary.component";
+import { ClassTag } from "@/features/classes/components/class-tag.component";
 import { ViewAllLink } from "@/features/dashboard/components/view-all-link.component";
 import { WidgetCard } from "@/features/dashboard/components/widget-card.component";
 import { getUpcoming } from "@/features/dashboard/services/upcoming.service";
@@ -28,19 +28,19 @@ export async function UpcomingWidget() {
             title={record.title}
             dueOn={date}
             today={today}
-            classLabel={record.class ? getClassLabel(record.class) : undefined}
+            classTag={record.class && <ClassTag {...record.class} />}
           />
         ) : (
           <AssessmentRow
             key={record.id}
             id={record.id}
             title={record.title}
-            icon={<EventIcon type="assessment" className="size-5" />}
+            leading={<DateBlock date={date} today={today} />}
             details={
-              <>
-                <NearbyDate date={date} today={today} />,{" "}
-                {getClassLabel(record.class)}
-              </>
+              <EventSummary
+                type="assessment"
+                classTag={<ClassTag {...record.class} />}
+              />
             }
           />
         ),

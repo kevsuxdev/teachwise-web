@@ -1,7 +1,7 @@
 import { AssessmentProgress } from "@/features/assessments/components/assessment-progress.component";
 import { AssessmentRow } from "@/features/assessments/components/assessment-row.component";
 import { getAssessments } from "@/features/assessments/services/assessment.service";
-import { getClassLabel } from "@/features/classes/services/class-label.service";
+import { ClassTag } from "@/features/classes/components/class-tag.component";
 import { WidgetCard } from "@/features/dashboard/components/widget-card.component";
 import { getToday } from "@/lib/today";
 
@@ -26,7 +26,7 @@ export async function PendingGradingWidget() {
           key={id}
           id={id}
           title={title}
-          details={getClassLabel(assessedClass)}
+          details={<ClassTag {...assessedClass} />}
         >
           <AssessmentProgress {...progress} />
         </AssessmentRow>

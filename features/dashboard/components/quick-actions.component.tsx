@@ -10,12 +10,14 @@ const ACTIONS: { type: CalendarEventType; href: string; label: string }[] = [
 
 export function QuickActions() {
   return (
-    <nav
-      aria-label="Quick actions"
-      className="mb-8 flex flex-wrap gap-3 *:grow sm:*:grow-0"
-    >
+    <nav aria-label="Quick actions" className="contents">
       {ACTIONS.map(({ type, href, label }) => (
-        <ButtonLink key={href} href={href} variant="secondary">
+        <ButtonLink
+          key={href}
+          href={href}
+          variant="secondary"
+          className="grow sm:grow-0"
+        >
           <EventIcon type={type} className="size-5" />
           {label}
         </ButtonLink>

@@ -12,6 +12,7 @@ export default function CustomizeDashboardPage() {
   return (
     <PageMain>
       <PageHeader
+        back={{ href: "/dashboard", label: "Dashboard" }}
         title="Customize your dashboard"
         description="Choose which sections to show and in what order."
       />

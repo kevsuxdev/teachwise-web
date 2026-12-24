@@ -1,11 +1,11 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, type ReactNode } from "react";
+import { DateBlock } from "@/components/shared/date-block.component";
 import { ListRow } from "@/components/shared/list-row.component";
-import { NearbyDate } from "@/components/shared/nearby-date.component";
 import { RowLink } from "@/components/ui/row-link.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
-import { EventIcon } from "@/features/calendar/components/event-icon.component";
+import { EventSummary } from "@/features/calendar/components/event-summary.component";
 import { setDeadlineDone } from "@/features/deadlines/actions/deadline.action";
 
 type DeadlineRowProps = {
@@ -13,7 +13,7 @@ type DeadlineRowProps = {
   title: string;
   dueOn: string;
   today: string;
-  classLabel?: string;
+  classTag?: ReactNode;
 };
 
 type DeadlineState = { isDone: boolean; message?: string };
@@ -23,7 +23,7 @@ export function DeadlineRow({
   title,
   dueOn,
   today,
-  classLabel,
+  classTag,
 }: DeadlineRowProps) {
   const [{ isDone, message }, action] = useActionState(
     async (previous: DeadlineState): Promise<DeadlineState> => {
@@ -35,24 +35,19 @@ export function DeadlineRow({
     { isDone: false },
   );
   const buttonLabel = isDone ? "Undo" : "Mark done";
-  const isOverdue = !isDone && dueOn < today;
 
   return (
-    <ListRow className="grid-cols-[1.25rem_minmax(0,1fr)_auto]">
-      <span className="flex h-6 items-center self-start">
-        <EventIcon type="deadline" className="size-5" />
-      </span>
+    <ListRow className="grid-cols-[minmax(0,1fr)_auto] @md:grid-cols-[4.75rem_minmax(0,1fr)_auto]">
+      <DateBlock date={dueOn} today={today} isDone={isDone} />
       <div className="min-w-0">
         <h3
           className={`text-base font-medium break-words ${isDone ? "text-muted line-through" : ""}`}
         >
           <RowLink href={`/deadlines/${id}`}>{title}</RowLink>
         </h3>
-        <p className={isOverdue ? "text-danger" : "text-muted"}>
-          {isOverdue ? "Overdue since" : "Due"}{" "}
-          <NearbyDate date={dueOn} today={today} />
-          {classLabel && `, ${classLabel}`}
-        </p>
+        <div className="mt-0.5 text-muted">
+          <EventSummary type="deadline" classTag={classTag} />
+        </div>
         <p role="status" className="text-danger">
           {message}
           {isDone && <span className="sr-only">{title} is done.</span>}

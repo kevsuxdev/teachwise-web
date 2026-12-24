@@ -6,7 +6,7 @@ type AssessmentRowProps = {
   id: string;
   title: string;
   details: ReactNode;
-  icon?: ReactNode;
+  leading?: ReactNode;
   children?: ReactNode;
 };
 
@@ -14,25 +14,23 @@ export function AssessmentRow({
   id,
   title,
   details,
-  icon,
+  leading,
   children,
 }: AssessmentRowProps) {
   return (
     <ListRow
       className={
-        icon
-          ? "grid-cols-[1.25rem_minmax(0,1fr)_auto]"
+        leading
+          ? "grid-cols-[minmax(0,1fr)_auto] @md:grid-cols-[4.75rem_minmax(0,1fr)_auto]"
           : "grid-cols-[minmax(0,1fr)_auto]"
       }
     >
-      {icon && <span className="flex h-6 items-center self-start">{icon}</span>}
+      {leading}
       <div className="min-w-0">
         <h3 className="text-base font-medium break-words">
           <RowLink href={`/assessments/${id}`}>{title}</RowLink>
         </h3>
-        <p className="break-words text-muted first-letter:uppercase">
-          {details}
-        </p>
+        <div className="mt-0.5 break-words text-muted">{details}</div>
       </div>
       {children && (
         <p className="text-right text-muted tabular-nums">{children}</p>
