@@ -2,10 +2,14 @@
 
 import { useActionState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
+import { ListColumns } from "@/components/shared/list-columns.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { saveScores } from "@/features/assessments/actions/score.action";
-import { ScoreRow } from "@/features/assessments/components/score-row.component";
+import {
+  SCORE_COLUMNS,
+  ScoreRow,
+} from "@/features/assessments/components/score-row.component";
 import type { StudentScore } from "@/features/assessments/types/assessment.type";
 import { INITIAL_FORM_STATE } from "@/lib/form-state";
 import { submitWithoutReset } from "@/lib/submit-without-reset";
@@ -32,7 +36,13 @@ function ScoreFields({ assessmentId, scores }: ScoreFormProps) {
       onSubmit={submitWithoutReset(action)}
       noValidate
       aria-label="Scores"
+      className="@container"
     >
+      <ListColumns className={SCORE_COLUMNS}>
+        <span>Student</span>
+        <span className="text-right">Score</span>
+        <span>Result</span>
+      </ListColumns>
       <ul className="divide-y divide-border">
         {scores.map((entry) => (
           <ScoreRow

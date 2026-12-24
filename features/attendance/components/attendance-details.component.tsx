@@ -56,7 +56,7 @@ export async function AttendanceDetails({
   const date = formatHeldOn(heldOn);
 
   return (
-    <div className="max-w-3xl">
+    <div>
       <p className="mb-4 text-sm">
         <TextLink href={getAttendancePath(classId)}>All dates</TextLink>
       </p>

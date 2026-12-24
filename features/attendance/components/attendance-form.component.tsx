@@ -2,11 +2,13 @@
 
 import { useActionState, useState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
+import { ListColumns } from "@/components/shared/list-columns.component";
 import { Button } from "@/components/ui/button.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { saveAttendance } from "@/features/attendance/actions/attendance.action";
 import {
+  ATTENDANCE_COLUMNS,
   AttendanceRow,
   type AttendanceMark,
 } from "@/features/attendance/components/attendance-row.component";
@@ -84,6 +86,11 @@ function AttendanceFields({ target, records }: AttendanceFormProps) {
           </div>
         </div>
       )}
+      <ListColumns className={ATTENDANCE_COLUMNS}>
+        <span>Student</span>
+        <span>Attendance</span>
+        <span>Note</span>
+      </ListColumns>
       <ul className="divide-y divide-border">
         {rows.map(({ student, checkedInTime, mark, isChanged }) => (
           <AttendanceRow

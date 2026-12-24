@@ -6,6 +6,9 @@ import { FIELD_CLASS_NAME } from "@/components/ui/form-field.component";
 import type { StudentScore } from "@/features/assessments/types/assessment.type";
 import { getListedName } from "@/features/students/services/student-name.service";
 
+export const SCORE_COLUMNS =
+  "@3xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]";
+
 type ScoreRowProps = StudentScore & { error?: string };
 
 export function ScoreRow({ student, status, score, error }: ScoreRowProps) {
@@ -18,11 +21,13 @@ export function ScoreRow({ student, status, score, error }: ScoreRowProps) {
   const errorId = `score-error-${student.id}`;
 
   return (
-    <li className="grid items-center gap-x-4 gap-y-2 px-5 py-3 sm:grid-cols-[1fr_auto] sm:px-6">
+    <li
+      className={`grid items-center gap-x-4 gap-y-2 px-5 py-3 sm:grid-cols-[1fr_auto] sm:px-6 @3xl:gap-x-6 ${SCORE_COLUMNS}`}
+    >
       <p className="min-w-0 font-medium break-words">
         {getListedName(student)}
       </p>
-      <div className="flex gap-3">
+      <div className="flex gap-3 @3xl:contents">
         <input type="hidden" name="studentId" value={student.id} />
         <input
           name={`score-${student.id}`}
@@ -34,9 +39,9 @@ export function ScoreRow({ student, status, score, error }: ScoreRowProps) {
           disabled={!hasScore}
           value={hasScore ? writtenScore : ""}
           onChange={(event) => setWrittenScore(event.target.value)}
-          className={`${FIELD_CLASS_NAME} max-w-24 text-right tabular-nums disabled:border-border disabled:bg-background`}
+          className={`${FIELD_CLASS_NAME} max-w-24 text-right @3xl:max-w-none tabular-nums disabled:border-border disabled:bg-background`}
         />
-        <div className="relative w-32">
+        <div className="relative w-32 @3xl:w-auto">
           <select
             name={`status-${student.id}`}
             aria-label={`Result for ${name}`}
@@ -56,7 +61,7 @@ export function ScoreRow({ student, status, score, error }: ScoreRowProps) {
       {error && (
         <p
           id={errorId}
-          className="text-sm text-danger sm:col-span-2 sm:text-right"
+          className="text-sm text-danger sm:col-span-2 sm:text-right @3xl:col-span-3"
         >
           {error}
         </p>
