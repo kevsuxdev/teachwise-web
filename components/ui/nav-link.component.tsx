@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 type NavLinkProps = {
   href: string;
@@ -10,9 +10,24 @@ type NavLinkProps = {
   children: ReactNode;
 };
 
-export function NavLink({ href, icon, children }: NavLinkProps) {
-  const isCurrent = usePathname() === href;
+export function NavLink(props: NavLinkProps) {
+  return (
+    <Suspense fallback={<NavItem {...props} isCurrent={false} />}>
+      <CurrentNavItem {...props} />
+    </Suspense>
+  );
+}
 
+function CurrentNavItem(props: NavLinkProps) {
+  return <NavItem {...props} isCurrent={usePathname() === props.href} />;
+}
+
+function NavItem({
+  href,
+  icon,
+  children,
+  isCurrent,
+}: NavLinkProps & { isCurrent: boolean }) {
   return (
     <Link
       href={href}
