@@ -13,6 +13,10 @@ const VARIANTS = {
   "quiet-danger":
     "justify-center gap-2 px-3 text-muted hover:bg-danger-surface hover:text-danger",
   menu: "w-full justify-start gap-3 overflow-hidden px-3 text-muted hover:bg-surface/60 hover:text-foreground active:bg-surface",
+  option:
+    "w-full justify-start gap-3 px-3 text-foreground hover:bg-surface [&>svg]:text-muted",
+  "option-danger":
+    "w-full justify-start gap-3 px-3 text-danger hover:bg-danger-surface",
 };
 
 export type ButtonVariant = keyof typeof VARIANTS;

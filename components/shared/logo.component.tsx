@@ -1,6 +1,21 @@
 import Image from "next/image";
 
-export function Logo({ className = "" }: { className?: string }) {
+type LogoProps = { className?: string; isReversed?: boolean };
+
+export function Logo({ className = "", isReversed = false }: LogoProps) {
+  if (isReversed) {
+    return (
+      <Image
+        src="/teachwise-horizontal-reversed.svg"
+        alt="Teachwise"
+        width={144}
+        height={26}
+        preload
+        className={className}
+      />
+    );
+  }
+
   return (
     <>
       <Image

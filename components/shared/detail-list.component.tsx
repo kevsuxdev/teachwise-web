@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-type Detail = { label: string; icon: ReactNode; value: ReactNode };
+type Detail = { label: string; icon?: ReactNode; value: ReactNode };
 
 export function DetailList({ details }: { details: Detail[] }) {
   return (
@@ -9,9 +9,11 @@ export function DetailList({ details }: { details: Detail[] }) {
         .filter(({ value }) => value)
         .map(({ label, icon, value }) => (
           <li key={label} className="flex min-w-0 gap-1.5">
-            <span className="flex h-5 shrink-0 items-center text-link *:size-4">
-              {icon}
-            </span>
+            {icon && (
+              <span className="flex h-5 shrink-0 items-center text-muted *:size-4">
+                {icon}
+              </span>
+            )}
             <span className="min-w-0 break-words">
               <span className="sr-only">{label}: </span>
               {value}

@@ -17,6 +17,12 @@ const dayFormat = new Intl.DateTimeFormat("en", {
   timeZone: "UTC",
 });
 
+const monthDayFormat = new Intl.DateTimeFormat("en", {
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
 export function formatWeekDay(date: string, length: "short" | "long"): string {
   return new Intl.DateTimeFormat("en", {
     weekday: length,
@@ -34,6 +40,10 @@ export function formatDate(date: string): string {
 
 export function formatDay(date: string): string {
   return dayFormat.format(new Date(date));
+}
+
+export function formatMonthDay(date: string): string {
+  return monthDayFormat.format(new Date(date));
 }
 
 export function countDaysUntil(date: string, today: string): number {

@@ -122,7 +122,9 @@ export function ListFilters({
         <input key={name} type="hidden" name={name} value={value} />
       ))}
       {searchLabel && (
-        <div className="relative col-span-2 flex-1">
+        <div
+          className={`relative col-span-2 flex-1 ${isWide ? "@4xl:max-w-lg" : "@2xl:max-w-lg"}`}
+        >
           <SearchIcon className="pointer-events-none absolute inset-y-0 left-3 my-auto size-5 text-muted" />
           <input
             ref={searchRef}

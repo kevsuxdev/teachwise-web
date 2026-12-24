@@ -8,11 +8,15 @@ type CurrentLinkProps = Omit<ComponentProps<typeof Link>, "href"> & {
   href: string;
   isCurrent?: boolean;
   includesSubpages?: boolean;
+  alsoCurrentFor?: string[];
+  neverCurrentFor?: string[];
 };
 
 export function CurrentLink({
   isCurrent,
   includesSubpages = false,
+  alsoCurrentFor = [],
+  neverCurrentFor = [],
   ...props
 }: CurrentLinkProps) {
   return (
@@ -21,6 +25,8 @@ export function CurrentLink({
         {...props}
         isCurrent={isCurrent}
         includesSubpages={includesSubpages}
+        alsoCurrentFor={alsoCurrentFor}
+        neverCurrentFor={neverCurrentFor}
       />
     </Suspense>
   );
@@ -29,13 +35,19 @@ export function CurrentLink({
 function MarkedLink({
   isCurrent,
   includesSubpages,
+  alsoCurrentFor = [],
+  neverCurrentFor = [],
   ...props
 }: CurrentLinkProps) {
   const pathname = usePathname();
+  const isWithin = (path: string) =>
+    pathname === path || pathname.startsWith(`${path}/`);
   const isMarked =
     isCurrent ??
-    (pathname === props.href ||
-      (includesSubpages && pathname.startsWith(`${props.href}/`)));
+    ((pathname === props.href ||
+      (includesSubpages && isWithin(props.href)) ||
+      alsoCurrentFor.some(isWithin)) &&
+      !neverCurrentFor.some(isWithin));
 
   return (
     <Link
