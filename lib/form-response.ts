@@ -18,13 +18,19 @@ export function getFormValues(
   );
 }
 
+export function getFieldErrors(
+  error: z.ZodError | undefined,
+): FormState["fieldErrors"] {
+  return error && z.flattenError(error).fieldErrors;
+}
+
 export function createInvalidState(
   error: z.ZodError,
   values?: FormState["values"],
 ): FormState {
   return {
     status: "error",
-    fieldErrors: z.flattenError(error).fieldErrors,
+    fieldErrors: getFieldErrors(error),
     values,
   };
 }
