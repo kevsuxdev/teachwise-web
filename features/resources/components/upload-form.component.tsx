@@ -1,21 +1,32 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type SubmitEvent } from "react";
+import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { SpinnerIcon } from "@/components/icons/spinner.icon";
 import { Button, type ButtonVariant } from "@/components/ui/button.component";
 import { FileField } from "@/components/ui/file-field.component";
 import { FormColumns } from "@/components/ui/form-columns.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { ResourceFields } from "@/features/resources/components/resource-fields.component";
-import { uploadResource } from "@/features/resources/services/upload-resource.service";
+import { UploadDialog } from "@/features/resources/components/upload-dialog.component";
+import { useUpload } from "@/features/resources/hooks/upload.hook";
+import {
+  createSuccessMessages,
+  createUnfinishedMessages,
+  describePosition,
+  summarizeUpload,
+} from "@/features/resources/services/upload-text.service";
 import {
   FILE_EXTENSIONS,
   type ResourceFolder,
   type ResourceTarget,
 } from "@/features/resources/types/resource.type";
+import type {
+  UnfinishedUpload,
+  UploadMessages,
+} from "@/features/resources/types/upload.type";
+import { parseNewFile } from "@/features/resources/validations/resource.validation";
 import { formatCount } from "@/lib/format-count";
-import type { FormState } from "@/lib/form-state";
 
 type UploadFormProps = {
   target?: ResourceTarget;
@@ -25,14 +36,12 @@ type UploadFormProps = {
   submitVariant?: ButtonVariant;
 };
 
-type UploadState = Pick<FormState, "fieldErrors"> & {
-  success?: string;
-  problems: string[];
+const NO_MESSAGES: UploadMessages = { problems: [] };
+
+const DONE_MESSAGES = {
+  "lesson-plan": "Attached to this lesson plan",
+  assessment: "Attached to this assessment",
 };
-
-type Progress = { position: number; total: number; percent: number };
-
-const INITIAL_STATE: UploadState = { problems: [] };
 
 export function UploadForm({
   target,
@@ -42,63 +51,91 @@ export function UploadForm({
   submitVariant = "primary",
 }: UploadFormProps) {
   const router = useRouter();
-  const [state, setState] = useState(INITIAL_STATE);
-  const [progress, setProgress] = useState<Progress>();
+  const isOnPage = useRef(false);
+  const [messages, setMessages] = useState(NO_MESSAGES);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const formElement = useRef<HTMLFormElement>(null);
+  const { isUploading, upload, cancel, skipPause, ...progress } =
+    useUpload(target);
+
+  useEffect(() => {
+    isOnPage.current = true;
+
+    return () => {
+      isOnPage.current = false;
+    };
+  }, []);
+
+  function closeDialog() {
+    setIsDialogOpen(false);
+    skipPause();
+  }
 
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    const files = getChosenFiles(formData);
-    const countError = checkCount(files.length, maxFiles);
 
-    if (countError) {
-      setState({ problems: [], fieldErrors: { file: [countError] } });
+    if (isUploading) {
       return;
     }
 
-    setState(INITIAL_STATE);
-    const failed: { file: File; result: FormState }[] = [];
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const files = getChosenFiles(formData);
+    const details = {
+      folderId: String(formData.get("folderId") ?? ""),
+      tags: String(formData.get("tags") ?? ""),
+    };
+    const countError = checkCount(files.length, maxFiles);
 
-    for (const [index, file] of files.entries()) {
-      const showProgress = (percent: number) =>
-        setProgress({ position: index + 1, total: files.length, percent });
-
-      showProgress(0);
-      const result = await uploadResource({
-        file,
-        details: {
-          folderId: String(formData.get("folderId") ?? ""),
-          tags: String(formData.get("tags") ?? ""),
-        },
-        target,
-        onProgress: showProgress,
-      });
-
-      if (result.status !== "success") {
-        failed.push({ file, result });
-      }
+    if (countError) {
+      setMessages({ problems: [], fieldErrors: { file: [countError] } });
+      return;
     }
 
-    setProgress(undefined);
+    const refused = files.flatMap((file): UnfinishedUpload[] => {
+      const { fieldErrors } = parseNewFile({
+        ...details,
+        name: file.name,
+        sizeBytes: file.size,
+      });
+      return fieldErrors
+        ? [{ file, result: { status: "error", fieldErrors } }]
+        : [];
+    });
 
-    if (failed.length === 0) {
+    if (refused.length === files.length) {
+      setMessages(createUnfinishedMessages(files.length, refused));
+      return;
+    }
+
+    setMessages(NO_MESSAGES);
+    setIsDialogOpen(true);
+    const unfinished = await upload(files, details);
+
+    if (unfinished.length === 0) {
+      setIsDialogOpen(false);
       form.reset();
 
-      if (target) {
-        setState({ problems: [], success: describeSuccess(files) });
+      if (target || !isOnPage.current) {
+        setMessages(createSuccessMessages(files, target !== undefined));
       } else {
         router.push("/resources");
       }
 
+      router.refresh();
       return;
+    }
+
+    if (unfinished.some(({ result }) => result.status === "idle")) {
+      setIsDialogOpen(false);
     }
 
     keepFiles(
       form,
-      failed.map(({ file }) => file),
+      unfinished.map(({ file }) => file),
     );
-    setState(createFailedState(files.length, failed));
+    setMessages(createUnfinishedMessages(files.length, unfinished));
+    router.refresh();
   }
 
   const fileField = (
@@ -108,53 +145,75 @@ export function UploadForm({
       multiple={maxFiles > 1}
       accept={FILE_EXTENSIONS.join(",")}
       hint="PDF, Word, PowerPoint, Excel, text or image, up to 20 MB each."
-      errors={state.fieldErrors?.file}
+      errors={messages.fieldErrors?.file}
     />
   );
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-5">
-      {state.success && (
-        <FormMessage tone="success">
-          <span className="break-words">{state.success}</span>
-        </FormMessage>
-      )}
-      {state.problems.length > 0 && (
-        <FormMessage tone="error">
-          <ul className="flex flex-col gap-1 break-words">
-            {state.problems.map((problem) => (
-              <li key={problem}>{problem}</li>
-            ))}
-          </ul>
-        </FormMessage>
-      )}
-      {folders ? (
-        <FormColumns
-          aside={
-            <ResourceFields folders={folders} fieldErrors={state.fieldErrors} />
-          }
-        >
-          {fileField}
-        </FormColumns>
-      ) : (
-        fileField
-      )}
-      <Button
-        type="submit"
-        variant={submitVariant}
-        disabled={progress !== undefined}
-        className="self-start"
+    <>
+      <form
+        ref={formElement}
+        onSubmit={submit}
+        noValidate
+        className="flex flex-col gap-5"
       >
-        {progress ? (
-          <>
-            <SpinnerIcon className="size-4 motion-safe:animate-spin" />
-            <span className="tabular-nums">{describeProgress(progress)}</span>
-          </>
-        ) : (
-          submitLabel
+        {messages.success && (
+          <FormMessage tone="success">
+            <span className="break-words">{messages.success}</span>
+          </FormMessage>
         )}
-      </Button>
-    </form>
+        {messages.problems.length > 0 && (
+          <FormMessage tone="error">
+            <ul className="flex flex-col gap-1 break-words">
+              {messages.problems.map((problem) => (
+                <li key={problem}>{problem}</li>
+              ))}
+            </ul>
+          </FormMessage>
+        )}
+        {folders ? (
+          <FormColumns
+            aside={
+              <ResourceFields
+                folders={folders}
+                fieldErrors={messages.fieldErrors}
+              />
+            }
+          >
+            {fileField}
+          </FormColumns>
+        ) : (
+          fileField
+        )}
+        {isUploading ? (
+          <Button
+            variant={submitVariant}
+            aria-haspopup="dialog"
+            className="self-start"
+            onClick={() => setIsDialogOpen(true)}
+          >
+            <SpinnerIcon className="size-4 motion-safe:animate-spin" />
+            <span className="tabular-nums">
+              {describePosition(summarizeUpload(progress.items))}
+            </span>
+          </Button>
+        ) : (
+          <Button type="submit" variant={submitVariant} className="self-start">
+            {submitLabel}
+          </Button>
+        )}
+      </form>
+      <UploadDialog
+        {...progress}
+        isOpen={isDialogOpen}
+        doneMessage={
+          target ? DONE_MESSAGES[target.type] : "Opening your resources…"
+        }
+        onClose={closeDialog}
+        onCancel={cancel}
+        onRetry={() => formElement.current?.requestSubmit()}
+      />
+    </>
   );
 }
 
@@ -182,44 +241,4 @@ function keepFiles(form: HTMLFormElement, files: File[]): void {
     files.forEach((file) => kept.items.add(file));
     input.files = kept.files;
   }
-}
-
-function createFailedState(
-  fileCount: number,
-  failed: { file: File; result: FormState }[],
-): UploadState {
-  const [{ result }] = failed;
-  const { folderId, tags } = result.fieldErrors ?? {};
-
-  if (fileCount === 1 || folderId || tags) {
-    return {
-      problems: result.message ? [result.message] : [],
-      fieldErrors: result.fieldErrors,
-    };
-  }
-
-  const doneCount = fileCount - failed.length;
-
-  return {
-    success:
-      doneCount > 0
-        ? `${doneCount} of ${fileCount} files uploaded.`
-        : undefined,
-    problems: failed.map(
-      ({ file, result: { message, fieldErrors } }) =>
-        `${file.name}: ${message ?? fieldErrors?.file?.[0]}`,
-    ),
-  };
-}
-
-function describeSuccess(files: File[]): string {
-  return files.length === 1
-    ? `${files[0].name} is attached.`
-    : `${files.length} files are attached.`;
-}
-
-function describeProgress({ position, total, percent }: Progress): string {
-  return total === 1
-    ? `Uploading ${percent}%`
-    : `Uploading ${position} of ${total}, ${percent}%`;
 }

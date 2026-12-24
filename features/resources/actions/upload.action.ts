@@ -1,6 +1,5 @@
 "use server";
 
-import { refresh } from "next/cache";
 import {
   confirmUpload,
   createUpload,
@@ -8,13 +7,10 @@ import {
 } from "@/features/resources/services/resource.service";
 import type { ResourceUpload } from "@/features/resources/types/resource.type";
 import {
-  newFileSchema,
+  parseNewFile,
   type NewFile,
 } from "@/features/resources/validations/resource.validation";
-import {
-  createAuthorizedFailedState,
-  getFieldErrors,
-} from "@/lib/form-response";
+import { createAuthorizedFailedState } from "@/lib/form-response";
 import type { FormState } from "@/lib/form-state";
 import { requireRecordId } from "@/lib/record-id";
 
@@ -25,18 +21,14 @@ const STORAGE_MESSAGES = {
 export async function startUpload(
   file: NewFile,
 ): Promise<FormState & { upload?: ResourceUpload }> {
-  const result = newFileSchema.safeParse(file);
+  const { data, fieldErrors } = parseNewFile(file);
 
-  if (!result.success) {
-    const { name, sizeBytes, ...others } = getFieldErrors(result.error) ?? {};
-    return {
-      status: "error",
-      fieldErrors: { ...others, file: name ?? sizeBytes },
-    };
+  if (!data) {
+    return { status: "error", fieldErrors };
   }
 
   try {
-    return { status: "success", upload: await createUpload(result.data) };
+    return { status: "success", upload: await createUpload(data) };
   } catch (error) {
     return createAuthorizedFailedState(error, {
       ...STORAGE_MESSAGES,
@@ -57,7 +49,6 @@ export async function finishUpload(resourceId: string): Promise<FormState> {
     });
   }
 
-  refresh();
   return { status: "success" };
 }
 

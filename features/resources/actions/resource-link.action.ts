@@ -17,13 +17,7 @@ export async function attachResource(
   target: ResourceTarget,
   resourceId: string,
 ): Promise<FormState> {
-  const result = await link(target, [requireRecordId(resourceId)]);
-
-  if (result.status === "success") {
-    refresh();
-  }
-
-  return result;
+  return link(target, [requireRecordId(resourceId)]);
 }
 
 export async function attachChosenResources(

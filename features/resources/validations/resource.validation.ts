@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { FILE_EXTENSIONS } from "@/features/resources/types/resource.type";
+import type { FormState } from "@/lib/form-state";
 import { createRequiredTextSchema } from "@/lib/text-schema";
 
 const MAX_NAME_LENGTH = 200;
@@ -37,7 +38,7 @@ const detailsFields = {
     ),
 };
 
-export const newFileSchema = z.object({
+const newFileSchema = z.object({
   name: z
     .string()
     .min(1, "Choose a file.")
@@ -58,6 +59,20 @@ export const newFileSchema = z.object({
 
 export type NewFile = z.input<typeof newFileSchema>;
 export type NewFileInput = z.output<typeof newFileSchema>;
+
+export function parseNewFile(file: NewFile): {
+  data?: NewFileInput;
+  fieldErrors?: FormState["fieldErrors"];
+} {
+  const { data, error } = newFileSchema.safeParse(file);
+
+  if (!error) {
+    return { data };
+  }
+
+  const { name, sizeBytes, ...others } = z.flattenError(error).fieldErrors;
+  return { fieldErrors: { ...others, file: name ?? sizeBytes } };
+}
 
 export const resourceDetailsSchema = z.object({
   fileName: z
