@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { PasswordField } from "@/components/ui/password-field.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
@@ -31,9 +32,9 @@ export function PasswordForm() {
         hint={PASSWORD_HINT}
         errors={state.fieldErrors?.newPassword}
       />
-      <SubmitButton pendingLabel="Changing…" className="self-start">
-        Change password
-      </SubmitButton>
+      <FormActions>
+        <SubmitButton pendingLabel="Changing…">Change password</SubmitButton>
+      </FormActions>
     </form>
   );
 }

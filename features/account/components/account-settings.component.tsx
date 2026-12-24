@@ -1,9 +1,8 @@
-import { Fragment } from "react";
-import { Avatar } from "@/components/ui/avatar.component";
 import { signOutEverywhere } from "@/features/account/actions/account.action";
 import { AccountSection } from "@/features/account/components/account-section.component";
 import { PasswordForm } from "@/features/account/components/password-form.component";
 import { ProfileForm } from "@/features/account/components/profile-form.component";
+import { ProfileIdentity } from "@/features/account/components/profile-identity.component";
 import { getCurrentUser } from "@/features/account/services/account.service";
 import { SignOutForm } from "@/features/auth/components/sign-out-form.component";
 
@@ -11,19 +10,13 @@ export async function AccountSettings() {
   const user = await getCurrentUser();
 
   return (
-    <Fragment key={user.id}>
+    <div key={user.id} className="flex flex-col gap-10">
       <AccountSection
         title="Profile"
         description="Your name and the school where you teach."
       >
-        <div className="flex flex-col gap-6">
-          <Avatar
-            firstName={user.firstName}
-            lastName={user.lastName}
-            className="size-16 text-xl"
-          />
-          <ProfileForm user={user} />
-        </div>
+        <ProfileIdentity user={user} />
+        <ProfileForm user={user} />
       </AccountSection>
       <AccountSection
         title="Password"
@@ -40,6 +33,6 @@ export async function AccountSettings() {
           signOut={signOutEverywhere}
         />
       </AccountSection>
-    </Fragment>
+    </div>
   );
 }

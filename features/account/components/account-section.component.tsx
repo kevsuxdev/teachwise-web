@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Card } from "@/components/ui/card.component";
 
 type AccountSectionProps = {
   title: string;
@@ -12,12 +13,12 @@ export function AccountSection({
   children,
 }: AccountSectionProps) {
   return (
-    <section className="grid gap-6 border-t border-border py-10 md:grid-cols-[1fr_2fr] md:gap-12">
+    <section className="grid gap-4 md:grid-cols-[1fr_2fr] md:gap-10">
       <div>
-        <h2 className="text-lg font-semibold">{title}</h2>
-        <p className="mt-1 text-muted">{description}</p>
+        <h2 className="font-semibold">{title}</h2>
+        <p className="mt-1 text-sm text-pretty text-muted">{description}</p>
       </div>
-      <div>{children}</div>
+      <Card className="min-w-0 p-5 sm:p-6">{children}</Card>
     </section>
   );
 }

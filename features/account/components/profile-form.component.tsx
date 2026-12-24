@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { TextField } from "@/components/ui/text-field.component";
@@ -56,9 +57,9 @@ export function ProfileForm({ user }: { user: User }) {
         defaultValue={state.values?.institution ?? user.institution ?? ""}
         errors={state.fieldErrors?.institution}
       />
-      <SubmitButton pendingLabel="Saving…" className="self-start">
-        Save profile
-      </SubmitButton>
+      <FormActions>
+        <SubmitButton pendingLabel="Saving…">Save profile</SubmitButton>
+      </FormActions>
     </form>
   );
 }
