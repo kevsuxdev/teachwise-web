@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import { CardSkeleton } from "@/components/shared/card-skeleton.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { PageMain } from "@/components/shared/page-main.component";
-import { Card } from "@/components/ui/card.component";
-import { DeadlineForm } from "@/features/deadlines/components/deadline-form.component";
+import { NewDeadline } from "@/features/deadlines/components/new-deadline.component";
 
 export const metadata: Metadata = { title: "Add a deadline" };
 
-export default function NewDeadlinePage() {
+export default function NewDeadlinePage({
+  searchParams,
+}: PageProps<"/deadlines/new">) {
   return (
     <PageMain>
       <PageHeader title="Add a deadline" />
-      <Card className="max-w-2xl p-5 sm:p-6">
-        <DeadlineForm />
-      </Card>
+      <Suspense fallback={<CardSkeleton label="Loading the deadline form" />}>
+        <NewDeadline searchParams={searchParams} />
+      </Suspense>
     </PageMain>
   );
 }

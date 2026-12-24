@@ -5,22 +5,46 @@ import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
+import { SelectField } from "@/components/ui/select-field.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { TextField } from "@/components/ui/text-field.component";
-import { createDeadline } from "@/features/deadlines/actions/deadline.action";
+import { getClassLabel } from "@/features/classes/services/class-label.service";
+import type { ClassSummary } from "@/features/classes/types/class.type";
+import {
+  createDeadline,
+  updateDeadline,
+} from "@/features/deadlines/actions/deadline.action";
+import type { Deadline } from "@/features/deadlines/types/deadline.type";
 import { INITIAL_FORM_STATE } from "@/lib/form-state";
 import { submitWithoutReset } from "@/lib/submit-without-reset";
 
-export function DeadlineForm() {
+type DeadlineFormProps = {
+  classes: ClassSummary[];
+  deadline?: Deadline;
+  returnPath: string;
+  isFromCalendar?: boolean;
+};
+
+export function DeadlineForm(props: DeadlineFormProps) {
   return (
-    <FreshOnVisit>
-      <DeadlineFields />
+    <FreshOnVisit savedVersion={JSON.stringify(props.deadline)}>
+      <DeadlineFields {...props} />
     </FreshOnVisit>
   );
 }
 
-function DeadlineFields() {
-  const [state, action] = useActionState(createDeadline, INITIAL_FORM_STATE);
+function DeadlineFields({
+  classes,
+  deadline,
+  returnPath,
+  isFromCalendar = false,
+}: DeadlineFormProps) {
+  const [{ status, message, fieldErrors }, action] = useActionState(
+    deadline
+      ? updateDeadline.bind(null, deadline.id)
+      : createDeadline.bind(null, isFromCalendar),
+    INITIAL_FORM_STATE,
+  );
 
   return (
     <form
@@ -29,24 +53,45 @@ function DeadlineFields() {
       noValidate
       className="flex flex-col gap-5"
     >
-      {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
+      {message && (
+        <FormMessage tone={status === "success" ? "success" : "error"}>
+          {message}
+        </FormMessage>
+      )}
       <TextField
         label="What is due"
         name="title"
         autoComplete="off"
+        defaultValue={deadline?.title}
         hint="For example, Submit first quarter grades."
-        errors={state.fieldErrors?.title}
+        errors={fieldErrors?.title}
       />
       <TextField
         label="Due date"
         name="dueOn"
         type="date"
-        errors={state.fieldErrors?.dueOn}
+        defaultValue={deadline?.dueOn}
+        errors={fieldErrors?.dueOn}
       />
+      <SelectField
+        label="Class (optional)"
+        name="classId"
+        defaultValue={deadline?.class?.id ?? ""}
+        errors={fieldErrors?.classId}
+      >
+        <option value="">No class</option>
+        {classes.map((option) => (
+          <option key={option.id} value={option.id}>
+            {getClassLabel(option)}
+          </option>
+        ))}
+      </SelectField>
       <FormActions>
-        <SubmitButton pendingLabel="Adding…">Add deadline</SubmitButton>
-        <ButtonLink href="/dashboard" variant="secondary">
-          Cancel
+        <SubmitButton pendingLabel={deadline ? "Saving…" : "Adding…"}>
+          {deadline ? "Save changes" : "Add deadline"}
+        </SubmitButton>
+        <ButtonLink href={returnPath} variant="secondary">
+          {deadline ? "Back to the calendar" : "Cancel"}
         </ButtonLink>
       </FormActions>
     </form>
