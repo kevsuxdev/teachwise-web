@@ -1,5 +1,4 @@
 import "server-only";
-import { redirect } from "next/navigation";
 import { cache } from "react";
 import { z } from "zod";
 import type { User } from "@/features/account/types/user.type";
@@ -7,8 +6,9 @@ import type {
   ChangePasswordInput,
   ProfileInput,
 } from "@/features/account/validations/account.validation";
-import { api, isApiError } from "@/lib/api";
-import { getAuthorizationHeaders, getSessionToken } from "@/lib/session";
+import { api } from "@/lib/api";
+import { getAuthorized } from "@/lib/authorized-request";
+import { getAuthorizationHeaders } from "@/lib/session";
 
 const userSchema: z.ZodType<User> = z.object({
   id: z.string(),
@@ -19,24 +19,9 @@ const userSchema: z.ZodType<User> = z.object({
   institution: z.string().nullable(),
 });
 
-export const getCurrentUser = cache(async (): Promise<User> => {
-  if (!(await getSessionToken())) {
-    redirect("/login");
-  }
-
-  try {
-    const { data } = await api.get<unknown>("/users/me", {
-      headers: await getAuthorizationHeaders(),
-    });
-    return userSchema.parse(data);
-  } catch (error) {
-    if (isApiError(error, 401)) {
-      redirect("/login");
-    }
-
-    throw error;
-  }
-});
+export const getCurrentUser = cache((): Promise<User> =>
+  getAuthorized("/users/me", userSchema),
+);
 
 export async function saveProfile(profile: ProfileInput): Promise<void> {
   await api.patch("/users/me", profile, {

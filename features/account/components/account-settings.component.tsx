@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { Avatar } from "@/components/ui/avatar.component";
 import { signOutEverywhere } from "@/features/account/actions/account.action";
 import { AccountSection } from "@/features/account/components/account-section.component";
 import { PasswordForm } from "@/features/account/components/password-form.component";
@@ -15,7 +16,14 @@ export async function AccountSettings() {
         title="Profile"
         description="Your name and the school where you teach."
       >
-        <ProfileForm user={user} />
+        <div className="flex flex-col gap-6">
+          <Avatar
+            firstName={user.firstName}
+            lastName={user.lastName}
+            className="size-16 text-xl"
+          />
+          <ProfileForm user={user} />
+        </div>
       </AccountSection>
       <AccountSection
         title="Password"
