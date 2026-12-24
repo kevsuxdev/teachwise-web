@@ -6,8 +6,8 @@ type SubjectTileProps = {
 
 export function SubjectTile({
   name,
-  toneClassName = "text-link",
-  className = "size-10 text-sm",
+  toneClassName = "text-muted",
+  className = "size-10 rounded-lg text-sm",
 }: SubjectTileProps) {
   const initials = name
     .split(/\s+/)
@@ -18,9 +18,9 @@ export function SubjectTile({
   return (
     <span
       aria-hidden
-      className={`flex shrink-0 items-center justify-center rounded-lg bg-current/12 font-semibold uppercase ${toneClassName} ${className}`}
+      className={`flex shrink-0 items-center justify-center bg-current font-semibold uppercase ${toneClassName} ${className}`}
     >
-      {initials}
+      <span className="text-card">{initials}</span>
     </span>
   );
 }

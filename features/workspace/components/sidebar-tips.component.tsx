@@ -15,10 +15,11 @@ export function SidebarTips({ children }: { children: ReactNode }) {
       target instanceof Element
         ? target.closest<HTMLElement>("a, button")
         : null;
-    const name = item?.innerText.trim().split("\n")[0];
+    const label = item?.querySelector<HTMLElement>("[data-label]") ?? item;
+    const name = label?.innerText.trim().split("\n")[0];
     const note = item?.querySelector<HTMLElement>("[data-note]")?.dataset.note;
 
-    if (!item || !name || !isSidebarCollapsed()) {
+    if (!item || !name || item.closest("[popover]") || !isSidebarCollapsed()) {
       setTip(null);
       return;
     }
@@ -52,7 +53,7 @@ export function SidebarTips({ children }: { children: ReactNode }) {
         <span
           aria-hidden
           style={{ top: tip.top, left: tip.left }}
-          className="pointer-events-none fixed -translate-y-1/2 rounded-lg bg-foreground px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-background transition-opacity delay-150 duration-150 starting:opacity-0"
+          className="pointer-events-none fixed -translate-y-1/2 rounded-lg border border-border bg-card px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-foreground transition-opacity delay-150 duration-150 starting:opacity-0"
         >
           {tip.text}
         </span>
