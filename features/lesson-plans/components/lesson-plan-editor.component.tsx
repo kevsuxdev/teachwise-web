@@ -1,4 +1,7 @@
 import { Suspense } from "react";
+import { CopyIcon } from "@/components/icons/copy.icon";
+import { PrintIcon } from "@/components/icons/print.icon";
+import { TrashIcon } from "@/components/icons/trash.icon";
 import { AiAssistedBadge } from "@/components/shared/ai-assisted-badge.component";
 import { CardSkeleton } from "@/components/shared/card-skeleton.component";
 import { PageColumns } from "@/components/shared/page-columns.component";
@@ -44,22 +47,26 @@ export async function LessonPlanEditor({ params }: LessonPlanEditorProps) {
         action={
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={`/lesson-plans/${id}/print`} variant="secondary">
+              <PrintIcon className="size-5 shrink-0" />
               Print or PDF
             </ButtonLink>
             <ButtonLink
               href={`/lesson-plans/new?from=${id}`}
               variant="secondary"
             >
+              <CopyIcon className="size-5 shrink-0" />
               Duplicate
             </ButtonLink>
             <TemplateButton lessonPlan={lessonPlan} />
             <ConfirmButton
+              variant="secondary-danger"
               title={`Delete ${lessonPlan.title}?`}
               description="This lesson plan will be deleted for good. This can’t be undone. Its attached files stay in your resources."
               confirmLabel="Delete lesson plan"
               pendingLabel="Deleting…"
               action={removeLessonPlan.bind(null, id)}
             >
+              <TrashIcon className="size-5 shrink-0" />
               Delete
             </ConfirmButton>
           </div>

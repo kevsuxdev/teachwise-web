@@ -73,7 +73,7 @@ export function ChoiceFields({
               />
               {choices.length > MIN_CHOICES && (
                 <Button
-                  variant="quiet"
+                  variant="quiet-danger"
                   aria-label={`Remove choice ${letter}`}
                   onClick={() => setChoices(choices.toSpliced(index, 1))}
                 >

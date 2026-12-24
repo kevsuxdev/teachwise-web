@@ -1,5 +1,6 @@
 "use client";
 
+import { PencilIcon } from "@/components/icons/pencil.icon";
 import { DialogForm } from "@/components/ui/dialog-form.component";
 import { updateQuiz } from "@/features/quizzes/actions/quiz.action";
 import { QuizFields } from "@/features/quizzes/components/quiz-fields.component";
@@ -12,7 +13,12 @@ export function QuizEditor({ quiz, subjects }: QuizEditorProps) {
   return (
     <DialogForm
       title="Edit quiz details"
-      trigger="Edit details"
+      trigger={
+        <>
+          <PencilIcon className="size-5 shrink-0" />
+          Edit details
+        </>
+      }
       submitLabel="Save details"
       action={updateQuiz.bind(null, quiz.id)}
     >

@@ -45,7 +45,7 @@ export async function TemplateList() {
             </div>
             <div className="relative -mr-3">
               <ConfirmButton
-                variant="quiet"
+                variant="quiet-danger"
                 label={`Delete ${name}`}
                 title={`Delete ${name}?`}
                 description="Lesson plans you made from this template are kept."

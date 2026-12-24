@@ -14,7 +14,7 @@ import type { FolderWithUse } from "@/features/resources/types/resource.type";
 
 export function FolderTile({ folder }: { folder: FolderWithUse }) {
   return (
-    <li className="relative flex items-center rounded-2xl border border-border bg-card pr-2 transition-colors hover:border-field-border">
+    <li className="relative flex items-center rounded-2xl border border-border bg-card pr-2 transition-colors hover:border-link/60">
       <RecordMenu
         noun="folder"
         name={folder.name}

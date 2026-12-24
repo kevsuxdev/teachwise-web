@@ -85,7 +85,7 @@ export function QuizQuestionRow({
           onMoveDown={onMoveDown}
         />
         <Button
-          variant="quiet"
+          variant="quiet-danger"
           aria-label={`Remove ${title}`}
           onClick={onRemove}
         >

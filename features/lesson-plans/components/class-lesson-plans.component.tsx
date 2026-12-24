@@ -1,9 +1,11 @@
 import { BookIcon } from "@/components/icons/book.icon";
+import { PlusIcon } from "@/components/icons/plus.icon";
 import { EmptyMessage } from "@/components/shared/empty-message.component";
 import { ListCard } from "@/components/shared/list-card.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { TextLink } from "@/components/ui/text-link.component";
+import { EventIcon } from "@/features/calendar/components/event-icon.component";
 import { LessonPlanRow } from "@/features/lesson-plans/components/lesson-plan-row.component";
 import { getLessonPlans } from "@/features/lesson-plans/services/lesson-plan.service";
 import { createRecordPath } from "@/lib/create-record-path";
@@ -15,12 +17,13 @@ export async function ClassLessonPlans({ classId }: { classId: string }) {
 
   return (
     <ListCard
-      toolbar={
-        <CardHeader title="Lesson plans">
+      header={
+        <CardHeader title="Lesson plans" icon={<EventIcon type="lesson" />}>
           <ButtonLink
             href={createRecordPath("/lesson-plans/new", classId)}
             variant="secondary"
           >
+            <PlusIcon className="size-5 shrink-0" />
             Plan a lesson
           </ButtonLink>
         </CardHeader>

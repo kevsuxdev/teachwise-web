@@ -1,5 +1,8 @@
 import { redirect } from "next/navigation";
 import { FolderIcon } from "@/components/icons/folder.icon";
+import { PencilIcon } from "@/components/icons/pencil.icon";
+import { TrashIcon } from "@/components/icons/trash.icon";
+import { BackLink } from "@/components/shared/back-link.component";
 import { EmptyMessage } from "@/components/shared/empty-message.component";
 import { ListCard } from "@/components/shared/list-card.component";
 import { ListFilters } from "@/components/shared/list-filters.component";
@@ -9,7 +12,6 @@ import { PageHeader } from "@/components/shared/page-header.component";
 import { Pagination } from "@/components/shared/pagination.component";
 import { RemovalNotice } from "@/components/shared/removal-notice.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
-import { TextLink } from "@/components/ui/text-link.component";
 import { removeOpenFolder } from "@/features/resources/actions/resource.action";
 import { FolderForm } from "@/features/resources/components/folder-form.component";
 import { FolderMark } from "@/features/resources/components/folder-mark.component";
@@ -61,9 +63,7 @@ export async function FolderDetails({
 
   return (
     <RemovalNotice>
-      <p className="mb-4 text-sm">
-        <TextLink href="/resources">All resources</TextLink>
-      </p>
+      <BackLink href="/resources">All resources</BackLink>
       <PageHeader
         icon={<FolderMark color={folder.color} className="size-12" />}
         title={folder.name}
@@ -71,16 +71,20 @@ export async function FolderDetails({
         action={
           <PageActions>
             <ConfirmButton
-              variant="quiet"
+              variant="secondary-danger"
               title={`Delete ${folder.name}?`}
               description={<FolderWarning folder={folder} />}
               confirmLabel="Delete folder"
               pendingLabel="Deleting…"
               action={removeOpenFolder.bind(null, folderId)}
             >
+              <TrashIcon className="size-5 shrink-0" />
               Delete
             </ConfirmButton>
-            <FolderForm folder={folder}>Edit folder</FolderForm>
+            <FolderForm folder={folder}>
+              <PencilIcon className="size-5 shrink-0" />
+              Edit folder
+            </FolderForm>
             <UploadAction folderId={folderId} />
           </PageActions>
         }

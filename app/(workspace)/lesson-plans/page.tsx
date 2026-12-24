@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { BookmarkIcon } from "@/components/icons/bookmark.icon";
 import { ListSkeleton } from "@/components/shared/list-skeleton.component";
 import { PageActions } from "@/components/shared/page-actions.component";
 import { PageHeader } from "@/components/shared/page-header.component";
@@ -20,6 +21,7 @@ export default function LessonPlansPage({
         action={
           <PageActions>
             <ButtonLink href="/lesson-plans/templates" variant="secondary">
+              <BookmarkIcon className="size-5 shrink-0" />
               Templates
             </ButtonLink>
             <PlanLessonLink />

@@ -1,5 +1,6 @@
 "use client";
 
+import { BookmarkIcon } from "@/components/icons/bookmark.icon";
 import { DialogForm } from "@/components/ui/dialog-form.component";
 import { TextField } from "@/components/ui/text-field.component";
 import { createLessonTemplate } from "@/features/lesson-plans/actions/lesson-template.action";
@@ -11,7 +12,12 @@ export function TemplateButton({ lessonPlan }: TemplateButtonProps) {
   return (
     <DialogForm
       title="Save as a template"
-      trigger="Save as template"
+      trigger={
+        <>
+          <BookmarkIcon className="size-5 shrink-0" />
+          Save as template
+        </>
+      }
       submitLabel="Save template"
       action={createLessonTemplate.bind(null, lessonPlan.id)}
     >

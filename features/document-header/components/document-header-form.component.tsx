@@ -117,7 +117,7 @@ function DocumentHeaderFields({ header }: DocumentHeaderFormProps) {
       <FormActions>
         <SubmitButton pendingLabel="Saving…">Save header</SubmitButton>
         {shown.logo && (
-          <Button variant="secondary" onClick={removeLogo}>
+          <Button variant="secondary-danger" onClick={removeLogo}>
             Remove logo
           </Button>
         )}

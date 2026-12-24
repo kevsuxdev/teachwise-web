@@ -37,7 +37,7 @@ export function AttachedResourceRow({
           Download
         </a>
         <ActionButton
-          variant="quiet"
+          variant="quiet-danger"
           aria-label={`Remove ${name}`}
           pendingLabel="Removing…"
           action={detachResource.bind(null, target, id)}

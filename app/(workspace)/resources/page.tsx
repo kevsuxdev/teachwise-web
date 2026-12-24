@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { FolderIcon } from "@/components/icons/folder.icon";
 import { ListSkeleton } from "@/components/shared/list-skeleton.component";
 import { PageActions } from "@/components/shared/page-actions.component";
 import { PageHeader } from "@/components/shared/page-header.component";
@@ -20,7 +21,10 @@ export default function ResourcesPage({
         title="Resources"
         action={
           <PageActions>
-            <FolderForm>New folder</FolderForm>
+            <FolderForm>
+              <FolderIcon className="size-5 shrink-0" />
+              New folder
+            </FolderForm>
             <Suspense fallback={<Button disabled>Upload files</Button>}>
               <UploadAction />
             </Suspense>

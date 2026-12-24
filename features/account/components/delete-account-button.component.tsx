@@ -9,6 +9,7 @@ export function DeleteAccountButton() {
     <DialogForm
       title="Delete your account?"
       trigger="Delete account"
+      variant="secondary-danger"
       submitLabel="Delete everything"
       pendingLabel="Deleting…"
       submitVariant="danger"

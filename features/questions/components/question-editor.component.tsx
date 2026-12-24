@@ -1,3 +1,4 @@
+import { TrashIcon } from "@/components/icons/trash.icon";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { Card } from "@/components/ui/card.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
@@ -34,12 +35,14 @@ export async function QuestionEditor({
         action={
           quizCount === 0 && (
             <ConfirmButton
+              variant="secondary-danger"
               title="Delete this question?"
               description="No quiz uses it. This can’t be undone."
               confirmLabel="Delete question"
               pendingLabel="Deleting…"
               action={removeQuestion.bind(null, id)}
             >
+              <TrashIcon className="size-5 shrink-0" />
               Delete
             </ConfirmButton>
           )

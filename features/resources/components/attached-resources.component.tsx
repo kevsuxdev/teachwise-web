@@ -17,7 +17,7 @@ export async function AttachedResources({
 
   return (
     <ListCard
-      toolbar={
+      header={
         <CardHeader title="Attached files">
           <p className="text-sm text-muted tabular-nums">
             {items.length} of {maxItems}

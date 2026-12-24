@@ -1,3 +1,5 @@
+import { PrintIcon } from "@/components/icons/print.icon";
+import { TrashIcon } from "@/components/icons/trash.icon";
 import { AiAssistedBadge } from "@/components/shared/ai-assisted-badge.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { Badge } from "@/components/ui/badge.component";
@@ -35,15 +37,18 @@ export async function MaterialEditor({ params }: MaterialEditorProps) {
               href={`/assistant/materials/${id}/print`}
               variant="secondary"
             >
+              <PrintIcon className="size-5 shrink-0" />
               Print or PDF
             </ButtonLink>
             <ConfirmButton
+              variant="secondary-danger"
               title={`Delete ${material.title}?`}
               description="This material will be deleted for good. This can’t be undone."
               confirmLabel="Delete material"
               pendingLabel="Deleting…"
               action={removeMaterial.bind(null, id)}
             >
+              <TrashIcon className="size-5 shrink-0" />
               Delete
             </ConfirmButton>
           </div>
