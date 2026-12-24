@@ -1,0 +1,57 @@
+import { SelectField } from "@/components/ui/select-field.component";
+import { TextAreaField } from "@/components/ui/text-area-field.component";
+import { TextField } from "@/components/ui/text-field.component";
+import type { QuizSummary } from "@/features/quizzes/types/quiz.type";
+import type { Subject } from "@/features/subjects/types/subject.type";
+import type { FormState } from "@/lib/form-state";
+
+type QuizFieldsProps = {
+  quiz?: QuizSummary;
+  subjects: Subject[];
+  fieldErrors: FormState["fieldErrors"];
+};
+
+export function QuizFields({ quiz, subjects, fieldErrors }: QuizFieldsProps) {
+  return (
+    <>
+      <TextField
+        label="Title"
+        name="title"
+        autoComplete="off"
+        defaultValue={quiz?.title}
+        errors={fieldErrors?.title}
+      />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <SelectField
+          label="Subject (optional)"
+          name="subjectId"
+          defaultValue={quiz?.subject?.id ?? ""}
+          errors={fieldErrors?.subjectId}
+        >
+          <option value="">No subject</option>
+          {subjects.map(({ id, name }) => (
+            <option key={id} value={id}>
+              {name}
+            </option>
+          ))}
+        </SelectField>
+        <TextField
+          label="Minutes allowed (optional)"
+          name="timeLimitMinutes"
+          inputMode="numeric"
+          autoComplete="off"
+          defaultValue={quiz?.timeLimitMinutes ?? ""}
+          errors={fieldErrors?.timeLimitMinutes}
+        />
+      </div>
+      <TextAreaField
+        label="Instructions (optional)"
+        name="instructions"
+        rows={3}
+        defaultValue={quiz?.instructions ?? ""}
+        hint="Printed at the top of the student copy."
+        errors={fieldErrors?.instructions}
+      />
+    </>
+  );
+}

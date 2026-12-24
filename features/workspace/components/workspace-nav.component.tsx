@@ -2,6 +2,7 @@ import { AccountIcon } from "@/components/icons/account.icon";
 import { BookIcon } from "@/components/icons/book.icon";
 import { ClassesIcon } from "@/components/icons/classes.icon";
 import { DashboardIcon } from "@/components/icons/dashboard.icon";
+import { QuizIcon } from "@/components/icons/quiz.icon";
 import { SparkleIcon } from "@/components/icons/sparkle.icon";
 import { NavLink } from "@/components/ui/nav-link.component";
 
@@ -25,6 +26,9 @@ export function WorkspaceNav() {
         icon={<BookIcon className="size-5 shrink-0" />}
       >
         Lesson plans
+      </NavLink>
+      <NavLink href="/quizzes" icon={<QuizIcon className="size-5 shrink-0" />}>
+        Quizzes
       </NavLink>
       <NavLink
         href="/assistant"

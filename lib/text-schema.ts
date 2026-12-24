@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const MAX_NAME_LENGTH = 100;
+export const MAX_NAME_LENGTH = 100;
 
 export function createOptionalTextSchema(maxLength: number) {
   return z
