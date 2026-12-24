@@ -17,3 +17,14 @@ export function groupByAcademicPeriod(classes: Class[]): ClassesInPeriod[] {
     classes: group,
   }));
 }
+
+export function isActive({ academicPeriod }: Class, today: string): boolean {
+  return academicPeriod.endsOn >= today;
+}
+
+export function isCurrentPeriod(
+  { startsOn, endsOn }: AcademicPeriod,
+  today: string,
+): boolean {
+  return startsOn <= today && today <= endsOn;
+}

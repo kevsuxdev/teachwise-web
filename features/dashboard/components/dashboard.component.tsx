@@ -1,19 +1,25 @@
+import { SlidersIcon } from "@/components/icons/sliders.icon";
 import { PageHeader } from "@/components/shared/page-header.component";
+import { ButtonLink } from "@/components/ui/button-link.component";
 import { getCurrentUser } from "@/features/account/services/account.service";
 import { getClasses } from "@/features/classes/services/class.service";
-import { ClassGroup } from "@/features/dashboard/components/class-group.component";
-import { CreateClassLink } from "@/features/dashboard/components/create-class-link.component";
 import { NoClasses } from "@/features/dashboard/components/no-classes.component";
-import { groupByAcademicPeriod } from "@/features/dashboard/services/class-group.service";
-import { getSubjectTones } from "@/features/dashboard/services/subject-tone.service";
+import { QuickActions } from "@/features/dashboard/components/quick-actions.component";
+import { WidgetList } from "@/features/dashboard/components/widget-list.component";
+import { isActive } from "@/features/dashboard/services/class-group.service";
+import { getWidgets } from "@/features/dashboard/services/dashboard-layout.service";
+import { formatCount } from "@/lib/format-count";
+import { getToday } from "@/lib/today";
 
 export async function Dashboard() {
-  const [{ firstName }, { items, total }] = await Promise.all([
+  const [{ firstName }, { items }, widgets, today] = await Promise.all([
     getCurrentUser(),
     getClasses(),
+    getWidgets(),
+    getToday(),
   ]);
 
-  if (total === 0) {
+  if (items.length === 0) {
     return (
       <>
         <PageHeader title="Dashboard" />
@@ -22,35 +28,40 @@ export async function Dashboard() {
     );
   }
 
-  const subjectTones = getSubjectTones(items);
-  const classCount = formatCount(total, "class", "classes");
-  const subjectCount = formatCount(subjectTones.size, "subject", "subjects");
+  const activeClasses = items.filter((item) => isActive(item, today));
+  const visibleWidgets = widgets.filter(({ isVisible }) => isVisible);
 
   return (
     <>
       <PageHeader
         title="Dashboard"
-        description={`Hello, ${firstName}. You have ${classCount} in ${subjectCount}.`}
-        action={<CreateClassLink />}
+        description={`Hello, ${firstName}. ${describeClasses(
+          activeClasses.length,
+          new Set(activeClasses.map(({ subject }) => subject.id)).size,
+        )}`}
+        action={
+          <ButtonLink href="/dashboard/customize" variant="quiet">
+            <SlidersIcon className="size-5 shrink-0" />
+            Customize
+          </ButtonLink>
+        }
       />
-      <div className="flex flex-col gap-6">
-        {groupByAcademicPeriod(items).map((group) => (
-          <ClassGroup
-            key={group.academicPeriod.id}
-            {...group}
-            subjectTones={subjectTones}
-          />
-        ))}
-        {total > items.length && (
-          <p className="text-sm text-muted">
-            Showing the {items.length} most recent of {total} classes.
-          </p>
-        )}
-      </div>
+      <QuickActions />
+      {visibleWidgets.length === 0 ? (
+        <p className="text-muted">
+          Every section is hidden. Choose Customize to show them again.
+        </p>
+      ) : (
+        <WidgetList widgets={visibleWidgets} />
+      )}
     </>
   );
 }
 
-function formatCount(count: number, singular: string, plural: string): string {
-  return `${count} ${count === 1 ? singular : plural}`;
+function describeClasses(classCount: number, subjectCount: number): string {
+  if (classCount === 0) {
+    return "None of your classes are in a current or upcoming term.";
+  }
+
+  return `You have ${formatCount(classCount, "active class", "active classes")} in ${formatCount(subjectCount, "subject")}.`;
 }

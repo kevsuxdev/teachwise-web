@@ -44,6 +44,7 @@ export function ClassPreview() {
           academicPeriod={ACADEMIC_PERIOD}
           classes={SAMPLE_CLASSES}
           subjectTones={getSubjectTones(SAMPLE_CLASSES)}
+          isSample
         />
       </div>
       <figcaption className="mt-4 text-sm text-panel-muted">
