@@ -1,7 +1,7 @@
 import { SelectField } from "@/components/ui/select-field.component";
-import { TextField } from "@/components/ui/text-field.component";
 import { NewRecordFields } from "@/features/classes/components/new-record-fields.component";
 import { NEW_RECORD } from "@/features/classes/types/class.type";
+import { SubjectFields } from "@/features/subjects/components/subject-fields.component";
 import type { Subject } from "@/features/subjects/types/subject.type";
 import type { FormState } from "@/lib/form-state";
 
@@ -43,20 +43,7 @@ export function SubjectChoice({
       )}
       {subjectId === NEW_RECORD && (
         <NewRecordFields legend="New subject">
-          <div className="grid gap-5 sm:grid-cols-[2fr_1fr]">
-            <TextField
-              label="Subject name"
-              name="subjectName"
-              autoComplete="off"
-              errors={fieldErrors?.subjectName}
-            />
-            <TextField
-              label="Code (optional)"
-              name="subjectCode"
-              autoComplete="off"
-              errors={fieldErrors?.subjectCode}
-            />
-          </div>
+          <SubjectFields fieldErrors={fieldErrors} />
         </NewRecordFields>
       )}
     </div>

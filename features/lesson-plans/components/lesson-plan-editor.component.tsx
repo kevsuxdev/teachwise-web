@@ -17,11 +17,20 @@ export async function LessonPlanEditor({ params }: LessonPlanEditorProps) {
     getClasses(),
   ]);
 
+  const isListed = classes.items.some(
+    ({ id: classId }) => classId === lessonPlan.class.id,
+  );
+
   return (
     <>
       <PageHeader title="Edit lesson plan" />
       <Card className="max-w-3xl p-5 sm:p-6">
-        <LessonPlanForm classes={classes.items} lessonPlan={lessonPlan} />
+        <LessonPlanForm
+          classes={
+            isListed ? classes.items : [lessonPlan.class, ...classes.items]
+          }
+          lessonPlan={lessonPlan}
+        />
       </Card>
     </>
   );

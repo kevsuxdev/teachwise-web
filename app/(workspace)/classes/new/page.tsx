@@ -8,13 +8,15 @@ import { NewClass } from "@/features/classes/components/new-class.component";
 
 export const metadata: Metadata = { title: "Create a class" };
 
-export default function NewClassPage() {
+export default function NewClassPage({
+  searchParams,
+}: PageProps<"/classes/new">) {
   return (
     <PageMain>
       <PageHeader title="Create a class" />
       <Card className="max-w-2xl p-5 sm:p-6">
         <Suspense fallback={<FormSkeleton label="Loading the class form" />}>
-          <NewClass />
+          <NewClass searchParams={searchParams} />
         </Suspense>
       </Card>
     </PageMain>

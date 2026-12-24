@@ -3,9 +3,13 @@ import { cache } from "react";
 import { z } from "zod";
 import { academicPeriodSchema } from "@/features/academic-periods/services/academic-period.service";
 import type { Class, ClassSummary } from "@/features/classes/types/class.type";
-import type { NewClass } from "@/features/classes/validations/class.validation";
+import type { ClassInput } from "@/features/classes/validations/class.validation";
 import { subjectSchema } from "@/features/subjects/services/subject.service";
-import { getAuthorized, postAuthorized } from "@/lib/authorized-request";
+import {
+  getAuthorized,
+  postAuthorized,
+  sendAuthorized,
+} from "@/lib/authorized-request";
 import { createPageSchema, MAX_PAGE_SIZE, type Page } from "@/lib/page";
 
 export const classSummarySchema: z.ZodType<ClassSummary> = z.object({
@@ -19,20 +23,52 @@ const classSchema: z.ZodType<Class> = z.object({
   name: z.string(),
   section: z.string().nullable(),
   scheduleNotes: z.string().nullable(),
+  description: z.string().nullable(),
+  archivedAt: z.string().nullable(),
   subject: subjectSchema,
   academicPeriod: academicPeriodSchema,
 });
 
-export const getClasses = cache((): Promise<Page<Class>> =>
-  getAuthorized("/classes", createPageSchema(classSchema), {
-    pageSize: MAX_PAGE_SIZE,
-  }),
-);
+export type ClassFilters = {
+  search?: string;
+  subjectId?: string;
+  academicPeriodId?: string;
+  isArchived?: boolean;
+  page?: number;
+};
 
-export async function getClass(id: string): Promise<Class> {
-  return getAuthorized(`/classes/${id}`, classSchema);
+export async function findClasses(filters: ClassFilters): Promise<Page<Class>> {
+  return getAuthorized("/classes", createPageSchema(classSchema), {
+    pageSize: MAX_PAGE_SIZE,
+    ...filters,
+  });
 }
 
-export async function saveClass(newClass: NewClass): Promise<void> {
-  await postAuthorized("/classes", newClass, z.unknown());
+export const getClasses = cache(() => findClasses({ isArchived: false }));
+
+export const getClass = cache((id: string): Promise<Class> =>
+  getAuthorized(`/classes/${id}`, classSchema),
+);
+
+export async function saveNewClass(newClass: ClassInput): Promise<string> {
+  const { id } = await postAuthorized(
+    "/classes",
+    newClass,
+    z.object({ id: z.string() }),
+  );
+  return id;
+}
+
+export async function saveClass(
+  id: string,
+  changes: ClassInput,
+): Promise<void> {
+  await sendAuthorized("put", `/classes/${id}`, changes);
+}
+
+export async function saveClassArchived(
+  id: string,
+  isArchived: boolean,
+): Promise<void> {
+  await sendAuthorized("patch", `/classes/${id}`, { isArchived });
 }

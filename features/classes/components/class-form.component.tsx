@@ -6,12 +6,16 @@ import { ButtonLink } from "@/components/ui/button-link.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
+import { TextAreaField } from "@/components/ui/text-area-field.component";
 import { TextField } from "@/components/ui/text-field.component";
 import type { AcademicPeriod } from "@/features/academic-periods/types/academic-period.type";
-import { createClass } from "@/features/classes/actions/class.action";
+import {
+  createClass,
+  updateClass,
+} from "@/features/classes/actions/class.action";
 import { AcademicPeriodChoice } from "@/features/classes/components/academic-period-choice.component";
 import { SubjectChoice } from "@/features/classes/components/subject-choice.component";
-import { NEW_RECORD } from "@/features/classes/types/class.type";
+import { NEW_RECORD, type Class } from "@/features/classes/types/class.type";
 import type { Subject } from "@/features/subjects/types/subject.type";
 import { INITIAL_FORM_STATE, type FormState } from "@/lib/form-state";
 import { submitWithoutReset } from "@/lib/submit-without-reset";
@@ -19,25 +23,41 @@ import { submitWithoutReset } from "@/lib/submit-without-reset";
 type ClassFormProps = {
   subjects: Subject[];
   academicPeriods: AcademicPeriod[];
+  source?: Class;
+  isEditing?: boolean;
 };
 
 export function ClassForm(props: ClassFormProps) {
   return (
-    <FreshOnVisit>
+    <FreshOnVisit savedVersion={JSON.stringify(props.source)}>
       <ClassFields {...props} />
     </FreshOnVisit>
   );
 }
 
-function ClassFields({ subjects, academicPeriods }: ClassFormProps) {
-  const [chosenSubjectId, setSubjectId] = useState<string>();
-  const [chosenPeriodId, setAcademicPeriodId] = useState<string>();
+function ClassFields({
+  subjects,
+  academicPeriods,
+  source,
+  isEditing = false,
+}: ClassFormProps) {
+  const [chosenSubjectId, setSubjectId] = useState(source?.subject.id);
+  const [chosenPeriodId, setAcademicPeriodId] = useState(
+    isEditing ? source?.academicPeriod.id : undefined,
+  );
   const subjectId = chosenSubjectId ?? (subjects.length > 0 ? "" : NEW_RECORD);
+  const newestPeriodId = academicPeriods[0]?.id ?? NEW_RECORD;
   const academicPeriodId =
-    chosenPeriodId ?? academicPeriods[0]?.id ?? NEW_RECORD;
+    chosenPeriodId ??
+    (newestPeriodId === source?.academicPeriod.id
+      ? NEW_RECORD
+      : newestPeriodId);
   const [state, action] = useActionState(
-    async (previous: FormState, formData: FormData) => {
-      const next = await createClass(previous, formData);
+    async (_previous: FormState, formData: FormData) => {
+      const next =
+        isEditing && source
+          ? await updateClass(source.id, formData)
+          : await createClass(formData);
 
       if (next.values) {
         setSubjectId(next.values.subjectId);
@@ -62,12 +82,14 @@ function ClassFields({ subjects, academicPeriods }: ClassFormProps) {
           label="Class name"
           name="name"
           autoComplete="off"
+          defaultValue={source?.name}
           errors={state.fieldErrors?.name}
         />
         <TextField
           label="Section (optional)"
           name="section"
           autoComplete="off"
+          defaultValue={source?.section ?? ""}
           errors={state.fieldErrors?.section}
         />
       </div>
@@ -75,8 +97,16 @@ function ClassFields({ subjects, academicPeriods }: ClassFormProps) {
         label="Schedule (optional)"
         name="scheduleNotes"
         autoComplete="off"
+        defaultValue={source?.scheduleNotes ?? ""}
         hint="For example, Mon and Wed, 8:00–9:30, Room 204."
         errors={state.fieldErrors?.scheduleNotes}
+      />
+      <TextAreaField
+        label="Description (optional)"
+        name="description"
+        rows={3}
+        defaultValue={source?.description ?? ""}
+        errors={state.fieldErrors?.description}
       />
       <SubjectChoice
         subjects={subjects}
@@ -91,8 +121,15 @@ function ClassFields({ subjects, academicPeriods }: ClassFormProps) {
         fieldErrors={state.fieldErrors}
       />
       <FormActions>
-        <SubmitButton pendingLabel="Creating…">Create class</SubmitButton>
-        <ButtonLink href="/dashboard" variant="secondary">
+        {isEditing ? (
+          <SubmitButton pendingLabel="Saving…">Save changes</SubmitButton>
+        ) : (
+          <SubmitButton pendingLabel="Creating…">Create class</SubmitButton>
+        )}
+        <ButtonLink
+          href={source ? `/classes/${source.id}` : "/dashboard"}
+          variant="secondary"
+        >
           Cancel
         </ButtonLink>
       </FormActions>

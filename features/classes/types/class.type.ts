@@ -10,6 +10,8 @@ export type Class = {
   name: string;
   section: string | null;
   scheduleNotes: string | null;
+  description: string | null;
+  archivedAt: string | null;
   subject: Subject;
   academicPeriod: AcademicPeriod;
 };

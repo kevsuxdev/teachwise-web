@@ -4,27 +4,35 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { createAcademicPeriod } from "@/features/academic-periods/services/academic-period.service";
 import { newAcademicPeriodSchema } from "@/features/academic-periods/validations/academic-period.validation";
-import { saveClass } from "@/features/classes/services/class.service";
+import {
+  saveClass,
+  saveClassArchived,
+  saveNewClass,
+} from "@/features/classes/services/class.service";
 import { NEW_RECORD } from "@/features/classes/types/class.type";
 import {
   chosenAcademicPeriodSchema,
   chosenSubjectSchema,
   classDetailsSchema,
+  type ClassInput,
 } from "@/features/classes/validations/class.validation";
 import { createSubject } from "@/features/subjects/services/subject.service";
 import { newSubjectSchema } from "@/features/subjects/validations/subject.validation";
 import { isApiError } from "@/lib/api";
 import {
+  createAuthorizedFailedState,
   createFailedState,
   getFieldErrors,
   getFormValues,
 } from "@/lib/form-response";
 import type { FormState } from "@/lib/form-state";
+import { requireRecordId } from "@/lib/record-id";
 
 const CLASS_FIELDS = [
   "name",
   "section",
   "scheduleNotes",
+  "description",
   "subjectId",
   "subjectName",
   "subjectCode",
@@ -34,9 +42,39 @@ const CLASS_FIELDS = [
   "periodEndsOn",
 ];
 
-export async function createClass(
-  _previous: FormState,
+export async function createClass(formData: FormData): Promise<FormState> {
+  return submitClass(formData, saveNewClass);
+}
+
+export async function updateClass(
+  classId: string,
   formData: FormData,
+): Promise<FormState> {
+  const id = requireRecordId(classId);
+
+  return submitClass(formData, async (changes) => {
+    await saveClass(id, changes);
+    return id;
+  });
+}
+
+export async function setClassArchived(
+  classId: string,
+  isArchived: boolean,
+): Promise<FormState> {
+  try {
+    await saveClassArchived(requireRecordId(classId), isArchived);
+  } catch (error) {
+    return createAuthorizedFailedState(error);
+  }
+
+  refresh();
+  return { status: "success" };
+}
+
+async function submitClass(
+  formData: FormData,
+  save: (input: ClassInput) => Promise<string>,
 ): Promise<FormState> {
   const values = getFormValues(formData, CLASS_FIELDS);
   const details = classDetailsSchema.safeParse(values);
@@ -61,6 +99,8 @@ export async function createClass(
     };
   }
 
+  let classId: string;
+
   try {
     if ("subjectName" in subject.data) {
       const { subjectName, subjectCode } = subject.data;
@@ -81,7 +121,7 @@ export async function createClass(
       values.academicPeriodId = created.id;
     }
 
-    await saveClass({
+    classId = await save({
       ...details.data,
       subjectId: values.subjectId,
       academicPeriodId: values.academicPeriodId,
@@ -97,7 +137,8 @@ export async function createClass(
       : createFailedState(error, {}, values);
   }
 
-  redirect("/dashboard");
+  refresh();
+  redirect(`/classes/${classId}`);
 }
 
 function createConflictState(values: Record<string, string>): FormState {

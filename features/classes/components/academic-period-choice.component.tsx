@@ -1,5 +1,5 @@
 import { SelectField } from "@/components/ui/select-field.component";
-import { TextField } from "@/components/ui/text-field.component";
+import { AcademicPeriodFields } from "@/features/academic-periods/components/academic-period-fields.component";
 import type { AcademicPeriod } from "@/features/academic-periods/types/academic-period.type";
 import { NewRecordFields } from "@/features/classes/components/new-record-fields.component";
 import { NEW_RECORD } from "@/features/classes/types/class.type";
@@ -40,27 +40,7 @@ export function AcademicPeriodChoice({
       )}
       {academicPeriodId === NEW_RECORD && (
         <NewRecordFields legend="New academic period">
-          <TextField
-            label="Period name"
-            name="periodName"
-            autoComplete="off"
-            hint="For example, 1st Semester 2026–2027 or Quarter 1."
-            errors={fieldErrors?.periodName}
-          />
-          <div className="grid gap-5 sm:grid-cols-2">
-            <TextField
-              label="Starts on"
-              name="periodStartsOn"
-              type="date"
-              errors={fieldErrors?.periodStartsOn}
-            />
-            <TextField
-              label="Ends on"
-              name="periodEndsOn"
-              type="date"
-              errors={fieldErrors?.periodEndsOn}
-            />
-          </div>
+          <AcademicPeriodFields fieldErrors={fieldErrors} />
         </NewRecordFields>
       )}
     </div>
