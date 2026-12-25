@@ -36,11 +36,10 @@ export function PlanChoice({
           />
         ))}
       </ul>
-      {canPay && (
+      {canPay && !isPaymentAvailable && (
         <p className="mt-4 max-w-prose text-sm text-pretty text-muted">
-          {isPaymentAvailable
-            ? "You pay once on PayMongo’s secure page. We never see your card or wallet details."
-            : "You can’t pay online yet. We’re still setting this up, so please check back soon."}
+          You can’t pay online yet. We’re still setting this up, so please check
+          back soon.
         </p>
       )}
     </section>
