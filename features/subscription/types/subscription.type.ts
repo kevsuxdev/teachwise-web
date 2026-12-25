@@ -7,6 +7,13 @@ export type Plan = {
   period: "month" | "year";
 };
 
+export type PlanOption = Plan & {
+  isCurrent: boolean;
+  isSuggested: boolean;
+  startsOn: string;
+  runsUntil: string;
+};
+
 export type Subscription = {
   status: "trial" | "active" | "ended";
   plan: PlanId | null;

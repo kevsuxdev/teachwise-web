@@ -1,7 +1,11 @@
 import "server-only";
 import { cache } from "react";
+import { addPeriod } from "@/features/subscription/services/plan-period.service";
 import { getSubscription } from "@/features/subscription/services/subscription.service";
-import type { Subscription } from "@/features/subscription/types/subscription.type";
+import type {
+  PlanOption,
+  Subscription,
+} from "@/features/subscription/types/subscription.type";
 import {
   countDaysUntil,
   formatDate,
@@ -38,6 +42,26 @@ export const getPlanStatus = cache(async (): Promise<PlanStatus> => {
     notice: createNotice(status, name, daysLeft, lastDay, today),
   };
 });
+
+export async function getPlanOptions(): Promise<PlanOption[]> {
+  const [{ status, plan, plans, endsAt }, timeZone, today] = await Promise.all([
+    getSubscription(),
+    getTimeZone(),
+    getToday(),
+  ]);
+  const start = status === "ended" ? new Date() : new Date(endsAt);
+  const startDay = toCalendarDate(start, timeZone);
+
+  return plans.map((option) => ({
+    ...option,
+    isCurrent: status === "active" && option.id === plan,
+    isSuggested: option.id === (plan ?? plans[0].id),
+    startsOn: startDay === today ? "Today" : formatDate(startDay),
+    runsUntil: formatDate(
+      toCalendarDate(addPeriod(start, option.period), timeZone),
+    ),
+  }));
+}
 
 function describeTimeLeft(
   status: Subscription["status"],

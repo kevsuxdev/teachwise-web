@@ -1,4 +1,5 @@
 import { ListCard } from "@/components/shared/list-card.component";
+import { ListColumns } from "@/components/shared/list-columns.component";
 import { ListRow } from "@/components/shared/list-row.component";
 import { Pagination } from "@/components/shared/pagination.component";
 import { CardHeader } from "@/components/ui/card-header.component";
@@ -10,6 +11,8 @@ import type {
 import { formatDate, toCalendarDate } from "@/lib/format-date";
 import type { Page } from "@/lib/page";
 import { getTimeZone } from "@/lib/today";
+
+const COLUMNS = "@3xl:grid-cols-[2fr_2fr_2fr_1fr]";
 
 type PaymentListProps = {
   payments: Page<Payment>;
@@ -24,19 +27,29 @@ export async function PaymentList({ payments, plans, page }: PaymentListProps) {
 
   return (
     <ListCard header={<CardHeader title="Payments" />}>
+      <ListColumns className={COLUMNS}>
+        <span>Plan</span>
+        <span>Paid on</span>
+        <span>Runs until</span>
+        <span className="text-right">Amount</span>
+      </ListColumns>
       <ul className="divide-y divide-border">
         {payments.items.map(
           ({ id, plan, amountCentavos, paidAt, coversUntil }) => (
-            <ListRow key={id} className="grid-cols-[1fr_auto]">
+            <ListRow key={id} className={`grid-cols-[1fr_auto] ${COLUMNS}`}>
               <span className="font-medium">
                 {plans.find((option) => option.id === plan)?.name}
               </span>
-              <span className="text-right font-medium">
-                {formatPrice(amountCentavos)}
+              <span className="text-muted @3xl:text-foreground">
+                <span className="@3xl:sr-only">Paid </span>
+                {formatDay(paidAt)}
               </span>
-              <span className="text-muted">Until {formatDay(coversUntil)}</span>
-              <span className="text-right text-muted">
-                Paid {formatDay(paidAt)}
+              <span className="text-right text-muted @3xl:text-left @3xl:text-foreground">
+                <span className="@3xl:sr-only">Until </span>
+                {formatDay(coversUntil)}
+              </span>
+              <span className="col-start-2 row-start-1 text-right font-medium tabular-nums @3xl:col-start-auto @3xl:row-start-auto">
+                {formatPrice(amountCentavos)}
               </span>
             </ListRow>
           ),
