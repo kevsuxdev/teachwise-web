@@ -4,6 +4,7 @@ import {
   currentPasswordSchema,
   newPasswordSchema,
 } from "@/features/auth/validations/auth.validation";
+import { optionalPhoneNumberSchema } from "@/features/auth/validations/phone.validation";
 
 const MAX_DETAIL_LENGTH = 150;
 
@@ -15,6 +16,7 @@ const detailSchema = z
 export const profileSchema = z.object({
   firstName: createNameSchema("first name"),
   lastName: createNameSchema("last name"),
+  phoneNumber: optionalPhoneNumberSchema,
   jobTitle: detailSchema,
   institution: detailSchema,
 });

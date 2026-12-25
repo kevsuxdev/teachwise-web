@@ -7,6 +7,7 @@ import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { TextField } from "@/components/ui/text-field.component";
 import { updateProfile } from "@/features/account/actions/account.action";
+import { PhoneField } from "@/features/auth/components/phone-field.component";
 import type { User } from "@/features/account/types/user.type";
 import { INITIAL_FORM_STATE } from "@/lib/form-state";
 
@@ -37,6 +38,11 @@ export function ProfileForm({ user }: { user: User }) {
         />
       </FieldGroup>
       <FieldGroup>
+        <PhoneField
+          label="Phone number (optional)"
+          defaultValue={state.values?.phoneNumber ?? user.phoneNumber}
+          errors={state.fieldErrors?.phoneNumber}
+        />
         <TextField
           label="Job title (optional)"
           name="jobTitle"
@@ -44,14 +50,14 @@ export function ProfileForm({ user }: { user: User }) {
           defaultValue={state.values?.jobTitle ?? user.jobTitle ?? ""}
           errors={state.fieldErrors?.jobTitle}
         />
-        <TextField
-          label="School or institution (optional)"
-          name="institution"
-          autoComplete="organization"
-          defaultValue={state.values?.institution ?? user.institution ?? ""}
-          errors={state.fieldErrors?.institution}
-        />
       </FieldGroup>
+      <TextField
+        label="School or institution (optional)"
+        name="institution"
+        autoComplete="organization"
+        defaultValue={state.values?.institution ?? user.institution ?? ""}
+        errors={state.fieldErrors?.institution}
+      />
       <FormActions>
         <SubmitButton pendingLabel="Saving…">Save profile</SubmitButton>
       </FormActions>

@@ -23,7 +23,13 @@ import {
 import type { FormState } from "@/lib/form-state";
 import { clearSession } from "@/lib/session";
 
-const PROFILE_FIELDS = ["firstName", "lastName", "jobTitle", "institution"];
+const PROFILE_FIELDS = [
+  "firstName",
+  "lastName",
+  "phoneNumber",
+  "jobTitle",
+  "institution",
+];
 
 export async function updateProfile(
   _previous: FormState,

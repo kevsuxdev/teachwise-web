@@ -19,6 +19,7 @@ const userSchema: z.ZodType<User> = z.object({
   email: z.string(),
   firstName: z.string(),
   lastName: z.string(),
+  phoneNumber: z.string().nullable(),
   jobTitle: z.string().nullable(),
   institution: z.string().nullable(),
 });
