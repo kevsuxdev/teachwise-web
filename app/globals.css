@@ -2,6 +2,13 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 @custom-variant collapsed (&:where([data-sidebar="collapsed"] [data-rail], [data-sidebar="collapsed"] [data-rail] *));
+@custom-variant waiting {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    &:where([data-waiting], [data-waiting] *) {
+      @slot;
+    }
+  }
+}
 
 :root {
   color-scheme: light;
@@ -128,12 +135,42 @@
   --radius-lg: 0.625rem;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-rise: rise 600ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-write: write 300ms ease-out backwards;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+  }
+
+  @keyframes write {
+    from {
+      color: transparent;
+    }
+  }
 }
 
 @property --progress {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
+}
+
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@utility count-up {
+  counter-reset: count var(--count);
+
+  &::before {
+    content: counter(count);
+  }
 }
 
 @utility progress-fill {
@@ -144,6 +181,12 @@
   &::before {
     counter-reset: progress calc(var(--progress));
     content: counter(progress) "%";
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-jump-links]) {
+    scroll-behavior: smooth;
   }
 }
 
@@ -175,6 +218,13 @@ body {
 
 @page wide {
   size: landscape;
+}
+
+@media print {
+  [data-waiting],
+  [data-waiting] * {
+    transition: none !important;
+  }
 }
 
 main:has([data-print="landscape"]) {

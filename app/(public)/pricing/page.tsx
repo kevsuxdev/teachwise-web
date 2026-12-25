@@ -42,10 +42,10 @@ export default function PricingPage() {
           title={`Free for ${TRIAL_DAYS} days, then one simple price`}
           text="Both plans include everything in Teachwise. The only difference is how long you pay for."
         />
-        <div className="mt-10 lg:mt-14">
+        <div className="mt-10 motion-safe:animate-rise motion-safe:[animation-delay:160ms] lg:mt-14">
           <PlanPrices />
         </div>
-        <section className="mt-14 lg:mt-20">
+        <section className="mt-14 motion-safe:animate-rise motion-safe:[animation-delay:240ms] lg:mt-20">
           <h2 className="text-2xl font-semibold tracking-tight">
             Included in both plans
           </h2>

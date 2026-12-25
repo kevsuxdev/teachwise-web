@@ -9,6 +9,11 @@ const WIDTHS = {
   portrait: "w-full",
 };
 
+const ENTRANCES = {
+  desktop: "duration-700 waiting:translate-y-6 waiting:opacity-0",
+  portrait: "duration-800 waiting:translate-y-full",
+};
+
 type ScreenProps = {
   name: ScreenName;
   alt: string;
@@ -26,7 +31,7 @@ export function Screen({
 
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-border ${className}`}
+      className={`overflow-hidden rounded-xl border border-border transition-[opacity,translate] ease-arrive waiting:transition-none ${ENTRANCES[shape]} ${className}`}
     >
       <Image
         src={light}

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { FactList } from "@/features/marketing/components/fact-list.component";
 import { QuizPapers } from "@/features/marketing/components/quiz-papers.component";
+import { Reveal } from "@/features/marketing/components/reveal.component";
 import { Screen } from "@/features/marketing/components/screen.component";
 import type { FeatureArea } from "@/features/marketing/services/feature-areas.service";
 
@@ -51,13 +52,17 @@ function FeatureVisual({ screen }: Pick<FeatureArea, "screen">) {
     );
   }
 
-  return <Screen {...screen} className="mt-8" />;
+  return (
+    <Reveal className="mt-8">
+      <Screen {...screen} />
+    </Reveal>
+  );
 }
 
 function PaperStage({ children }: { children: ReactNode }) {
   return (
-    <div className="mt-8 max-h-120 overflow-hidden rounded-xl bg-surface px-5 pt-8 sm:px-10 sm:pt-10">
+    <Reveal className="mt-8 max-h-120 overflow-hidden rounded-xl bg-surface px-5 pt-8 sm:px-10 sm:pt-10">
       {children}
-    </div>
+    </Reveal>
   );
 }

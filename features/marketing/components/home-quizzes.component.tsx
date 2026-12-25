@@ -1,6 +1,7 @@
 import { TextLink } from "@/components/ui/text-link.component";
 import { FactList } from "@/features/marketing/components/fact-list.component";
 import { QuizPapers } from "@/features/marketing/components/quiz-papers.component";
+import { Reveal } from "@/features/marketing/components/reveal.component";
 import { SectionHeading } from "@/features/marketing/components/section-heading.component";
 
 const FACTS = [
@@ -24,9 +25,9 @@ export function HomeQuizzes() {
             <TextLink href="/features#quizzes">More on quizzes</TextLink>
           </p>
         </div>
-        <div className="max-h-112 self-end overflow-hidden">
+        <Reveal className="max-h-112 self-end overflow-hidden">
           <QuizPapers />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

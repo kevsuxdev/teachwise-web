@@ -39,7 +39,7 @@ export default function ContactPage() {
       >
         <ContactAddress />
       </PageIntro>
-      <section className="mt-14 lg:mt-20">
+      <section className="mt-14 motion-safe:animate-rise motion-safe:[animation-delay:240ms] lg:mt-20">
         <h2 className="text-xl font-semibold tracking-tight">
           What to include
         </h2>

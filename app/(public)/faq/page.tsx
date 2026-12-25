@@ -25,7 +25,7 @@ export default function FaqPage() {
             </>
           }
         />
-        <div className="mt-12 flex flex-col gap-14 lg:mt-16">
+        <div className="mt-12 flex flex-col gap-14 motion-safe:animate-rise motion-safe:[animation-delay:160ms] lg:mt-16">
           {QUESTION_GROUPS.map(({ title, questions }) => (
             <section
               key={title}

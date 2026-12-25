@@ -8,12 +8,14 @@ export function HomeHero() {
         <div className="mx-auto max-w-6xl px-3 pt-10 pb-3 sm:px-6 sm:pt-14 sm:pb-6 lg:pb-12">
           <div className="px-2 [--link:var(--panel-foreground)] sm:px-0">
             <h1 className="text-[2rem] leading-[1.06] font-semibold tracking-[-0.03em] sm:text-5xl lg:text-7xl">
-              <span className="block">You enter the scores.</span>{" "}
-              <span className="block text-balance">
+              <span className="block motion-safe:animate-rise">
+                You enter the scores.
+              </span>{" "}
+              <span className="block text-balance motion-safe:animate-rise motion-safe:[animation-delay:120ms]">
                 Teachwise does the math.
               </span>
             </h1>
-            <div className="mt-5 flex flex-col gap-x-12 gap-y-6 sm:mt-6 lg:flex-row lg:items-center lg:justify-between">
+            <div className="mt-5 flex flex-col gap-x-12 gap-y-6 motion-safe:animate-rise motion-safe:[animation-delay:200ms] sm:mt-6 lg:flex-row lg:items-center lg:justify-between">
               <p className="max-w-xl text-lg text-pretty text-panel-muted">
                 Grades, attendance, lesson plans and quizzes in one place, for
                 teachers and college professors.
@@ -26,7 +28,7 @@ export function HomeHero() {
               </div>
             </div>
           </div>
-          <div className="mt-8 lg:mt-9">
+          <div className="mt-8 motion-safe:animate-rise motion-safe:[animation-delay:200ms] lg:mt-9">
             <GradeDemo />
           </div>
         </div>

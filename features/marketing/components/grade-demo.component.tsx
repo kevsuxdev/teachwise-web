@@ -83,7 +83,7 @@ export function GradeDemo() {
           </tr>
         </thead>
         <tbody className="divide-y divide-border border-border max-sm:block sm:border-t">
-          {students.map(({ name, scores }) => (
+          {students.map(({ name, scores }, row) => (
             <tr
               key={name}
               className="max-sm:grid max-sm:grid-cols-4 max-sm:gap-x-2 max-sm:gap-y-2.5 max-sm:px-4 max-sm:py-4 max-sm:last:hidden"
@@ -94,7 +94,7 @@ export function GradeDemo() {
               >
                 {name}
               </th>
-              {ASSESSMENTS.map(({ id, name: assessment, maxScore }) => (
+              {ASSESSMENTS.map(({ id, name: assessment, maxScore }, column) => (
                 <td
                   key={id}
                   className={`max-sm:order-2 sm:px-3 sm:py-2 ${startsCategory(id) ? "border-border sm:border-l" : ""}`}
@@ -118,7 +118,10 @@ export function GradeDemo() {
                         readDemoScore(event.target.value, maxScore),
                       )
                     }
-                    className={`${FIELD_CLASS_NAME} text-center placeholder:text-link placeholder-shown:border-link placeholder-shown:bg-surface sm:max-w-20`}
+                    className={`${FIELD_CLASS_NAME} text-center placeholder:text-link placeholder-shown:border-link placeholder-shown:bg-surface motion-safe:animate-write sm:max-w-20`}
+                    style={{
+                      animationDelay: `${450 + column * 80 + row * 40}ms`,
+                    }}
                   />
                 </td>
               ))}
@@ -127,13 +130,18 @@ export function GradeDemo() {
                 className="text-right text-lg font-semibold max-sm:col-span-2 sm:bg-surface sm:py-2 sm:pr-6 sm:pl-4"
               >
                 <span
-                  key={getDemoGrade(scores)}
-                  className="-mx-1.5 inline-block rounded-md px-1.5 transition-colors duration-1000 ease-out motion-reduce:transition-none starting:bg-link/25"
+                  className="inline-block motion-safe:animate-rise"
+                  style={{ animationDelay: `${800 + row * 60}ms` }}
                 >
-                  <GradeValue
-                    grade={getDemoGrade(scores)}
-                    isComplete={isEveryScoreRecorded(scores)}
-                  />
+                  <span
+                    key={getDemoGrade(scores)}
+                    className="-mx-1.5 inline-block rounded-md px-1.5 transition-colors duration-1000 ease-out motion-reduce:transition-none starting:bg-link/25"
+                  >
+                    <GradeValue
+                      grade={getDemoGrade(scores)}
+                      isComplete={isEveryScoreRecorded(scores)}
+                    />
+                  </span>
                 </span>
               </td>
             </tr>

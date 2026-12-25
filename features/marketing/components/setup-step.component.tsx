@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/features/marketing/components/reveal.component";
 
 type SetupStepProps = {
   number: number;
@@ -21,7 +22,7 @@ export function SetupStep({ number, title, text, children }: SetupStepProps) {
           <p className="mt-2 max-w-prose text-pretty text-muted">{text}</p>
         </div>
       </div>
-      {children && <div className="min-w-0">{children}</div>}
+      {children && <Reveal className="min-w-0">{children}</Reveal>}
     </li>
   );
 }

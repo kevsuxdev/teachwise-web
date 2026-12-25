@@ -20,9 +20,10 @@ export default function FeaturesPage() {
           title="Everything for your classes, in one place"
           text="Teachwise covers the work around teaching: planning, recording, grading and reporting. Every plan includes all of it."
         />
-        <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16">
+        <div className="mt-12 grid gap-12 motion-safe:animate-rise motion-safe:[animation-delay:160ms] lg:mt-16 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-16">
           <nav
             aria-label="On this page"
+            data-jump-links
             className="hidden self-start lg:sticky lg:top-24 lg:block"
           >
             <ul className="flex flex-col">

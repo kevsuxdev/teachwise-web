@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
     <PublicFrame>
-      <div className="m-auto max-w-md px-6 py-24 text-center">
+      <div className="m-auto max-w-md px-6 py-24 text-center motion-safe:animate-rise">
         <h1 className="text-3xl font-semibold tracking-tight">
           We couldn’t find this page
         </h1>

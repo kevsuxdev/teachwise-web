@@ -1,4 +1,5 @@
 import { FactList } from "@/features/marketing/components/fact-list.component";
+import { Reveal } from "@/features/marketing/components/reveal.component";
 import {
   getCategoryResults,
   getDemoGrade,
@@ -22,6 +23,9 @@ const numberFormat = new Intl.NumberFormat("en-PH", {
   maximumFractionDigits: 2,
 });
 
+const RESULT_ENTRANCE =
+  "inline-block transition-[opacity,translate] duration-600 ease-arrive waiting:-translate-x-6 waiting:opacity-0 waiting:transition-none";
+
 export function GradeExample() {
   return (
     <section className="bg-surface">
@@ -36,7 +40,7 @@ export function GradeExample() {
           </p>
           <FactList facts={RULES} className="mt-7" />
         </div>
-        <div className="self-start overflow-hidden rounded-xl border border-border bg-card">
+        <Reveal className="self-start overflow-hidden rounded-xl border border-border bg-card">
           <table className="w-full text-right tabular-nums">
             <thead className="border-b border-border text-sm text-muted">
               <tr>
@@ -59,7 +63,7 @@ export function GradeExample() {
             </thead>
             <tbody className="divide-y divide-border">
               {getCategoryResults(SCORES).map(
-                ({ key, name, weight, points, maxPoints, result }) => (
+                ({ key, name, weight, points, maxPoints, result }, index) => (
                   <tr key={key}>
                     <th
                       scope="row"
@@ -75,7 +79,12 @@ export function GradeExample() {
                     </td>
                     <td className="px-2 py-4">{weight}%</td>
                     <td className="py-4 pr-4 pl-2 sm:pr-6">
-                      {numberFormat.format(((result ?? 0) * weight) / 100)}
+                      <span
+                        className={RESULT_ENTRANCE}
+                        style={{ transitionDelay: `${200 + index * 180}ms` }}
+                      >
+                        {numberFormat.format(((result ?? 0) * weight) / 100)}
+                      </span>
                     </td>
                   </tr>
                 ),
@@ -91,12 +100,14 @@ export function GradeExample() {
                   Maria’s grade
                 </th>
                 <td className="py-4 pr-4 pl-2 text-2xl font-semibold tracking-tight sm:pr-6">
-                  {getDemoGrade(SCORES)}%
+                  <span className={`${RESULT_ENTRANCE} delay-800`}>
+                    {getDemoGrade(SCORES)}%
+                  </span>
                 </td>
               </tr>
             </tfoot>
           </table>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

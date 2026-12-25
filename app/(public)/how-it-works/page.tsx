@@ -23,7 +23,7 @@ export default function HowItWorksPage() {
           title="From a class list to final grades"
           text="Five steps, in the order you would do them. Start with one class, then add the rest when you’re ready."
         />
-        <ol className="mt-14 divide-y divide-border lg:mt-20">
+        <ol className="mt-14 divide-y divide-border motion-safe:animate-rise motion-safe:[animation-delay:160ms] lg:mt-20">
           <SetupStep
             number={1}
             title="Create your account"

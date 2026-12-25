@@ -22,7 +22,7 @@ export function QuizPapers() {
           name="quiz-answer-key"
           alt="The answer key of the same version, with the correct answers and explanations."
           shape="portrait"
-          className="rounded-b-none"
+          className="rounded-b-none delay-120"
         />
       </figure>
     </div>

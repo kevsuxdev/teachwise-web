@@ -9,11 +9,15 @@ type LegalPageProps = {
 export function LegalPage({ title, updatedOn, children }: LegalPageProps) {
   return (
     <div className="mx-auto w-full max-w-2xl px-5 pt-12 pb-20 sm:px-6 lg:pt-20 lg:pb-28">
-      <h1 className="text-4xl font-semibold tracking-tight text-balance">
+      <h1 className="text-4xl font-semibold tracking-tight text-balance motion-safe:animate-rise">
         {title}
       </h1>
-      <p className="mt-3 text-muted">Last updated on {updatedOn}</p>
-      <div className="mt-10 flex flex-col gap-10">{children}</div>
+      <p className="mt-3 text-muted motion-safe:animate-rise motion-safe:[animation-delay:80ms]">
+        Last updated on {updatedOn}
+      </p>
+      <div className="mt-10 flex flex-col gap-10 motion-safe:animate-rise motion-safe:[animation-delay:160ms]">
+        {children}
+      </div>
     </div>
   );
 }
