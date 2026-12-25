@@ -1,4 +1,4 @@
-import { escapeXml } from "@/lib/word/word-text";
+import { escapeXml } from "@/lib/open-xml";
 
 const EMUS_PER_PIXEL = 9_525;
 

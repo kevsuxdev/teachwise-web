@@ -1,4 +1,12 @@
 import "server-only";
+import {
+  createContentTypesXml,
+  createPackageFiles,
+  createRelationshipsXml,
+  DOCUMENT_RELATIONSHIPS,
+  SCHEMAS,
+  XML_START,
+} from "@/lib/open-xml";
 import { createZip, type ZipFile } from "@/lib/zip";
 import type { WordPagePart } from "@/lib/word/word-header";
 import {
@@ -8,16 +16,8 @@ import {
   PAGE_MARGIN,
   PAGE_WIDTH,
 } from "@/lib/word/word-styles";
-import {
-  createParagraphXml,
-  escapeXml,
-  type WordParagraph,
-} from "@/lib/word/word-text";
+import { createParagraphXml, type WordParagraph } from "@/lib/word/word-text";
 
-const XML_START = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-const SCHEMAS = "http://schemas.openxmlformats.org";
-const DOCUMENT_RELATIONSHIPS = `${SCHEMAS}/officeDocument/2006/relationships`;
-const PACKAGE_RELATIONSHIPS = `${SCHEMAS}/package/2006/relationships`;
 const PART_TYPE =
   "application/vnd.openxmlformats-officedocument.wordprocessingml";
 const NAMESPACES = `xmlns:w="${SCHEMAS}/wordprocessingml/2006/main" xmlns:r="${DOCUMENT_RELATIONSHIPS}" xmlns:wp="${SCHEMAS}/drawingml/2006/wordprocessingDrawing"`;
@@ -49,31 +49,21 @@ export function createWordDocument({
   const getPartId = (part: string) => `rId${parts.indexOf(part) + 1}`;
 
   return createZip([
-    { path: "[Content_Types].xml", content: createContentTypesXml(parts) },
     {
-      path: "_rels/.rels",
-      content: createRelationshipsXml([
-        {
-          type: `${DOCUMENT_RELATIONSHIPS}/officeDocument`,
-          target: "word/document.xml",
-        },
-        {
-          type: `${PACKAGE_RELATIONSHIPS}/metadata/core-properties`,
-          target: "docProps/core.xml",
-        },
+      path: "[Content_Types].xml",
+      content: createContentTypesXml({}, [
+        { path: "word/document.xml", type: `${PART_TYPE}.document.main+xml` },
+        ...parts.map((part) => ({
+          path: `word/${part}.xml`,
+          type: `${PART_TYPE}.${part}+xml`,
+        })),
       ]),
     },
-    {
-      path: "docProps/core.xml",
-      content: `${XML_START}<cp:coreProperties xmlns:cp="${SCHEMAS}/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${escapeXml(title)}</dc:title></cp:coreProperties>`,
-    },
+    ...createPackageFiles("word/document.xml", title),
     {
       path: "word/_rels/document.xml.rels",
       content: createRelationshipsXml(
-        parts.map((part) => ({
-          type: `${DOCUMENT_RELATIONSHIPS}/${part}`,
-          target: `${part}.xml`,
-        })),
+        parts.map((part) => ({ type: part, target: `${part}.xml` })),
       ),
     },
     {
@@ -134,10 +124,7 @@ function createPartFiles(
       {
         path: `word/_rels/${part}.xml.rels`,
         content: createRelationshipsXml([
-          {
-            type: `${DOCUMENT_RELATIONSHIPS}/image`,
-            target: `media/${image.fileName}`,
-          },
+          { type: "image", target: `media/${image.fileName}` },
         ]),
       },
       { path: `word/media/${image.fileName}`, content: image.content },
@@ -145,24 +132,4 @@ function createPartFiles(
   }
 
   return files;
-}
-
-function createContentTypesXml(parts: string[]): string {
-  const overrides = parts.map(
-    (part) =>
-      `<Override PartName="/word/${part}.xml" ContentType="${PART_TYPE}.${part}+xml"/>`,
-  );
-
-  return `${XML_START}<Types xmlns="${SCHEMAS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="${PART_TYPE}.document.main+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>${overrides.join("")}</Types>`;
-}
-
-function createRelationshipsXml(
-  relationships: { type: string; target: string }[],
-): string {
-  const items = relationships.map(
-    ({ type, target }, index) =>
-      `<Relationship Id="rId${index + 1}" Type="${type}" Target="${target}"/>`,
-  );
-
-  return `${XML_START}<Relationships xmlns="${PACKAGE_RELATIONSHIPS}">${items.join("")}</Relationships>`;
 }

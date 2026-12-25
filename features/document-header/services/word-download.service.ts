@@ -1,14 +1,10 @@
 import "server-only";
 import {
   getDocumentHeader,
-  getDocumentImageContent,
   readDataUrl,
 } from "@/features/document-header/services/document-header.service";
-import {
-  fitImage,
-  MAX_IMAGE_HEIGHTS,
-} from "@/features/document-header/services/image-size.service";
 import { getLogoSize } from "@/features/document-header/services/logo-size.service";
+import { loadPageImage } from "@/features/document-header/services/page-image.service";
 import type {
   DocumentHeader,
   DocumentImage,
@@ -105,12 +101,7 @@ async function createWordImage(
   placement: ImagePlacement,
 ): Promise<WordImage> {
   return {
-    ...fitImage(image, {
-      width: TEXT_WIDTH / TWIPS_PER_PIXEL,
-      height: MAX_IMAGE_HEIGHTS[placement],
-    }),
-    fileName: `${placement}.jpg`,
+    ...(await loadPageImage(image, placement, TEXT_WIDTH / TWIPS_PER_PIXEL)),
     description: `Document ${placement}`,
-    content: await getDocumentImageContent(placement),
   };
 }

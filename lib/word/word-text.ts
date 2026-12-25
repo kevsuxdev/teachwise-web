@@ -1,3 +1,4 @@
+import { escapeXml } from "@/lib/open-xml";
 import type { MarkName } from "@/lib/markdown";
 
 export type WordStyle =
@@ -30,19 +31,6 @@ export type WordParagraph = {
 const BULLET_INDENT = 360;
 const BULLET_LIST_ID = 1;
 const MUTED_COLOR = "595959";
-const NOT_ALLOWED_IN_XML = /(?![\t\n\r])\p{Cc}|[\ufffe\uffff]/gu;
-const XML_SYMBOLS: Record<string, string> = {
-  "&": "&amp;",
-  "<": "&lt;",
-  ">": "&gt;",
-  '"': "&quot;",
-};
-
-export function escapeXml(text: string): string {
-  return text
-    .replace(NOT_ALLOWED_IN_XML, "")
-    .replace(/[&<>"]/g, (symbol) => XML_SYMBOLS[symbol]);
-}
 
 export function createParagraphXml({
   runs,
