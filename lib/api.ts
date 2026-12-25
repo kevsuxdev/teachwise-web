@@ -1,5 +1,5 @@
 import "server-only";
-import axios, { isAxiosError } from "axios";
+import axios, { isAxiosError, type AxiosError } from "axios";
 import { headers } from "next/headers";
 import { env } from "@/lib/env";
 
@@ -16,15 +16,31 @@ api.interceptors.request.use(async (config) => {
   return config;
 });
 
+api.interceptors.response.use(undefined, (error: unknown) => {
+  throw isAxiosError(error) ? new ApiError(error) : error;
+});
+
+class ApiError extends Error {
+  readonly status?: number;
+
+  constructor({ config, response, code }: AxiosError) {
+    const method = config?.method?.toUpperCase();
+    const path = config?.url?.split("?")[0];
+
+    super(`${method} ${path} failed: ${response?.status ?? code}`);
+    this.name = "ApiError";
+    this.status = response?.status;
+  }
+}
+
 async function getVisitorIp(): Promise<string | undefined> {
   const forwardedFor = (await headers()).get("x-forwarded-for");
   return forwardedFor?.split(",").at(-1)?.trim();
 }
 
-export function isApiError(error: unknown, status?: number): boolean {
-  if (!isAxiosError(error)) {
-    return false;
-  }
-
-  return status === undefined || error.response?.status === status;
+export function isApiError(error: unknown, status?: number): error is ApiError {
+  return (
+    error instanceof ApiError &&
+    (status === undefined || error.status === status)
+  );
 }

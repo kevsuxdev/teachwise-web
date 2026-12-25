@@ -1,5 +1,4 @@
 import "server-only";
-import { isAxiosError } from "axios";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { isApiError } from "@/lib/api";
@@ -50,11 +49,11 @@ export function createFailedState(
   messages: Record<number, string>,
   values?: FormState["values"],
 ): FormState {
-  if (!isAxiosError(error)) {
+  if (!isApiError(error)) {
     throw error;
   }
 
-  const status = error.response?.status ?? 0;
+  const status = error.status ?? 0;
   const message =
     messages[status] ?? SHARED_MESSAGES[status] ?? UNAVAILABLE_MESSAGE;
 
