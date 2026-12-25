@@ -10,6 +10,7 @@ import { INITIAL_FORM_STATE, type FormState } from "@/lib/form-state";
 export type ConfirmFormProps = {
   description: ReactNode;
   descriptionId: string;
+  details?: ReactNode;
   confirmLabel: string;
   pendingLabel: string;
   confirmVariant?: ButtonVariant;
@@ -20,6 +21,7 @@ export type ConfirmFormProps = {
 export function ConfirmForm({
   description,
   descriptionId,
+  details,
   confirmLabel,
   pendingLabel,
   confirmVariant = "danger",
@@ -44,6 +46,7 @@ export function ConfirmForm({
       >
         {description}
       </p>
+      {details}
       {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
       <DialogActions onCancel={onClose}>
         <SubmitButton variant={confirmVariant} pendingLabel={pendingLabel}>

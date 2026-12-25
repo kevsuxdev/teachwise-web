@@ -15,6 +15,7 @@ type PlanChoiceProps = {
   title: string;
   options: PlanOption[];
   endsOn: string;
+  remainingTime: string;
   isPaymentAvailable: boolean;
 };
 
@@ -22,6 +23,7 @@ export function PlanChoice({
   title,
   options,
   endsOn,
+  remainingTime,
   isPaymentAvailable,
 }: PlanChoiceProps) {
   const titleId = useId();
@@ -57,7 +59,7 @@ export function PlanChoice({
             <PlanCheckout
               option={selected}
               current={current}
-              endsOn={endsOn}
+              remainingTime={remainingTime}
               isPaymentAvailable={isPaymentAvailable}
             />
           )

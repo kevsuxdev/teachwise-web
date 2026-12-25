@@ -11,14 +11,14 @@ import { INITIAL_FORM_STATE } from "@/lib/form-state";
 type PlanCheckoutProps = {
   option: PlanOption;
   current?: PlanOption;
-  endsOn: string;
+  remainingTime: string;
   isPaymentAvailable: boolean;
 };
 
 export function PlanCheckout({
   option,
   current,
-  endsOn,
+  remainingTime,
   isPaymentAvailable,
 }: PlanCheckoutProps) {
   const { id, name, amountCentavos, startsOn, runsUntil } = option;
@@ -48,7 +48,11 @@ export function PlanCheckout({
         )}
       </div>
       {isPaymentAvailable && current && (
-        <PlanUpgrade option={option} current={current} endsOn={endsOn} />
+        <PlanUpgrade
+          option={option}
+          current={current}
+          remainingTime={remainingTime}
+        />
       )}
       {isPaymentAvailable && !current && (
         <form action={action} className="mt-5 flex flex-col gap-4">

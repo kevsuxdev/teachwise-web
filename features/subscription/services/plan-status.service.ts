@@ -21,15 +21,17 @@ export type PlanStatus = {
   name: string;
   endsOn: string;
   timeLeft: string;
+  remainingTime: string;
   notice: string | null;
 };
 
 export const getPlanStatus = cache(async (): Promise<PlanStatus> => {
-  const [{ status, plan, plans, endsAt }, timeZone, today] = await Promise.all([
+  const [subscription, timeZone, today] = await Promise.all([
     getSubscription(),
     getTimeZone(),
     getToday(),
   ]);
+  const { status, plan, plans, endsAt } = subscription;
   const name = plans.find(({ id }) => id === plan)?.name ?? "Free trial";
   const lastDay = toCalendarDate(new Date(endsAt), timeZone);
   const daysLeft = countDaysUntil(lastDay, today);
@@ -39,6 +41,7 @@ export const getPlanStatus = cache(async (): Promise<PlanStatus> => {
     name,
     endsOn: formatDate(lastDay),
     timeLeft: describeTimeLeft(status, daysLeft),
+    remainingTime: formatDays(daysLeft),
     notice: createNotice(status, name, daysLeft, lastDay, today),
   };
 });
@@ -72,11 +75,15 @@ function describeTimeLeft(
     return "Ended";
   }
 
-  if (daysLeft < 1) {
-    return "Ends today";
+  return daysLeft < 1 ? "Ends today" : `${formatDays(daysLeft)} left`;
+}
+
+function formatDays(days: number): string {
+  if (days < 1) {
+    return "Less than a day";
   }
 
-  return daysLeft === 1 ? "1 day left" : `${daysLeft} days left`;
+  return days === 1 ? "1 day" : `${days} days`;
 }
 
 function createNotice(
