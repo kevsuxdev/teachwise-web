@@ -1,8 +1,5 @@
 import { z } from "zod";
-import {
-  phoneNumberSchema,
-  phonePrefixSchema,
-} from "@/features/auth/validations/phone.validation";
+import { phoneNumberSchema } from "@/features/auth/validations/phone.validation";
 
 const MIN_PASSWORD_LENGTH = 10;
 const MAX_PASSWORD_LENGTH = 128;
@@ -60,7 +57,6 @@ export const registrationSchema = z
     firstName: createNameSchema("first name"),
     lastName: createNameSchema("last name"),
     email: emailSchema,
-    phonePrefix: phonePrefixSchema,
     phoneNumber: phoneNumberSchema,
     ...confirmedPasswordFields,
   })

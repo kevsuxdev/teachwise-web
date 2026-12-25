@@ -6,7 +6,7 @@ import { PasswordField } from "@/components/ui/password-field.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import { TextField } from "@/components/ui/text-field.component";
 import { TextLink } from "@/components/ui/text-link.component";
-import { PhoneFields } from "@/features/auth/components/phone-fields.component";
+import { PhoneField } from "@/features/auth/components/phone-field.component";
 import { register } from "@/features/auth/actions/auth.action";
 import { PASSWORD_HINT } from "@/features/auth/validations/auth.validation";
 import { INITIAL_FORM_STATE } from "@/lib/form-state";
@@ -59,10 +59,10 @@ export function RegisterForm() {
         defaultValue={state.values?.email}
         errors={state.fieldErrors?.email}
       />
-      <PhoneFields
-        phonePrefix={state.values?.phonePrefix}
-        phoneNumber={state.values?.phoneNumber}
-        errors={state.fieldErrors}
+      <PhoneField
+        label="Phone number"
+        defaultValue={state.values?.phoneNumber}
+        errors={state.fieldErrors?.phoneNumber}
       />
       <PasswordField
         label="Password"

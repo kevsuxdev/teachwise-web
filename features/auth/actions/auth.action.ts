@@ -76,7 +76,6 @@ export async function register(
     "firstName",
     "lastName",
     "email",
-    "phonePrefix",
     "phoneNumber",
   ]);
   const result = registrationSchema.safeParse(Object.fromEntries(formData));

@@ -26,7 +26,6 @@ import { clearSession } from "@/lib/session";
 const PROFILE_FIELDS = [
   "firstName",
   "lastName",
-  "phonePrefix",
   "phoneNumber",
   "jobTitle",
   "institution",

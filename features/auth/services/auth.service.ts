@@ -20,13 +20,12 @@ export async function createRegistration({
   firstName,
   lastName,
   email,
-  phonePrefix,
   phoneNumber,
   password,
 }: RegistrationInput): Promise<void> {
   await api.post(
     "/auth/registrations",
-    { firstName, lastName, email, phonePrefix, phoneNumber, password },
+    { firstName, lastName, email, phoneNumber, password },
     EMAIL_REQUEST,
   );
 }
