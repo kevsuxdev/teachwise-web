@@ -10,19 +10,28 @@ import { GuardedModal } from "@/components/ui/guarded-modal.component";
 import {
   ADD_LABELS,
   AddEventButton,
+  type AddEventButtonProps,
   type NewEventType,
 } from "@/features/calendar/components/add-event-button.component";
 import { getMonth } from "@/features/calendar/services/calendar-month.service";
 import type { FormState } from "@/lib/form-state";
 
-type AddEventDialogProps = Pick<DialogFieldsProps, "action" | "children"> & {
-  type: NewEventType;
-  dateName: string;
+export type AddEventOptions = {
+  opensMonth?: boolean;
+  trigger?: Pick<AddEventButtonProps, "variant" | "className" | "icon">;
 };
+
+type AddEventDialogProps = AddEventOptions &
+  Pick<DialogFieldsProps, "action" | "children"> & {
+    type: NewEventType;
+    dateName: string;
+  };
 
 export function AddEventDialog({
   type,
   dateName,
+  opensMonth = false,
+  trigger,
   action,
   children,
 }: AddEventDialogProps) {
@@ -36,7 +45,7 @@ export function AddEventDialog({
   async function add(formData: FormData): Promise<FormState> {
     const state = await action(formData);
 
-    if (state.status === "success") {
+    if (state.status === "success" && opensMonth) {
       const month = getMonth(String(formData.get(dateName)));
       router.push(`/calendar?month=${month}`, { scroll: false });
     }
@@ -46,7 +55,11 @@ export function AddEventDialog({
 
   return (
     <>
-      <AddEventButton type={type} onClick={() => setIsOpen(true)} />
+      <AddEventButton
+        {...trigger}
+        type={type}
+        onClick={() => setIsOpen(true)}
+      />
       <GuardedModal
         title={ADD_LABELS[type]}
         discardTitle={`Discard this ${type}?`}

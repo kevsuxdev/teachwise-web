@@ -41,7 +41,7 @@ export async function Dashboard() {
         )}`}
         action={
           <div className="flex flex-wrap gap-3">
-            <QuickActions />
+            <QuickActions classes={items} />
             <ButtonLink
               href="/dashboard/customize"
               variant="quiet"

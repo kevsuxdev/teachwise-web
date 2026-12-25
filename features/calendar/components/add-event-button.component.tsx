@@ -1,5 +1,4 @@
-import type { ComponentProps } from "react";
-import { PlusIcon } from "@/components/icons/plus.icon";
+import type { ComponentProps, ReactNode } from "react";
 import { Button } from "@/components/ui/button.component";
 import { EventIcon } from "@/features/calendar/components/event-icon.component";
 
@@ -10,23 +9,20 @@ export const ADD_LABELS: Record<NewEventType, string> = {
   deadline: "Add a deadline",
 };
 
-type AddEventButtonProps = Pick<
+export type AddEventButtonProps = Pick<
   ComponentProps<typeof Button>,
-  "disabled" | "onClick"
-> & { type: NewEventType };
+  "variant" | "className" | "disabled" | "onClick"
+> & { type: NewEventType; icon?: ReactNode };
 
-export function AddEventButton({ type, ...props }: AddEventButtonProps) {
+export function AddEventButton({
+  type,
+  variant = "secondary",
+  icon = <EventIcon type={type} className="size-5" />,
+  ...props
+}: AddEventButtonProps) {
   return (
-    <Button
-      variant={type === "deadline" ? "primary" : "secondary"}
-      aria-haspopup="dialog"
-      {...props}
-    >
-      {type === "deadline" ? (
-        <PlusIcon className="size-5 shrink-0" />
-      ) : (
-        <EventIcon type={type} className="size-5" />
-      )}
+    <Button variant={variant} aria-haspopup="dialog" {...props}>
+      {icon}
       {ADD_LABELS[type]}
     </Button>
   );
