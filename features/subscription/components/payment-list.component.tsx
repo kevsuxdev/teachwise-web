@@ -40,11 +40,11 @@ export async function PaymentList({ payments, plans, page }: PaymentListProps) {
               <span className="font-medium">
                 {plans.find((option) => option.id === plan)?.name}
               </span>
-              <span className="text-muted @3xl:text-foreground">
+              <span className="col-span-2 text-muted @sm:col-span-1 @3xl:text-foreground">
                 <span className="@3xl:sr-only">Paid </span>
                 {formatDay(paidAt)}
               </span>
-              <span className="text-right text-muted @3xl:text-left @3xl:text-foreground">
+              <span className="col-span-2 text-muted @sm:col-span-1 @sm:text-right @3xl:text-left @3xl:text-foreground">
                 <span className="@3xl:sr-only">Until </span>
                 {formatDay(coversUntil)}
               </span>

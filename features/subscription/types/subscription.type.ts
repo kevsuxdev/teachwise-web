@@ -10,9 +10,8 @@ export type Plan = {
 
 export type PlanOption = Plan & {
   isCurrent: boolean;
-  isSuggested: boolean;
-  startsOn: string;
   runsUntil: string;
+  note: string;
 };
 
 export type Subscription = {

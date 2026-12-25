@@ -3,6 +3,7 @@ import { cache } from "react";
 import { addPeriod } from "@/features/subscription/services/plan-period.service";
 import { getSubscription } from "@/features/subscription/services/subscription.service";
 import type {
+  Plan,
   PlanOption,
   Subscription,
 } from "@/features/subscription/types/subscription.type";
@@ -40,7 +41,7 @@ export const getPlanStatus = cache(async (): Promise<PlanStatus> => {
   return {
     status,
     name,
-    endsOn: formatDate(lastDay),
+    endsOn: formatUnbrokenDate(lastDay),
     timeLeft: describeTimeLeft(status, daysLeft),
     remainingTime: formatDays(daysLeft),
     isCanceled,
@@ -51,24 +52,53 @@ export const getPlanStatus = cache(async (): Promise<PlanStatus> => {
 });
 
 export async function getPlanOptions(): Promise<PlanOption[]> {
-  const [{ status, plan, plans, endsAt }, timeZone, today] = await Promise.all([
+  const [{ status, plan, plans, endsAt }, timeZone] = await Promise.all([
     getSubscription(),
     getTimeZone(),
-    getToday(),
   ]);
   const start = status === "ended" ? new Date() : new Date(endsAt);
-  const startDay = toCalendarDate(start, timeZone);
-  const startsToday = status === "active" || startDay === today;
+  const current =
+    status === "active" ? plans.find(({ id }) => id === plan) : undefined;
 
-  return plans.map((option) => ({
-    ...option,
-    isCurrent: status === "active" && option.id === plan,
-    isSuggested: option.id === (plan ?? plans[0].id),
-    startsOn: startsToday ? "Today" : formatDate(startDay),
-    runsUntil: formatDate(
+  return plans.map((option) => {
+    const runsUntil = formatUnbrokenDate(
       toCalendarDate(addPeriod(start, option.period), timeZone),
-    ),
-  }));
+    );
+
+    return {
+      ...option,
+      isCurrent: option.id === current?.id,
+      runsUntil,
+      note: describeOption(option, status, current, runsUntil),
+    };
+  });
+}
+
+function describeOption(
+  option: Plan,
+  status: Subscription["status"],
+  current: Plan | undefined,
+  runsUntil: string,
+): string {
+  if (option.id === current?.id) {
+    return "You can pay again when it ends.";
+  }
+
+  if (current && !option.isAvailable) {
+    return `You can choose this when ${current.name} ends.`;
+  }
+
+  if (current) {
+    return `Runs until ${runsUntil}, with your remaining time added.`;
+  }
+
+  return status === "trial"
+    ? `Starts after your trial and runs until ${runsUntil}.`
+    : `Starts today and runs until ${runsUntil}.`;
+}
+
+function formatUnbrokenDate(day: string): string {
+  return formatDate(day).replaceAll(" ", "\u00a0");
 }
 
 function describeTimeLeft(

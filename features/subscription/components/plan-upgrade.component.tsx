@@ -16,7 +16,7 @@ export function PlanUpgrade({
   remainingTime,
 }: PlanUpgradeProps) {
   return (
-    <div className="mt-5 grid">
+    <div className="grid">
       <ConfirmButton
         title={`Upgrade to ${option.name}?`}
         description={`This ends your ${current.name} plan. You can’t switch back while ${option.name} is running.`}
@@ -32,7 +32,7 @@ export function PlanUpgrade({
         pendingLabel="Opening the payment page…"
         confirmVariant="primary"
         variant="primary"
-        action={() => openCheckout(option.id)}
+        action={openCheckout.bind(null, option.id)}
       >
         Upgrade to {option.name}
       </ConfirmButton>

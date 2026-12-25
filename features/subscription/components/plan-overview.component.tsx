@@ -1,8 +1,11 @@
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
+import { PageColumns } from "@/components/shared/page-columns.component";
 import { PaymentList } from "@/features/subscription/components/payment-list.component";
 import { PaymentResult } from "@/features/subscription/components/payment-result.component";
 import { PlanChoice } from "@/features/subscription/components/plan-choice.component";
+import { PlanSettings } from "@/features/subscription/components/plan-settings.component";
 import { PlanSummary } from "@/features/subscription/components/plan-summary.component";
+import { ReloadRestoredPage } from "@/features/subscription/components/reload-restored-page.component";
 import {
   getPlanOptions,
   getPlanStatus,
@@ -19,7 +22,7 @@ type PlanOverviewProps = { searchParams: Promise<SearchParams> };
 export async function PlanOverview({ searchParams }: PlanOverviewProps) {
   const { payment, page: requestedPage } = await searchParams;
   const page = parsePageNumber(requestedPage);
-  const [{ status, isPaymentAvailable }, planStatus, options, payments] =
+  const [{ isPaymentAvailable }, planStatus, options, payments] =
     await Promise.all([
       getSubscription(),
       getPlanStatus(),
@@ -29,22 +32,21 @@ export async function PlanOverview({ searchParams }: PlanOverviewProps) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-4">
-        <PaymentResult
-          payment={readTextFilter(payment)}
-          endsOn={planStatus.endsOn}
-        />
+      <ReloadRestoredPage />
+      <PaymentResult
+        payment={readTextFilter(payment)}
+        endsOn={planStatus.endsOn}
+      />
+      <PageColumns aside={<PlanSettings planStatus={planStatus} />}>
         <PlanSummary planStatus={planStatus} />
-      </div>
-      <FreshOnVisit>
-        <PlanChoice
-          title={status === "active" ? "Plans" : "Choose a plan"}
-          options={options}
-          endsOn={planStatus.endsOn}
-          remainingTime={planStatus.remainingTime}
-          isPaymentAvailable={isPaymentAvailable}
-        />
-      </FreshOnVisit>
+        <FreshOnVisit>
+          <PlanChoice
+            options={options}
+            remainingTime={planStatus.remainingTime}
+            isPaymentAvailable={isPaymentAvailable}
+          />
+        </FreshOnVisit>
+      </PageColumns>
       {payments.total > 0 && (
         <PaymentList payments={payments} plans={options} page={page} />
       )}
