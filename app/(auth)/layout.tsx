@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Logo } from "@/components/shared/logo.component";
 import { ThemeToggle } from "@/components/shared/theme-toggle.component";
-import { ClassPreview } from "@/features/dashboard/components/class-preview.component";
+import { AuthPanel } from "@/features/auth/components/auth-panel.component";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
@@ -18,19 +18,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         </main>
       </div>
       <div className="hidden p-3 lg:block">
-        <aside className="sticky top-3 flex h-[calc(100svh-1.5rem)] flex-col justify-center gap-10 overflow-hidden rounded-2xl bg-panel p-10 text-panel-foreground xl:p-16">
-          <div>
-            <p className="text-4xl leading-[1.1] font-semibold tracking-tight xl:text-5xl">
-              Teach smarter.
-              <br />
-              Manage better.
-            </p>
-            <p className="mt-5 max-w-md text-lg text-pretty text-panel-muted">
-              Your classes, subjects and schedules in one place.
-            </p>
-          </div>
-          <ClassPreview />
-        </aside>
+        <AuthPanel />
       </div>
     </div>
   );
