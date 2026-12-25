@@ -12,6 +12,8 @@ const VARIANTS = {
   quiet: "justify-center gap-2 px-3 text-link hover:bg-surface",
   "quiet-danger":
     "justify-center gap-2 px-3 text-muted hover:bg-danger-surface hover:text-danger",
+  inverse:
+    "justify-center gap-2 border border-transparent bg-panel-foreground px-4 text-panel hover:bg-panel-muted",
   menu: "w-full justify-start gap-3 overflow-hidden px-3 text-muted hover:bg-surface/60 hover:text-foreground active:bg-surface",
   option:
     "w-full justify-start gap-3 px-3 text-foreground hover:bg-surface [&>svg]:text-muted",
@@ -20,14 +22,26 @@ const VARIANTS = {
 };
 
 export type ButtonVariant = keyof typeof VARIANTS;
+export type ButtonSize = "regular" | "large";
 
 type ButtonProps = ComponentProps<"button"> & { variant?: ButtonVariant };
 
-export function getButtonClassName(variant: ButtonVariant): string {
+export function getButtonClassName(
+  variant: ButtonVariant,
+  size: ButtonSize = "regular",
+): string {
+  return `inline-flex items-center rounded-lg font-medium whitespace-nowrap transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 ${getSizeClassName(variant, size)} ${VARIANTS[variant]}`;
+}
+
+function getSizeClassName(variant: ButtonVariant, size: ButtonSize): string {
+  if (size === "large") {
+    return "min-h-12 min-w-44 text-base";
+  }
+
   const height =
     variant === "menu" ? "pointer-fine:min-h-9" : "pointer-fine:min-h-10";
 
-  return `inline-flex min-h-11 items-center rounded-lg text-sm font-medium whitespace-nowrap transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 ${height} ${VARIANTS[variant]}`;
+  return `min-h-11 text-sm ${height}`;
 }
 
 export function Button({
