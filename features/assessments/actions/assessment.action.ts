@@ -22,6 +22,16 @@ export async function createAssessment(
   _previous: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  const state = await addAssessment(formData);
+
+  if (state.status === "success") {
+    redirect(`/classes/${requireRecordId(String(formData.get("classId")))}`);
+  }
+
+  return state;
+}
+
+export async function addAssessment(formData: FormData): Promise<FormState> {
   const result = newAssessmentSchema.safeParse(Object.fromEntries(formData));
 
   if (!result.success) {
@@ -37,7 +47,7 @@ export async function createAssessment(
   }
 
   refresh();
-  redirect(`/classes/${result.data.classId}`);
+  return { status: "success" };
 }
 
 export async function updateAssessment(

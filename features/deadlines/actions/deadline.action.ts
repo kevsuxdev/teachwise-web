@@ -2,7 +2,6 @@
 
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
-import { getMonth } from "@/features/calendar/services/calendar-month.service";
 import {
   deleteDeadline,
   saveDeadline,
@@ -23,10 +22,19 @@ const FAILED_MESSAGES = {
 };
 
 export async function createDeadline(
-  isFromCalendar: boolean,
   _previous: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  const state = await addDeadline(formData);
+
+  if (state.status === "success") {
+    redirect("/dashboard");
+  }
+
+  return state;
+}
+
+export async function addDeadline(formData: FormData): Promise<FormState> {
   const result = deadlineSchema.safeParse(Object.fromEntries(formData));
 
   if (!result.success) {
@@ -40,11 +48,7 @@ export async function createDeadline(
   }
 
   refresh();
-  redirect(
-    isFromCalendar
-      ? `/calendar?month=${getMonth(result.data.dueOn)}`
-      : "/dashboard",
-  );
+  return { status: "success" };
 }
 
 export async function updateDeadline(

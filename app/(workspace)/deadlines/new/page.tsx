@@ -7,17 +7,15 @@ import { NewDeadline } from "@/features/deadlines/components/new-deadline.compon
 
 export const metadata: Metadata = { title: "Add a deadline" };
 
-export default function NewDeadlinePage({
-  searchParams,
-}: PageProps<"/deadlines/new">) {
+export default function NewDeadlinePage() {
   return (
     <PageMain>
       <PageHeader
-        back={{ href: "/calendar", label: "Calendar" }}
+        back={{ href: "/dashboard", label: "Dashboard" }}
         title="Add a deadline"
       />
       <Suspense fallback={<CardSkeleton label="Loading the deadline form" />}>
-        <NewDeadline searchParams={searchParams} />
+        <NewDeadline />
       </Suspense>
     </PageMain>
   );
