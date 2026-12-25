@@ -8,6 +8,7 @@ import { BackLink } from "@/components/shared/back-link.component";
 import { DetailList } from "@/components/shared/detail-list.component";
 import { OptionsMenu } from "@/components/shared/options-menu.component";
 import { PageHeader } from "@/components/shared/page-header.component";
+import { PageTabs } from "@/components/shared/page-tabs.component";
 import { ActionButton } from "@/components/ui/action-button.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
@@ -104,10 +105,7 @@ export async function ClassHeader({ params }: ClassHeaderProps) {
           </ActionButton>
         </div>
       )}
-      <nav
-        aria-label="Class"
-        className="mb-6 flex gap-2 overflow-x-auto border-b border-border max-sm:justify-between max-sm:*:text-[0.8125rem] sm:gap-6 print:hidden"
-      >
+      <PageTabs label="Class">
         <TabLink href={`/classes/${id}`}>Overview</TabLink>
         <TabLink href={`/classes/${id}/gradebook`} includesSubpages>
           Gradebook
@@ -119,7 +117,7 @@ export async function ClassHeader({ params }: ClassHeaderProps) {
           Attendance
         </TabLink>
         <TabLink href={`/classes/${id}/reports`}>Reports</TabLink>
-      </nav>
+      </PageTabs>
     </>
   );
 }
