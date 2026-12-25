@@ -3,6 +3,8 @@ export type User = {
   email: string;
   firstName: string;
   lastName: string;
+  phonePrefix: string | null;
+  phoneNumber: string | null;
   jobTitle: string | null;
   institution: string | null;
 };

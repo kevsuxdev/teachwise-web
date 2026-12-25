@@ -72,7 +72,13 @@ export async function register(
   _previous: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  const values = getFormValues(formData, ["firstName", "lastName", "email"]);
+  const values = getFormValues(formData, [
+    "firstName",
+    "lastName",
+    "email",
+    "phonePrefix",
+    "phoneNumber",
+  ]);
   const result = registrationSchema.safeParse(Object.fromEntries(formData));
 
   if (!result.success) {

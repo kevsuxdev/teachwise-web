@@ -13,7 +13,7 @@ export default function AccountPage() {
     <AccountSections>
       <AccountSection
         title="Profile"
-        description="Your name and the school where you teach. Your sign-in email can’t be changed yet."
+        description="Your name, contact number and school. Your sign-in email can’t be changed yet."
       >
         <Suspense fallback={<FormSkeleton label="Loading your profile" />}>
           <ProfileSettings />

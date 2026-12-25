@@ -27,9 +27,9 @@ export function PrivacyNotice() {
             <p>We keep what you enter and what the app needs to work:</p>
             <List>
               <li>
-                Your account: name, email address, and the job title and school
-                if you add them. Your password is stored only as a one-way hash,
-                so nobody can read it.
+                Your account: name, email address, phone number, and the job
+                title and school if you add them. Your password is stored only
+                as a one-way hash, so nobody can read it.
               </li>
               <li>
                 Your class records: subjects, classes, students’ names and
