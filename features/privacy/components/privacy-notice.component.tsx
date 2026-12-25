@@ -4,7 +4,7 @@ import { Logo } from "@/components/shared/logo.component";
 import { ThemeToggle } from "@/components/shared/theme-toggle.component";
 import { env } from "@/lib/env";
 
-const UPDATED_ON = "December 24, 2026";
+const UPDATED_ON = "December 26, 2026";
 
 export function PrivacyNotice() {
   return (
@@ -43,6 +43,11 @@ export function PrivacyNotice() {
               <li>
                 Your settings, such as when to send reminder emails, your time
                 zone, and the header and footer on your documents.
+              </li>
+              <li>
+                Your plan and payments: when your trial or paid time ends, and
+                the plan, amount, date and PayMongo reference of each payment.
+                We never see or keep your card or wallet details.
               </li>
               <li>
                 Technical records: how many AI drafts you made, short-lived
@@ -93,6 +98,10 @@ export function PrivacyNotice() {
               <li>
                 Google delivers our emails. Reminders include the titles of your
                 events.
+              </li>
+              <li>
+                PayMongo handles your payments. When you pay, we send it your
+                name, your email address and the plan you chose.
               </li>
               <li>OpenAI writes AI drafts, only when you ask for one.</li>
             </List>
