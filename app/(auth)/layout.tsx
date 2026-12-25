@@ -5,17 +5,21 @@ import { AuthPanel } from "@/features/auth/components/auth-panel.component";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="grid flex-1 bg-card lg:grid-cols-[5fr_6fr]">
-      <div className="flex min-w-0 flex-col px-6 py-6 sm:px-10 lg:py-10">
-        <header className="flex items-center justify-between">
-          <Logo className="h-6 w-auto shrink-0 sm:h-7" />
-          <div>
+    <div className="grid flex-1 bg-card max-lg:grid-rows-[auto_1fr] lg:grid-cols-[5fr_6fr]">
+      <header className="rail flex h-14 items-center justify-between bg-card px-6 text-foreground lg:hidden">
+        <Logo isReversed className="h-6 w-auto" />
+        <div className="-mr-3">
+          <ThemeToggle />
+        </div>
+      </header>
+      <div className="mx-auto flex w-full max-w-124 min-w-0 flex-col px-6 lg:pt-8">
+        <header className="hidden items-center justify-between lg:flex">
+          <Logo className="h-7 w-auto shrink-0" />
+          <div className="-mr-3">
             <ThemeToggle />
           </div>
         </header>
-        <main className="flex flex-1 justify-center py-12 sm:items-center">
-          {children}
-        </main>
+        <main className="flex flex-1 py-10 sm:items-center">{children}</main>
       </div>
       <div className="hidden p-3 lg:block">
         <AuthPanel />

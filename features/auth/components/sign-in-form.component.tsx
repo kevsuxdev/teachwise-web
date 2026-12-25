@@ -40,10 +40,10 @@ export function SignInForm() {
         autoComplete="current-password"
         errors={state.fieldErrors?.password}
       />
-      <SubmitButton pendingLabel="Signing in…">Sign in</SubmitButton>
-      <TextLink href="/forgot-password" className="self-center text-sm">
+      <TextLink href="/forgot-password" className="-mt-2 self-end text-sm">
         Forgot your password?
       </TextLink>
+      <SubmitButton pendingLabel="Signing in…">Sign in</SubmitButton>
     </form>
   );
 }

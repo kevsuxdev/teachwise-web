@@ -11,17 +11,17 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <AuthPage
       title="Sign in to Teachwise"
-      footer={
+      description={
         <>
-          <p>
-            New to Teachwise?{" "}
-            <TextLink href="/register">Create an account</TextLink>
-          </p>
-          <p>
-            Haven’t verified your email?{" "}
-            <TextLink href="/verify-email">Send a new link</TextLink>
-          </p>
+          New here? <TextLink href="/register">Create an account</TextLink> and
+          use everything free for 15 days.
         </>
+      }
+      footer={
+        <p>
+          Haven’t verified your email?{" "}
+          <TextLink href="/verify-email">Send a new link</TextLink>
+        </p>
       }
     >
       <Suspense>

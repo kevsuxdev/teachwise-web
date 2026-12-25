@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { TextLink } from "@/components/ui/text-link.component";
 import { sendVerificationEmail } from "@/features/auth/actions/auth.action";
-import { AuthPage } from "@/features/auth/components/auth-page.component";
 import { EmailRequestForm } from "@/features/auth/components/email-request-form.component";
 import { VerifyEmailForm } from "@/features/auth/components/verify-email-form.component";
 
@@ -16,18 +14,9 @@ export default function VerifyEmailPage({
   searchParams,
 }: PageProps<"/verify-email">) {
   return (
-    <AuthPage
-      title="Verify your email"
-      footer={
-        <p>
-          Already verified? <TextLink href="/login">Sign in</TextLink>
-        </p>
-      }
-    >
-      <Suspense>
-        <VerifyEmail searchParams={searchParams} />
-      </Suspense>
-    </AuthPage>
+    <Suspense>
+      <VerifyEmail searchParams={searchParams} />
+    </Suspense>
   );
 }
 
@@ -43,8 +32,10 @@ async function VerifyEmail({
   return (
     <EmailRequestForm
       requestEmail={sendVerificationEmail}
+      title="Get a new verification link"
+      description="Enter the email you signed up with. We’ll send you a link to verify it."
       submitLabel="Send verification link"
-      successMessage="If that email has an unverified Teachwise account, a new link is on its way. It expires in 24 hours."
+      sentText="has an unverified Teachwise account, a new link is on its way. It expires in 24 hours."
     />
   );
 }

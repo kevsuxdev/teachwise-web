@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { AuthPage } from "@/features/auth/components/auth-page.component";
 import { ResetPasswordForm } from "@/features/auth/components/reset-password-form.component";
 
 // The address holds a secret token, so it must not be passed on to other sites.
@@ -14,11 +13,9 @@ export default function ResetPasswordPage({
   searchParams,
 }: PageProps<"/reset-password">) {
   return (
-    <AuthPage title="Choose a new password">
-      <Suspense>
-        <ResetPassword searchParams={searchParams} />
-      </Suspense>
-    </AuthPage>
+    <Suspense>
+      <ResetPassword searchParams={searchParams} />
+    </Suspense>
   );
 }
 
