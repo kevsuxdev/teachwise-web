@@ -1,8 +1,8 @@
+import { SettingRow } from "@/components/shared/setting-row.component";
 import { ActionButton } from "@/components/ui/action-button.component";
 import { ConfirmButton } from "@/components/ui/confirm-button.component";
 import { setPlanCanceled } from "@/features/subscription/actions/subscription.action";
 import { PlanCancelDetails } from "@/features/subscription/components/plan-cancel-details.component";
-import { PlanSetting } from "@/features/subscription/components/plan-setting.component";
 import type { PlanStatus } from "@/features/subscription/services/plan-status.service";
 
 export function PlanCancellation({ planStatus }: { planStatus: PlanStatus }) {
@@ -10,7 +10,8 @@ export function PlanCancellation({ planStatus }: { planStatus: PlanStatus }) {
 
   if (isCanceled) {
     return (
-      <PlanSetting
+      <SettingRow
+        heading="h2"
         title="Plan canceled"
         text={`You keep full access until ${endsOn}, and you can undo this until then.`}
       >
@@ -21,12 +22,13 @@ export function PlanCancellation({ planStatus }: { planStatus: PlanStatus }) {
         >
           Keep plan
         </ActionButton>
-      </PlanSetting>
+      </SettingRow>
     );
   }
 
   return (
-    <PlanSetting
+    <SettingRow
+      heading="h2"
       title="Cancel plan"
       text={`You keep full access until ${endsOn}.`}
     >
@@ -41,6 +43,6 @@ export function PlanCancellation({ planStatus }: { planStatus: PlanStatus }) {
       >
         Cancel plan
       </ConfirmButton>
-    </PlanSetting>
+    </SettingRow>
   );
 }

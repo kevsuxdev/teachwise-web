@@ -12,7 +12,7 @@ export async function DocumentSheet({ children }: { children: ReactNode }) {
   return (
     <>
       <p className="mb-3 text-sm print:hidden">
-        <TextLink href="/account#document-header">
+        <TextLink href="/account/documents">
           {hasHeader || header.footerImage
             ? "Edit the header and footer"
             : "Add your school’s header and footer"}

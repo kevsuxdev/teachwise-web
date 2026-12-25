@@ -36,15 +36,7 @@ export function ProfileForm({ user }: { user: User }) {
           errors={state.fieldErrors?.lastName}
         />
       </FieldGroup>
-      <FieldGroup columns="@3xl:grid-cols-3">
-        <TextField
-          label="Email"
-          name="email"
-          type="email"
-          readOnly
-          value={user.email}
-          hint="Your sign-in email can’t be changed yet."
-        />
+      <FieldGroup>
         <TextField
           label="Job title (optional)"
           name="jobTitle"

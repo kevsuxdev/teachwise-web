@@ -17,8 +17,8 @@ export function TypedHeaderFields({
   onChange,
 }: TypedHeaderFieldsProps) {
   return (
-    <fieldset className="flex min-w-0 flex-col gap-5 rounded-lg border border-border p-4 sm:p-5">
-      <legend className="-ml-1 px-1 text-sm text-muted">
+    <fieldset className="flex min-w-0 flex-col gap-5 border-t border-border pt-4">
+      <legend className="pr-3 text-sm text-muted">
         No header image? Type it instead
       </legend>
       <TextField

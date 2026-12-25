@@ -41,7 +41,7 @@ function PreferencesFields({ preferences }: PreferencesFormProps) {
           {message}
         </FormMessage>
       )}
-      <FieldGroup columns="@3xl:grid-cols-3">
+      <FieldGroup columns="@sm:grid-cols-2 @3xl:grid-cols-3">
         <SelectField
           label="Week starts on"
           name="weekStartsOn"
