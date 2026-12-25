@@ -8,7 +8,7 @@ export function Logo({ className = "", isReversed = false }: LogoProps) {
       <Image
         src="/teachwise-horizontal-reversed.svg"
         alt="Teachwise"
-        width={144}
+        width={146}
         height={26}
         preload
         className={className}
@@ -21,7 +21,7 @@ export function Logo({ className = "", isReversed = false }: LogoProps) {
       <Image
         src="/teachwise-horizontal.svg"
         alt="Teachwise"
-        width={144}
+        width={146}
         height={26}
         preload
         className={`dark:hidden ${className}`}
@@ -29,7 +29,7 @@ export function Logo({ className = "", isReversed = false }: LogoProps) {
       <Image
         src="/teachwise-horizontal-reversed.svg"
         alt="Teachwise"
-        width={144}
+        width={146}
         height={26}
         loading="eager"
         className={`hidden dark:block ${className}`}
