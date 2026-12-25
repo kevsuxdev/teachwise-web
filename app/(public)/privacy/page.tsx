@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Privacy notice",
   description:
     "What Teachwise keeps, why, who else handles it and your choices.",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
