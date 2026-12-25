@@ -16,10 +16,17 @@ const sessionSchema = z.object({
   expiresAt: z.coerce.date(),
 });
 
-export async function createRegistration(
-  registration: RegistrationInput,
-): Promise<void> {
-  await api.post("/auth/registrations", registration, EMAIL_REQUEST);
+export async function createRegistration({
+  firstName,
+  lastName,
+  email,
+  password,
+}: RegistrationInput): Promise<void> {
+  await api.post(
+    "/auth/registrations",
+    { firstName, lastName, email, password },
+    EMAIL_REQUEST,
+  );
 }
 
 export async function createSession(
@@ -47,8 +54,9 @@ export async function requestPasswordReset(email: string): Promise<void> {
   await api.post("/auth/password-resets", { email }, EMAIL_REQUEST);
 }
 
-export async function confirmPasswordReset(
-  reset: ResetPasswordInput,
-): Promise<void> {
-  await api.post("/auth/password-resets/confirmation", reset);
+export async function confirmPasswordReset({
+  token,
+  password,
+}: ResetPasswordInput): Promise<void> {
+  await api.post("/auth/password-resets/confirmation", { token, password });
 }

@@ -16,10 +16,7 @@ export const currentPasswordSchema = z.string().min(1, "Enter your password.");
 export const newPasswordSchema = z
   .string()
   .min(MIN_PASSWORD_LENGTH, PASSWORD_HINT)
-  .max(
-    MAX_PASSWORD_LENGTH,
-    `Use ${MAX_PASSWORD_LENGTH} characters or fewer.`,
-  );
+  .max(MAX_PASSWORD_LENGTH, `Use ${MAX_PASSWORD_LENGTH} characters or fewer.`);
 
 export const createNameSchema = (label: string) =>
   z
@@ -33,21 +30,43 @@ export const signInSchema = z.object({
   password: currentPasswordSchema,
 });
 
-export const registrationSchema = z.object({
-  firstName: createNameSchema("first name"),
-  lastName: createNameSchema("last name"),
-  email: emailSchema,
+const confirmedPasswordFields = {
   password: newPasswordSchema,
-});
+  confirmPassword: z.string().min(1, "Enter the password again."),
+};
+
+const confirmedPasswordSchema = z.object(confirmedPasswordFields);
+
+type ConfirmedPassword = z.infer<typeof confirmedPasswordSchema>;
+
+const isPasswordConfirmed = ({
+  password,
+  confirmPassword,
+}: ConfirmedPassword) => password === confirmPassword;
+
+const PASSWORD_MISMATCH = {
+  error: "The passwords don’t match.",
+  path: ["confirmPassword"],
+  when: ({ value }: { value: unknown }) =>
+    confirmedPasswordSchema.safeParse(value).success,
+};
+
+export const registrationSchema = z
+  .object({
+    firstName: createNameSchema("first name"),
+    lastName: createNameSchema("last name"),
+    email: emailSchema,
+    ...confirmedPasswordFields,
+  })
+  .refine(isPasswordConfirmed, PASSWORD_MISMATCH);
 
 export const emailRequestSchema = z.object({ email: emailSchema });
 
 export const verifyEmailSchema = z.object({ token: z.string().min(1) });
 
-export const resetPasswordSchema = z.object({
-  token: z.string().min(1),
-  password: newPasswordSchema,
-});
+export const resetPasswordSchema = z
+  .object({ token: z.string().min(1), ...confirmedPasswordFields })
+  .refine(isPasswordConfirmed, PASSWORD_MISMATCH);
 
 export type SignInInput = z.infer<typeof signInSchema>;
 export type RegistrationInput = z.infer<typeof registrationSchema>;

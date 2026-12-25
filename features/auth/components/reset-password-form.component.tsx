@@ -37,6 +37,12 @@ export function ResetPasswordForm({ token }: { token: string }) {
         hint={PASSWORD_HINT}
         errors={state.fieldErrors?.password}
       />
+      <PasswordField
+        label="Confirm new password"
+        name="confirmPassword"
+        autoComplete="new-password"
+        errors={state.fieldErrors?.confirmPassword}
+      />
       <SubmitButton pendingLabel="Saving…">Save new password</SubmitButton>
     </form>
   );

@@ -65,6 +65,12 @@ export function RegisterForm() {
         hint={PASSWORD_HINT}
         errors={state.fieldErrors?.password}
       />
+      <PasswordField
+        label="Confirm password"
+        name="confirmPassword"
+        autoComplete="new-password"
+        errors={state.fieldErrors?.confirmPassword}
+      />
       <SubmitButton pendingLabel="Creating account…">
         Create account
       </SubmitButton>
