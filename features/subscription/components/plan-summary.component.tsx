@@ -1,5 +1,6 @@
 import { Badge, type BadgeTone } from "@/components/ui/badge.component";
 import { Card } from "@/components/ui/card.component";
+import { AutoRenew } from "@/features/subscription/components/auto-renew.component";
 import type { PlanStatus } from "@/features/subscription/services/plan-status.service";
 
 export function PlanSummary({ planStatus }: { planStatus: PlanStatus }) {
@@ -22,6 +23,7 @@ export function PlanSummary({ planStatus }: { planStatus: PlanStatus }) {
           ? "You can still open and download everything. Choose a plan to add and change your records again."
           : "After that, you can still open and download everything, but you can’t add or change anything until you pay."}
       </p>
+      <AutoRenew />
     </Card>
   );
 }
