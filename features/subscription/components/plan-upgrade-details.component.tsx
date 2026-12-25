@@ -1,5 +1,3 @@
-import { Badge } from "@/components/ui/badge.component";
-import { formatPrice } from "@/features/subscription/services/plan-price.service";
 import type { PlanOption } from "@/features/subscription/types/subscription.type";
 
 type PlanUpgradeDetailsProps = {
@@ -14,27 +12,34 @@ export function PlanUpgradeDetails({
   remainingTime,
 }: PlanUpgradeDetailsProps) {
   return (
-    <div className="divide-y divide-border rounded-xl border border-border whitespace-normal">
-      <dl className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2.5 p-4 text-sm">
-        <dt className="font-medium">{current.name}</dt>
-        <dd className="text-right">
-          <Badge tone="warning">Ends today</Badge>
-        </dd>
-        <dt className="font-medium">{option.name}</dt>
-        <dd className="text-right">
-          <Badge>Starts today</Badge>
-        </dd>
-      </dl>
-      <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-2.5 p-4 text-sm">
-        <dt className="text-muted">Time added</dt>
-        <dd className="text-right">{remainingTime}</dd>
-        <dt className="text-muted">Runs until</dt>
-        <dd className="text-right">{option.runsUntil}</dd>
-      </dl>
-      <dl className="flex items-baseline justify-between gap-4 p-4 font-semibold">
-        <dt>You pay now</dt>
-        <dd className="text-lg">{formatPrice(option.amountCentavos)}</dd>
-      </dl>
-    </div>
+    <ol className="whitespace-normal">
+      <li className="flex gap-4">
+        <span aria-hidden className="flex flex-col items-center pt-1.5">
+          <span className="size-3 rounded-full border-2 border-field-border" />
+          <span className="mt-1.5 w-0.5 flex-1 rounded-full bg-border" />
+        </span>
+        <div className="pb-6">
+          <p className="text-muted">{current.name}</p>
+          <p className="text-sm font-medium text-warning">
+            Ends as soon as you pay
+          </p>
+        </div>
+      </li>
+      <li className="flex gap-4">
+        <span aria-hidden className="pt-1.5">
+          <span className="block size-3 rounded-full bg-primary" />
+        </span>
+        <div>
+          <p className="font-medium">{option.name}</p>
+          <p className="mt-0.5 text-2xl font-semibold tracking-tight">
+            Until {option.runsUntil}
+          </p>
+          <p className="mt-1 text-sm text-pretty text-muted">
+            1 {option.period}, plus {remainingTime} left over from{" "}
+            {current.name}
+          </p>
+        </div>
+      </li>
+    </ol>
   );
 }

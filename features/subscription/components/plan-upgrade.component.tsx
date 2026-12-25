@@ -19,15 +19,7 @@ export function PlanUpgrade({
     <div className="mt-5 grid">
       <ConfirmButton
         title={`Upgrade to ${option.name}?`}
-        description={
-          <>
-            <span className="font-medium text-foreground">
-              Your {current.name} plan will end
-            </span>{" "}
-            and {option.name} will start as soon as you pay. You keep the time
-            you have left.
-          </>
-        }
+        description={`This ends your ${current.name} plan. You can’t switch back while ${option.name} is running.`}
         details={
           <PlanUpgradeDetails
             option={option}
@@ -35,6 +27,7 @@ export function PlanUpgrade({
             remainingTime={remainingTime}
           />
         }
+        cancelLabel="Not now"
         confirmLabel={`Pay ${formatPrice(option.amountCentavos)}`}
         pendingLabel="Opening the payment page…"
         confirmVariant="primary"

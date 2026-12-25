@@ -84,7 +84,7 @@ function describeTimeLeft(
 
 function formatDays(days: number): string {
   if (days < 1) {
-    return "Less than a day";
+    return "less than a day";
   }
 
   return days === 1 ? "1 day" : `${days} days`;
