@@ -45,9 +45,10 @@ export function PrivacyNotice() {
                 zone, and the header and footer on your documents.
               </li>
               <li>
-                Your plan and payments: when your trial or paid time ends, and
-                the plan, amount, date and PayMongo reference of each payment.
-                We never see or keep your card or wallet details.
+                Your plan and payments: when your trial or paid time ends, if
+                you canceled, and the plan, amount, date and PayMongo reference
+                of each payment. We never see or keep your card or wallet
+                details.
               </li>
               <li>
                 Technical records: how many AI drafts you made, short-lived

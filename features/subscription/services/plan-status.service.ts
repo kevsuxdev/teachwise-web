@@ -22,6 +22,7 @@ export type PlanStatus = {
   endsOn: string;
   timeLeft: string;
   remainingTime: string;
+  isCanceled: boolean;
   notice: string | null;
 };
 
@@ -31,7 +32,7 @@ export const getPlanStatus = cache(async (): Promise<PlanStatus> => {
     getTimeZone(),
     getToday(),
   ]);
-  const { status, plan, plans, endsAt } = subscription;
+  const { status, plan, plans, endsAt, isCanceled } = subscription;
   const name = plans.find(({ id }) => id === plan)?.name ?? "Free trial";
   const lastDay = toCalendarDate(new Date(endsAt), timeZone);
   const daysLeft = countDaysUntil(lastDay, today);
@@ -42,7 +43,10 @@ export const getPlanStatus = cache(async (): Promise<PlanStatus> => {
     endsOn: formatDate(lastDay),
     timeLeft: describeTimeLeft(status, daysLeft),
     remainingTime: formatDays(daysLeft),
-    notice: createNotice(status, name, daysLeft, lastDay, today),
+    isCanceled,
+    notice: isCanceled
+      ? null
+      : createNotice(status, name, daysLeft, lastDay, today),
   };
 });
 

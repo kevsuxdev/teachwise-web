@@ -11,6 +11,7 @@ export type ConfirmFormProps = {
   description: ReactNode;
   descriptionId: string;
   details?: ReactNode;
+  cancelLabel?: string;
   confirmLabel: string;
   pendingLabel: string;
   confirmVariant?: ButtonVariant;
@@ -22,6 +23,7 @@ export function ConfirmForm({
   description,
   descriptionId,
   details,
+  cancelLabel,
   confirmLabel,
   pendingLabel,
   confirmVariant = "danger",
@@ -48,7 +50,7 @@ export function ConfirmForm({
       </p>
       {details}
       {state.message && <FormMessage tone="error">{state.message}</FormMessage>}
-      <DialogActions onCancel={onClose}>
+      <DialogActions cancelLabel={cancelLabel} onCancel={onClose}>
         <SubmitButton variant={confirmVariant} pendingLabel={pendingLabel}>
           {confirmLabel}
         </SubmitButton>

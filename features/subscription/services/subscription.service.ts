@@ -9,7 +9,11 @@ import {
   planIdSchema,
   type CheckoutInput,
 } from "@/features/subscription/validations/subscription.validation";
-import { getAuthorized, postAuthorized } from "@/lib/authorized-request";
+import {
+  getAuthorized,
+  postAuthorized,
+  sendAuthorized,
+} from "@/lib/authorized-request";
 import { createPageSchema, MAX_PAGE_SIZE, type Page } from "@/lib/page";
 
 const PATH = "/users/me/subscription";
@@ -19,6 +23,7 @@ const subscriptionSchema: z.ZodType<Subscription> = z.object({
   status: z.enum(["trial", "active", "ended"]),
   plan: planIdSchema.nullable(),
   endsAt: z.string(),
+  isCanceled: z.boolean(),
   isPaymentAvailable: z.boolean(),
   plans: z.array(
     z.object({
@@ -60,6 +65,10 @@ export async function startCheckout(checkout: CheckoutInput): Promise<string> {
     CHECKOUT_TIMEOUT_MS,
   );
   return url;
+}
+
+export function savePlanCanceled(isCanceled: boolean): Promise<void> {
+  return sendAuthorized("put", `${PATH}/cancellation`, { isCanceled });
 }
 
 export async function confirmPayment(id: string): Promise<boolean> {

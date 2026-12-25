@@ -19,6 +19,7 @@ export type Subscription = {
   status: "trial" | "active" | "ended";
   plan: PlanId | null;
   endsAt: string;
+  isCanceled: boolean;
   isPaymentAvailable: boolean;
   plans: Plan[];
 };

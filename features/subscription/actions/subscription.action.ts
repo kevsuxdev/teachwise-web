@@ -2,7 +2,10 @@
 
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
-import { startCheckout } from "@/features/subscription/services/subscription.service";
+import {
+  savePlanCanceled,
+  startCheckout,
+} from "@/features/subscription/services/subscription.service";
 import type { PlanId } from "@/features/subscription/types/subscription.type";
 import { checkoutSchema } from "@/features/subscription/validations/subscription.validation";
 import { isApiError } from "@/lib/api";
@@ -32,4 +35,17 @@ export async function openCheckout(plan: PlanId): Promise<FormState> {
   }
 
   redirect(url);
+}
+
+export async function setPlanCanceled(isCanceled: boolean): Promise<FormState> {
+  try {
+    await savePlanCanceled(isCanceled);
+  } catch (error) {
+    return createAuthorizedFailedState(error, {
+      409: "This plan has already ended, so there’s nothing to change.",
+    });
+  }
+
+  refresh();
+  return { status: "success" };
 }
