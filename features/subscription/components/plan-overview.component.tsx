@@ -38,8 +38,9 @@ export async function PlanOverview({ searchParams }: PlanOverviewProps) {
       </div>
       <FreshOnVisit>
         <PlanChoice
-          title={status === "active" ? "Add more time" : "Choose a plan"}
+          title={status === "active" ? "Plans" : "Choose a plan"}
           options={options}
+          endsOn={planStatus.endsOn}
           isPaymentAvailable={isPaymentAvailable}
         />
       </FreshOnVisit>

@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { PageColumns } from "@/components/shared/page-columns.component";
 import { PlanCheckout } from "@/features/subscription/components/plan-checkout.component";
 import { PlanOptionCard } from "@/features/subscription/components/plan-option-card.component";
+import { RunningPlan } from "@/features/subscription/components/running-plan.component";
 import { getYearlySaving } from "@/features/subscription/services/plan-price.service";
 import type {
   PlanId,
@@ -13,12 +14,14 @@ import type {
 type PlanChoiceProps = {
   title: string;
   options: PlanOption[];
+  endsOn: string;
   isPaymentAvailable: boolean;
 };
 
 export function PlanChoice({
   title,
   options,
+  endsOn,
   isPaymentAvailable,
 }: PlanChoiceProps) {
   const titleId = useId();
@@ -27,6 +30,7 @@ export function PlanChoice({
     options.find(({ id }) => id === chosenId) ??
     options.find(({ isSuggested }) => isSuggested) ??
     options[0];
+  const current = options.find(({ isCurrent }) => isCurrent);
 
   useEffect(() => {
     window.addEventListener("pageshow", reloadRestoredPage);
@@ -43,10 +47,20 @@ export function PlanChoice({
       </p>
       <PageColumns
         aside={
-          <PlanCheckout
-            option={selected}
-            isPaymentAvailable={isPaymentAvailable}
-          />
+          current && !selected.isAvailable ? (
+            <RunningPlan
+              current={current}
+              upgrade={options.find(({ isAvailable }) => isAvailable)}
+              endsOn={endsOn}
+            />
+          ) : (
+            <PlanCheckout
+              option={selected}
+              current={current}
+              endsOn={endsOn}
+              isPaymentAvailable={isPaymentAvailable}
+            />
+          )
         }
       >
         <div className="flex flex-col gap-4">

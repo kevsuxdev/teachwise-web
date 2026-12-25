@@ -51,12 +51,13 @@ export async function getPlanOptions(): Promise<PlanOption[]> {
   ]);
   const start = status === "ended" ? new Date() : new Date(endsAt);
   const startDay = toCalendarDate(start, timeZone);
+  const startsToday = status === "active" || startDay === today;
 
   return plans.map((option) => ({
     ...option,
     isCurrent: status === "active" && option.id === plan,
     isSuggested: option.id === (plan ?? plans[0].id),
-    startsOn: startDay === today ? "Today" : formatDate(startDay),
+    startsOn: startsToday ? "Today" : formatDate(startDay),
     runsUntil: formatDate(
       toCalendarDate(addPeriod(start, option.period), timeZone),
     ),

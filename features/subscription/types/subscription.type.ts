@@ -5,6 +5,7 @@ export type Plan = {
   name: string;
   amountCentavos: number;
   period: "month" | "year";
+  isAvailable: boolean;
 };
 
 export type PlanOption = Plan & {

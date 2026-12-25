@@ -26,6 +26,7 @@ const subscriptionSchema: z.ZodType<Subscription> = z.object({
       name: z.string(),
       amountCentavos: z.number(),
       period: z.enum(["month", "year"]),
+      isAvailable: z.boolean(),
     }),
   ),
 });
