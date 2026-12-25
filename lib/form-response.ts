@@ -5,11 +5,19 @@ import { z } from "zod";
 import { isApiError } from "@/lib/api";
 import type { FormState } from "@/lib/form-state";
 
+const PAYMENT_REQUIRED = 402;
+const PAYMENT_REQUIRED_MESSAGE =
+  "Your trial or plan has ended, so this wasn’t saved. Choose a plan under Your account to continue.";
 const TOO_MANY_REQUESTS = 429;
 const TOO_MANY_REQUESTS_MESSAGE =
   "Too many attempts. Wait 15 minutes, then try again.";
 const UNAVAILABLE_MESSAGE =
   "Teachwise is not responding right now. Try again in a moment.";
+
+const SHARED_MESSAGES: Record<number, string> = {
+  [PAYMENT_REQUIRED]: PAYMENT_REQUIRED_MESSAGE,
+  [TOO_MANY_REQUESTS]: TOO_MANY_REQUESTS_MESSAGE,
+};
 
 export function getFormValues(
   formData: FormData,
@@ -48,10 +56,7 @@ export function createFailedState(
 
   const status = error.response?.status ?? 0;
   const message =
-    messages[status] ??
-    (status === TOO_MANY_REQUESTS
-      ? TOO_MANY_REQUESTS_MESSAGE
-      : UNAVAILABLE_MESSAGE);
+    messages[status] ?? SHARED_MESSAGES[status] ?? UNAVAILABLE_MESSAGE;
 
   return { status: "error", message, values };
 }

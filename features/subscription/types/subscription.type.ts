@@ -1,0 +1,24 @@
+export type PlanId = "monthly" | "annual";
+
+export type Plan = {
+  id: PlanId;
+  name: string;
+  amountCentavos: number;
+  period: "month" | "year";
+};
+
+export type Subscription = {
+  status: "trial" | "active" | "ended";
+  plan: PlanId | null;
+  endsAt: string;
+  isPaymentAvailable: boolean;
+  plans: Plan[];
+};
+
+export type Payment = {
+  id: string;
+  plan: PlanId;
+  amountCentavos: number;
+  paidAt: string;
+  coversUntil: string;
+};

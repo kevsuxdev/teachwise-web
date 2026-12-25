@@ -5,6 +5,10 @@ import { Logo } from "@/components/shared/logo.component";
 import { MenuButton } from "@/components/ui/menu-button.component";
 import { AccountSummary } from "@/features/account/components/account-summary.component";
 import { AccountSummarySkeleton } from "@/features/account/components/account-summary-skeleton.component";
+import {
+  PlanLink,
+  PlanLinkSkeleton,
+} from "@/features/subscription/components/plan-link.component";
 import { AccountPanel } from "@/features/workspace/components/account-panel.component";
 import { WorkspaceNav } from "@/features/workspace/components/workspace-nav.component";
 
@@ -31,6 +35,9 @@ export function MobileHeader() {
               <AccountSummary />
             </Suspense>
           </div>
+          <Suspense fallback={<PlanLinkSkeleton />}>
+            <PlanLink />
+          </Suspense>
           <AccountPanel />
         </div>
       </MenuButton>

@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { PlanNotice } from "@/features/subscription/components/plan-notice.component";
 import { MobileHeader } from "@/features/workspace/components/mobile-header.component";
 import { Sidebar } from "@/features/workspace/components/sidebar.component";
 import { TimeZoneSync } from "@/features/workspace/components/time-zone-sync.component";
@@ -15,7 +16,12 @@ export default function WorkspaceLayout({ children }: { children: ReactNode }) {
       <TimeZoneSync />
       <Sidebar />
       <MobileHeader />
-      <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Suspense>
+          <PlanNotice />
+        </Suspense>
+        {children}
+      </div>
     </div>
   );
 }

@@ -10,6 +10,7 @@ export function AccountPanel() {
       <NavLink
         href="/account"
         icon={<AccountIcon className="size-5 shrink-0" />}
+        neverCurrentFor={["/account/plan"]}
       >
         Your account
       </NavLink>

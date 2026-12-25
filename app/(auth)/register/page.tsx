@@ -9,6 +9,7 @@ export default function RegisterPage() {
   return (
     <AuthPage
       title="Create your account"
+      description="Your first 15 days are free, and you don’t need a card. After that, you choose a monthly or annual plan."
       footer={
         <>
           <p>

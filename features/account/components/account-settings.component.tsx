@@ -1,4 +1,5 @@
 import { getButtonClassName } from "@/components/ui/button.component";
+import { ButtonLink } from "@/components/ui/button-link.component";
 import { TextLink } from "@/components/ui/text-link.component";
 import { signOutEverywhere } from "@/features/account/actions/account.action";
 import { AccountSection } from "@/features/account/components/account-section.component";
@@ -15,14 +16,17 @@ import { PreferencesForm } from "@/features/preferences/components/preferences-f
 import { getPreferences } from "@/features/preferences/services/preferences.service";
 import { ReminderForm } from "@/features/reminders/components/reminder-form.component";
 import { getReminderSettings } from "@/features/reminders/services/reminder-settings.service";
+import { getPlanStatus } from "@/features/subscription/services/plan-status.service";
 
 export async function AccountSettings() {
-  const [user, preferences, documentHeader, reminders] = await Promise.all([
-    getCurrentUser(),
-    getPreferences(),
-    getDocumentHeader(),
-    getReminderSettings(),
-  ]);
+  const [user, planStatus, preferences, documentHeader, reminders] =
+    await Promise.all([
+      getCurrentUser(),
+      getPlanStatus(),
+      getPreferences(),
+      getDocumentHeader(),
+      getReminderSettings(),
+    ]);
 
   return (
     <div key={user.id} className="flex flex-col gap-10">
@@ -32,6 +36,21 @@ export async function AccountSettings() {
       >
         <ProfileIdentity user={user} />
         <ProfileForm user={user} />
+      </AccountSection>
+      <AccountSection
+        title="Plan"
+        description="Your free trial or paid time, and your payments."
+      >
+        <p className="mb-4">
+          <span className="font-medium">{planStatus.name}</span>
+          <span className="text-muted">
+            {planStatus.status === "ended" ? ", ended on " : ", until "}
+            {planStatus.endsOn}
+          </span>
+        </p>
+        <ButtonLink href="/account/plan" variant="secondary">
+          See your plan
+        </ButtonLink>
       </AccountSection>
       <AccountSection
         title="Preferences"

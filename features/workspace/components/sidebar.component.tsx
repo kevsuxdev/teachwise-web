@@ -1,5 +1,10 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { Logo } from "@/components/shared/logo.component";
+import {
+  PlanLink,
+  PlanLinkSkeleton,
+} from "@/features/subscription/components/plan-link.component";
 import { AccountMenu } from "@/features/workspace/components/account-menu.component";
 import { SidebarTips } from "@/features/workspace/components/sidebar-tips.component";
 import { SidebarToggle } from "@/features/workspace/components/sidebar-toggle.component";
@@ -24,6 +29,9 @@ export function Sidebar() {
           </div>
         </div>
         <div className="flex flex-col gap-0.5 border-t border-border pt-2">
+          <Suspense fallback={<PlanLinkSkeleton />}>
+            <PlanLink />
+          </Suspense>
           <SidebarToggle />
           <AccountMenu />
         </div>
