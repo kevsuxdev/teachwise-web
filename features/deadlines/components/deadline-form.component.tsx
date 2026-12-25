@@ -7,10 +7,7 @@ import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
 import type { ClassSummary } from "@/features/classes/types/class.type";
-import {
-  createDeadline,
-  updateDeadline,
-} from "@/features/deadlines/actions/deadline.action";
+import { updateDeadline } from "@/features/deadlines/actions/deadline.action";
 import { DeadlineInputs } from "@/features/deadlines/components/deadline-inputs.component";
 import type { Deadline } from "@/features/deadlines/types/deadline.type";
 import { INITIAL_FORM_STATE } from "@/lib/form-state";
@@ -18,7 +15,7 @@ import { submitWithoutReset } from "@/lib/submit-without-reset";
 
 type DeadlineFormProps = {
   classes: ClassSummary[];
-  deadline?: Deadline;
+  deadline: Deadline;
   returnPath: string;
 };
 
@@ -32,7 +29,7 @@ export function DeadlineForm(props: DeadlineFormProps) {
 
 function DeadlineFields({ classes, deadline, returnPath }: DeadlineFormProps) {
   const [{ status, message, fieldErrors }, action] = useActionState(
-    deadline ? updateDeadline.bind(null, deadline.id) : createDeadline,
+    updateDeadline.bind(null, deadline.id),
     INITIAL_FORM_STATE,
   );
 
@@ -54,11 +51,9 @@ function DeadlineFields({ classes, deadline, returnPath }: DeadlineFormProps) {
         fieldErrors={fieldErrors}
       />
       <FormActions>
-        <SubmitButton pendingLabel={deadline ? "Saving…" : "Adding…"}>
-          {deadline ? "Save changes" : "Add deadline"}
-        </SubmitButton>
+        <SubmitButton pendingLabel="Saving…">Save changes</SubmitButton>
         <ButtonLink href={returnPath} variant="secondary">
-          {deadline ? "Back to the calendar" : "Cancel"}
+          Back to the calendar
         </ButtonLink>
       </FormActions>
     </form>

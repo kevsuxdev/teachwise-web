@@ -21,19 +21,6 @@ const FAILED_MESSAGES = {
   404: "This deadline no longer exists.",
 };
 
-export async function createDeadline(
-  _previous: FormState,
-  formData: FormData,
-): Promise<FormState> {
-  const state = await addDeadline(formData);
-
-  if (state.status === "success") {
-    redirect("/dashboard");
-  }
-
-  return state;
-}
-
 export async function addDeadline(formData: FormData): Promise<FormState> {
   const result = deadlineSchema.safeParse(Object.fromEntries(formData));
 
