@@ -1,6 +1,5 @@
-import { DownloadIcon } from "@/components/icons/download.icon";
+import { DownloadMenu } from "@/components/shared/download-menu.component";
 import { PrintButton } from "@/components/shared/print-button.component";
-import { getButtonClassName } from "@/components/ui/button.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
 import { GradeValue } from "@/features/gradebook/components/grade-value.component";
@@ -23,14 +22,18 @@ export function ReportSummary({
     <Card className="overflow-hidden">
       <CardHeader title="Class report">
         <div className="flex flex-wrap gap-3 py-1 print:hidden">
-          <a
-            href={`/classes/${classId}/reports/export`}
-            aria-label="Download CSV of student results"
-            className={getButtonClassName("secondary")}
-          >
-            <DownloadIcon className="size-5 shrink-0" />
-            Download CSV
-          </a>
+          <DownloadMenu
+            files={[
+              {
+                label: "Excel, scores and results",
+                path: `/classes/${classId}/export`,
+              },
+              {
+                label: "CSV, student results",
+                path: `/classes/${classId}/reports/export`,
+              },
+            ]}
+          />
           <PrintButton />
         </div>
       </CardHeader>

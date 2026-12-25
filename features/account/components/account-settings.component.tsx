@@ -46,7 +46,7 @@ export async function AccountSettings() {
       <AccountSection
         id="document-header"
         title="Document header and footer"
-        description="Shown on everything you print, save as PDF or download for Word."
+        description="Shown on everything you print or save as PDF, and in your Word and Excel files."
       >
         <DocumentHeaderForm header={documentHeader} />
       </AccountSection>
@@ -78,7 +78,7 @@ export async function AccountSettings() {
         <p className="mb-5 max-w-prose text-sm text-pretty text-muted">
           The download is one JSON file with all your records. The files you
           uploaded aren’t in it: download those from your resources. For
-          spreadsheets, use the CSV downloads in each class. Our{" "}
+          spreadsheets, use the Excel and CSV downloads in each class. Our{" "}
           <TextLink href="/privacy">privacy notice</TextLink> explains what we
           keep and why.
         </p>

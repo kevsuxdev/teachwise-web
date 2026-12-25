@@ -1,10 +1,9 @@
 import { redirect } from "next/navigation";
 import { AlertIcon } from "@/components/icons/alert.icon";
-import { DownloadIcon } from "@/components/icons/download.icon";
 import { SlidersIcon } from "@/components/icons/sliders.icon";
+import { DownloadMenu } from "@/components/shared/download-menu.component";
 import { Pagination } from "@/components/shared/pagination.component";
 import { PrintButton } from "@/components/shared/print-button.component";
-import { getButtonClassName } from "@/components/ui/button.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
@@ -54,13 +53,15 @@ export async function Gradebook({ params, searchParams }: GradebookProps) {
           </ButtonLink>
           {!isEmpty && (
             <>
-              <a
-                href={`${path}/export`}
-                className={getButtonClassName("secondary")}
-              >
-                <DownloadIcon className="size-5 shrink-0" />
-                Download CSV
-              </a>
+              <DownloadMenu
+                files={[
+                  {
+                    label: "Excel, scores and results",
+                    path: `/classes/${classId}/export`,
+                  },
+                  { label: "CSV, scores", path: `${path}/export` },
+                ]}
+              />
               <PrintButton />
             </>
           )}

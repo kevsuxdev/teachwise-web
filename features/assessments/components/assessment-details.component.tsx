@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { CalendarIcon } from "@/components/icons/calendar.icon";
 import { ClipboardIcon } from "@/components/icons/clipboard.icon";
+import { DownloadIcon } from "@/components/icons/download.icon";
 import { ListIcon } from "@/components/icons/list.icon";
 import { PlusIcon } from "@/components/icons/plus.icon";
 import { TrashIcon } from "@/components/icons/trash.icon";
@@ -10,6 +11,7 @@ import { DetailList } from "@/components/shared/detail-list.component";
 import { PageColumns } from "@/components/shared/page-columns.component";
 import { PageHeader } from "@/components/shared/page-header.component";
 import { Pagination } from "@/components/shared/pagination.component";
+import { getButtonClassName } from "@/components/ui/button.component";
 import { ButtonLink } from "@/components/ui/button-link.component";
 import { Card } from "@/components/ui/card.component";
 import { CardHeader } from "@/components/ui/card-header.component";
@@ -79,6 +81,15 @@ export async function AssessmentDetails({
         }
         action={
           <div className="flex flex-wrap gap-3">
+            {scores.total > 0 && (
+              <a
+                href={`/assessments/${id}/export`}
+                className={getButtonClassName("secondary")}
+              >
+                <DownloadIcon className="size-5 shrink-0" />
+                Download Excel file
+              </a>
+            )}
             <AssessmentEditor assessment={assessment} categories={categories} />
             {assessment.recordedCount === 0 && (
               <ConfirmButton
