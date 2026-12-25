@@ -109,8 +109,10 @@ export function RegisterForm() {
           Create account
         </SubmitButton>
         <p className="text-sm text-muted">
-          See what we keep in our{" "}
-          <TextLink href="/privacy">privacy notice</TextLink>.
+          By creating an account, you agree to our{" "}
+          <TextLink href="/terms">terms</TextLink>. The{" "}
+          <TextLink href="/privacy">privacy notice</TextLink> explains what we
+          keep.
         </p>
       </form>
     </AuthPage>
