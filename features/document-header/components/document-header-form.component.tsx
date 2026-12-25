@@ -1,22 +1,18 @@
 "use client";
 
-import { useActionState, useRef, useState } from "react";
+import { useActionState, useState } from "react";
 import { FreshOnVisit } from "@/components/shared/fresh-on-visit.component";
-import { Button } from "@/components/ui/button.component";
-import { FileField } from "@/components/ui/file-field.component";
 import { FormActions } from "@/components/ui/form-actions.component";
 import { FormMessage } from "@/components/ui/form-message.component";
 import { SubmitButton } from "@/components/ui/submit-button.component";
-import { TextAreaField } from "@/components/ui/text-area-field.component";
-import { TextField } from "@/components/ui/text-field.component";
 import { updateDocumentHeader } from "@/features/document-header/actions/document-header.action";
-import { HeaderBlock } from "@/features/document-header/components/header-block.component";
-import { createLogo } from "@/features/document-header/services/logo-file.service";
+import { HeaderPreview } from "@/features/document-header/components/header-preview.component";
+import { ImageField } from "@/features/document-header/components/image-field.component";
+import { TypedHeaderFields } from "@/features/document-header/components/typed-header-fields.component";
+import { createDocumentImage } from "@/features/document-header/services/image-file.service";
 import type { DocumentHeader } from "@/features/document-header/types/document-header.type";
 import { INITIAL_FORM_STATE } from "@/lib/form-state";
 import { submitWithoutReset } from "@/lib/submit-without-reset";
-
-const LOGO_ERROR = "This image can’t be opened. Choose a PNG or JPEG file.";
 
 type DocumentHeaderFormProps = { header: DocumentHeader };
 
@@ -34,34 +30,11 @@ function DocumentHeaderFields({ header }: DocumentHeaderFormProps) {
     INITIAL_FORM_STATE,
   );
   const [shown, setShown] = useState(header);
-  const [logoError, setLogoError] = useState<string | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const { headerImage, footerImage } = shown;
+  const hasTypedError = Boolean(fieldErrors?.name || fieldErrors?.details);
 
   function change(changes: Partial<DocumentHeader>) {
     setShown((current) => ({ ...current, ...changes }));
-  }
-
-  async function chooseLogo(file?: File) {
-    if (!file) {
-      return;
-    }
-
-    const logo = await createLogo(file);
-    setLogoError(logo ? null : LOGO_ERROR);
-
-    if (logo) {
-      change({ logo });
-    }
-  }
-
-  function removeLogo() {
-    change({ logo: null });
-    setLogoError(null);
-
-    if (fileRef.current) {
-      fileRef.current.value = "";
-      fileRef.current.focus();
-    }
   }
 
   return (
@@ -69,59 +42,81 @@ function DocumentHeaderFields({ header }: DocumentHeaderFormProps) {
       action={action}
       onSubmit={submitWithoutReset(action)}
       noValidate
-      className="flex flex-col gap-5"
+      className="flex flex-col gap-6"
     >
       {message && (
         <FormMessage tone={status === "success" ? "success" : "error"}>
           {message}
         </FormMessage>
       )}
-      <TextField
-        label="School or organization"
-        name="name"
-        autoComplete="organization"
-        value={shown.name}
-        onChange={(event) => change({ name: event.target.value })}
-        errors={fieldErrors?.name}
+      <ImageField
+        label="Header image"
+        hint="Your whole header as one wide PNG or JPEG, like the top of your school’s letterhead."
+        removeLabel="Remove header image"
+        image={headerImage}
+        readFile={(file) => createDocumentImage(file, "header")}
+        onChange={(image) => change({ headerImage: image })}
+        errors={fieldErrors?.headerImage}
       />
-      <TextAreaField
-        label="Lines below the name (optional)"
-        name="details"
-        rows={2}
-        hint="For example, your department, address or school year."
-        value={shown.details}
-        onChange={(event) => change({ details: event.target.value })}
-        errors={fieldErrors?.details}
+      <ImageInput name="headerImage" image={headerImage} />
+      {headerImage && !hasTypedError ? (
+        <HiddenTypedHeader header={shown} />
+      ) : (
+        <TypedHeaderFields
+          header={shown}
+          errors={fieldErrors}
+          onChange={change}
+        />
+      )}
+      <ImageField
+        label="Footer image (optional)"
+        hint="A wide PNG or JPEG, shown at the bottom of every page."
+        removeLabel="Remove footer image"
+        image={footerImage}
+        readFile={(file) => createDocumentImage(file, "footer")}
+        onChange={(image) => change({ footerImage: image })}
+        errors={fieldErrors?.footerImage}
       />
-      <FileField
-        ref={fileRef}
-        label="Logo (optional)"
-        accept="image/png,image/jpeg,image/webp"
-        hint="PNG or JPEG. It’s made smaller to fit the page."
-        onChange={(event) => chooseLogo(event.target.files?.[0])}
-        errors={logoError ? [logoError] : fieldErrors?.logo}
-      />
-      <input type="hidden" name="logo" value={shown.logo ?? ""} />
-      <div>
-        <p className="mb-1.5 text-sm font-medium">Preview</p>
-        <div className="rounded-lg border border-border p-4 sm:p-5">
-          {shown.name.trim() || shown.logo ? (
-            <HeaderBlock header={shown} className="grid" />
-          ) : (
-            <p className="text-sm text-muted">
-              Enter a name to see your header here.
-            </p>
-          )}
-        </div>
-      </div>
+      <ImageInput name="footerImage" image={footerImage} />
+      <HeaderPreview header={shown} />
       <FormActions>
-        <SubmitButton pendingLabel="Saving…">Save header</SubmitButton>
-        {shown.logo && (
-          <Button variant="secondary-danger" onClick={removeLogo}>
-            Remove logo
-          </Button>
-        )}
+        <SubmitButton pendingLabel="Saving…">
+          Save header and footer
+        </SubmitButton>
       </FormActions>
     </form>
+  );
+}
+
+function HiddenTypedHeader({ header }: DocumentHeaderFormProps) {
+  const hasName = header.name.trim() !== "";
+
+  return (
+    <>
+      <input type="hidden" name="name" value={header.name} />
+      <input
+        type="hidden"
+        name="details"
+        value={hasName ? header.details : ""}
+      />
+      <input
+        type="hidden"
+        name="logo"
+        value={hasName ? (header.logo ?? "") : ""}
+      />
+    </>
+  );
+}
+
+type ImageInputProps = {
+  name: string;
+  image: DocumentHeader["headerImage"];
+};
+
+function ImageInput({ name, image }: ImageInputProps) {
+  const isUnchanged = image !== null && !image.src.startsWith("data:");
+
+  return (
+    !isUnchanged && <input type="hidden" name={name} value={image?.src ?? ""} />
   );
 }

@@ -1,6 +1,6 @@
 import "server-only";
-import { createZip } from "@/lib/zip";
-import { createHeaderXml, type WordHeader } from "@/lib/word/word-header";
+import { createZip, type ZipFile } from "@/lib/zip";
+import type { WordPagePart } from "@/lib/word/word-header";
 import {
   createNumberingXml,
   createStylesXml,
@@ -28,13 +28,15 @@ export const WORD_CONTENT_TYPE =
 
 type WordDocument = {
   title: string;
-  header: WordHeader | null;
+  header: WordPagePart | null;
+  footer: WordPagePart | null;
   paragraphs: WordParagraph[];
 };
 
 export function createWordDocument({
   title,
   header,
+  footer,
   paragraphs,
 }: WordDocument): Buffer {
   const parts = [
@@ -42,7 +44,9 @@ export function createWordDocument({
     "numbering",
     "settings",
     ...(header ? ["header"] : []),
+    ...(footer ? ["footer"] : []),
   ];
+  const getPartId = (part: string) => `rId${parts.indexOf(part) + 1}`;
 
   return createZip([
     { path: "[Content_Types].xml", content: createContentTypesXml(parts) },
@@ -76,7 +80,10 @@ export function createWordDocument({
       path: "word/document.xml",
       content: createDocumentXml(
         paragraphs,
-        header && `rId${parts.indexOf("header") + 1}`,
+        createSectionXml({
+          headerId: header && getPartId("header"),
+          footerId: footer && getPartId("footer"),
+        }),
       ),
     },
     { path: "word/styles.xml", content: createStylesXml() },
@@ -85,41 +92,55 @@ export function createWordDocument({
       path: "word/settings.xml",
       content: `${XML_START}<w:settings ${NAMESPACES}><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="${COMPATIBILITY_URI}" w:val="15"/></w:compat></w:settings>`,
     },
-    ...(header ? createHeaderFiles(header) : []),
+    ...(header ? createPartFiles("header", "hdr", header) : []),
+    ...(footer ? createPartFiles("footer", "ftr", footer) : []),
   ]);
 }
 
 function createDocumentXml(
   paragraphs: WordParagraph[],
-  headerId: string | null,
+  section: string,
 ): string {
+  return `${XML_START}<w:document ${NAMESPACES}><w:body>${paragraphs.map(createParagraphXml).join("")}${section}</w:body></w:document>`;
+}
+
+type SectionParts = { headerId: string | null; footerId: string | null };
+
+function createSectionXml({ headerId, footerId }: SectionParts): string {
   const header = headerId
     ? `<w:headerReference w:type="first" r:id="${headerId}"/>`
     : "";
+  const footer = footerId
+    ? `<w:footerReference w:type="default" r:id="${footerId}"/><w:footerReference w:type="first" r:id="${footerId}"/>`
+    : "";
 
-  return `${XML_START}<w:document ${NAMESPACES}><w:body>${paragraphs.map(createParagraphXml).join("")}<w:sectPr>${header}<w:pgSz w:w="${PAGE_WIDTH}" w:h="${PAGE_HEIGHT}"/><w:pgMar w:top="${PAGE_MARGIN}" w:right="${PAGE_MARGIN}" w:bottom="${PAGE_MARGIN}" w:left="${PAGE_MARGIN}" w:header="720" w:footer="720" w:gutter="0"/>${headerId ? "<w:titlePg/>" : ""}</w:sectPr></w:body></w:document>`;
+  return `<w:sectPr>${header}${footer}<w:pgSz w:w="${PAGE_WIDTH}" w:h="${PAGE_HEIGHT}"/><w:pgMar w:top="${PAGE_MARGIN}" w:right="${PAGE_MARGIN}" w:bottom="${PAGE_MARGIN}" w:left="${PAGE_MARGIN}" w:header="720" w:footer="720" w:gutter="0"/>${headerId ? "<w:titlePg/>" : ""}</w:sectPr>`;
 }
 
-function createHeaderFiles(header: WordHeader) {
-  const files: { path: string; content: string | Buffer }[] = [
+function createPartFiles(
+  part: string,
+  element: string,
+  { xml, image }: WordPagePart,
+): ZipFile[] {
+  const files: ZipFile[] = [
     {
-      path: "word/header.xml",
-      content: `${XML_START}<w:hdr ${NAMESPACES}>${createHeaderXml(header)}</w:hdr>`,
+      path: `word/${part}.xml`,
+      content: `${XML_START}<w:${element} ${NAMESPACES}>${xml}</w:${element}>`,
     },
   ];
 
-  if (header.logo) {
+  if (image) {
     files.push(
       {
-        path: "word/_rels/header.xml.rels",
+        path: `word/_rels/${part}.xml.rels`,
         content: createRelationshipsXml([
           {
             type: `${DOCUMENT_RELATIONSHIPS}/image`,
-            target: "media/logo.png",
+            target: `media/${image.fileName}`,
           },
         ]),
       },
-      { path: "word/media/logo.png", content: header.logo.content },
+      { path: `word/media/${image.fileName}`, content: image.content },
     );
   }
 
@@ -132,7 +153,7 @@ function createContentTypesXml(parts: string[]): string {
       `<Override PartName="/word/${part}.xml" ContentType="${PART_TYPE}.${part}+xml"/>`,
   );
 
-  return `${XML_START}<Types xmlns="${SCHEMAS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="${PART_TYPE}.document.main+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>${overrides.join("")}</Types>`;
+  return `${XML_START}<Types xmlns="${SCHEMAS}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="${PART_TYPE}.document.main+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>${overrides.join("")}</Types>`;
 }
 
 function createRelationshipsXml(

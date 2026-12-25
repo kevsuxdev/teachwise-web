@@ -45,8 +45,8 @@ export async function AccountSettings() {
       </AccountSection>
       <AccountSection
         id="document-header"
-        title="Document header"
-        description="Shown at the top of everything you print, save as PDF or download for Word."
+        title="Document header and footer"
+        description="Shown on everything you print, save as PDF or download for Word."
       >
         <DocumentHeaderForm header={documentHeader} />
       </AccountSection>

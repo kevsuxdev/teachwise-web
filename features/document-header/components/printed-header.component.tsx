@@ -4,9 +4,13 @@ import { getDocumentHeader } from "@/features/document-header/services/document-
 export async function PrintedHeader() {
   const header = await getDocumentHeader();
 
-  if (!header.name) {
+  if (!header.name && !header.headerImage) {
     return null;
   }
 
-  return <HeaderBlock header={header} className="mb-6 hidden print:grid" />;
+  return (
+    <div className="mb-6 hidden print:block">
+      <HeaderBlock header={header} />
+    </div>
+  );
 }

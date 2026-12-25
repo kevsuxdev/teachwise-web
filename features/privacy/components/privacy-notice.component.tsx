@@ -42,7 +42,7 @@ export function PrivacyNotice() {
               </li>
               <li>
                 Your settings, such as when to send reminder emails, your time
-                zone, and the name and logo on your documents.
+                zone, and the header and footer on your documents.
               </li>
               <li>
                 Technical records: how many AI drafts you made, short-lived

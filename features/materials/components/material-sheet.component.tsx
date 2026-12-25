@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/shared/page-header.component";
 import { SheetActions } from "@/components/shared/sheet-actions.component";
 import { MarkdownText } from "@/components/ui/markdown-text.component";
 import { DocumentSheet } from "@/features/document-header/components/document-sheet.component";
+import { PrintedFooter } from "@/features/document-header/components/printed-footer.component";
 import { PrintedHeader } from "@/features/document-header/components/printed-header.component";
 import { getMaterial } from "@/features/materials/services/material.service";
 import { requireRecordId } from "@/lib/record-id";
@@ -35,6 +36,7 @@ export async function MaterialSheet({ params }: MaterialSheetProps) {
           className="leading-relaxed"
         />
       </DocumentSheet>
+      <PrintedFooter />
     </>
   );
 }

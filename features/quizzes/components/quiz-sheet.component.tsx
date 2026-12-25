@@ -3,6 +3,7 @@ import { SheetActions } from "@/components/shared/sheet-actions.component";
 import { TabBar } from "@/components/shared/tab-bar.component";
 import { TabLink } from "@/components/ui/tab-link.component";
 import { DocumentSheet } from "@/features/document-header/components/document-sheet.component";
+import { PrintedFooter } from "@/features/document-header/components/printed-footer.component";
 import { PrintedHeader } from "@/features/document-header/components/printed-header.component";
 import { AnswerKey } from "@/features/quizzes/components/answer-key.component";
 import { StudentCopy } from "@/features/quizzes/components/student-copy.component";
@@ -64,6 +65,7 @@ export async function QuizSheet({ params, searchParams }: QuizSheetProps) {
           <StudentCopy quiz={quiz} questions={questions} />
         )}
       </DocumentSheet>
+      <PrintedFooter />
     </>
   );
 }

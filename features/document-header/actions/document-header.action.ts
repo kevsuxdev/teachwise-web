@@ -26,8 +26,5 @@ export async function updateDocumentHeader(
   }
 
   refresh();
-  return {
-    status: "success",
-    message: result.data.name ? "Header saved." : "Header removed.",
-  };
+  return { status: "success", message: "Header and footer saved." };
 }

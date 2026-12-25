@@ -1,17 +1,19 @@
 import Image from "next/image";
+import { PageImage } from "@/features/document-header/components/page-image.component";
 import { getLogoSize } from "@/features/document-header/services/logo-size.service";
 import type { DocumentHeader } from "@/features/document-header/types/document-header.type";
 
-type HeaderBlockProps = { header: DocumentHeader; className?: string };
+type HeaderBlockProps = { header: Omit<DocumentHeader, "footerImage"> };
 
 export function HeaderBlock({
-  header: { name, details, logo },
-  className = "",
+  header: { name, details, logo, headerImage },
 }: HeaderBlockProps) {
+  if (headerImage) {
+    return <PageImage image={headerImage} placement="header" />;
+  }
+
   return (
-    <div
-      className={`grid-cols-[1fr_auto_1fr] items-center gap-x-4 border-b border-border pb-4 ${className}`}
-    >
+    <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-x-4 border-b border-border pb-4">
       {logo && (
         <Image
           {...getLogoSize(logo)}

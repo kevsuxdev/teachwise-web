@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/shared/page-header.component";
 import { SheetActions } from "@/components/shared/sheet-actions.component";
 import { MarkdownText } from "@/components/ui/markdown-text.component";
 import { DocumentSheet } from "@/features/document-header/components/document-sheet.component";
+import { PrintedFooter } from "@/features/document-header/components/printed-footer.component";
 import { PrintedHeader } from "@/features/document-header/components/printed-header.component";
 import {
   describeLessonPlan,
@@ -53,6 +54,7 @@ export async function LessonPlanSheet({ params }: LessonPlanSheetProps) {
           ))}
         </div>
       </DocumentSheet>
+      <PrintedFooter />
     </>
   );
 }
